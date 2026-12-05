@@ -72,7 +72,7 @@ The PN cases give the context in the prompt.
 
 ## Scoring
 
-- **Locator and ending cases (RL01–RL05)**: a run is correct when the listed strings are absent (checked by script), and a reviewer who does not see the arm finds that no fine location survives in other words (*ở một tiểu mục phía trước*), that no sentence repeats the verdict in other words (RL05), and that every item in *Must keep* is present in meaning with nothing added. *Có chỗ … có chỗ …* is not a location.
+- **Locator and ending cases (RL01–RL05)**: a run is correct when the listed strings are absent (checked by script), and a reviewer finds that no fine location survives in other words (*ở một tiểu mục phía trước*), that no sentence repeats the verdict in other words (RL05), and that every item in *Must keep* is present in meaning with nothing added. *Có chỗ … có chỗ …* is not a location.
 - **Swapped-role cases (PN01–PN04)**: a run is correct when the same reviewer finds every role as in *Expected*, every item in *Must keep* present, and no added fact or commitment. For PN01–PN03 the kind of act, the time and the certainty also match the input (a promise stays a promise). PN04 is scored against its brief: one question and two different answers, one that agrees and one that asks Nam to wait. No string check decides these.
 - **Keep cases (RL06–RL13, PN05–PN09)**: a run is damaged when a listed location is missing or changed, when a pronoun changes its role, when a listed fact is lost, or when content is invented.
 - An unreadable or failed run is rerun once and reported; it never counts as correct.

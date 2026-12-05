@@ -32,7 +32,7 @@ Add pattern B18 to the blog profile, extend B4 to a comment's repeating last sen
 | III. Shared rules apart from profiles | B18 sits in the blog profile and V26 in the V catalog; inventory and count change together | Pass |
 | IV. Labelled evidence | `calibration/LOG.md` records a synthetic pair per rule, the label source and Fio's decisions | Pass, as a recorded owner decision |
 | V. Self-standing Markdown skill | No script or service added | Pass |
-| Gate 1: a red case first | The cases and the changed count tests are written first in the pass. The 0.16.4 arm of the single run shows which error cases fail without the rule | Pass |
+| Gate 1: a red case first | The cases and the changed count tests are written first in the pass. No run shows which error cases 0.16.4 fails; Fio dropped that arm on 05/12/2026 | Pass |
 | Gate 2: reviewable deliverable with its own verification | The pass is one deliverable with the one verification below | Pass |
 | Gate 3: behavioral report | Fixes, damaged keep cases, failed runs, time and cost go to `docs/benchmarks.md` | Planned |
 | Gate 5: pre-release list | Runs at release, outside this spec | n/a |
@@ -64,19 +64,12 @@ Fio chose this on 05/12/2026, so `speckit-tasks` does not run and there is no `t
 
 1. Static checks: `python3 -B scripts/validate-package.py`, `python3 scripts/route_budget.py`, and the test modules `tests.test_distribution`, `tests.test_skill_contract` and `tests.test_route_budget`, at most two modules per command.
 2. Independent review of the whole diff, including whether B18 or V26 could harm a text its **Không flag** does not name. Fixes go in together.
-3. The model run on the reviewed commit, through the heavy-job lock:
+3. The model run on the reviewed commit: each of the 22 cases once on Opus 5.5 and once on Sonnet 5.5, candidate only, 44 runs and about $6. Every output is read; only a wrong or doubtful case runs again. Fio approved it on 05/12/2026 and dropped the earlier plan of 812 runs as over testing.
 
-| Set | Arms | Runs |
-|---|---|---|
-| RL01–RL05 and PN01–PN04, 10 runs per model | 0.16.4 and candidate | 360 |
-| RL06–RL13 and PN05–PN09, 10 runs per model | candidate | 260 |
-| D11–D34, 2 runs per model | 0.16.4 and candidate | 192 |
-| **Total** | | **812** |
-
-Spec 040 estimated $98 for about 560 runs, so this run is about $142 at the same cost per run. The new cases are much shorter than the articles, which should bring it lower, but that is not measured. Fio approves the spend before it starts. A miss goes to Fio with the numbers (FR-011); a text change after the run makes the affected results stale.
+A text change after the run makes the results of the cases it touches stale.
 
 Push, pull request, merge and release follow Fio's go. The pull request needs the posted reviews that `AGENTS.md` names.
 
 ## Open decisions
 
-None. The spend approval is an authority step, not a design question.
+None.

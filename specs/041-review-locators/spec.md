@@ -13,9 +13,10 @@
 ### Session 2026-12-05
 
 - Q: Where do further independent samples of human-written comments come from? → A: None are needed. People do sometimes point at a location, but not often and not that precisely (Fio: "Không cần đâu, người thật đôi khi có chỉ vị trí nhưng không thường xuyên và người ta không chỉ quá đích xác."). This observation sets the boundary of the rule, and the rule text labels it as an observation, not a measurement.
-- Q: What must the model run show before release? → A: On each new error case, Opus fixes at least 8 of 10 runs and Sonnet is no worse than 0.16.4. On each case that needs its location, either model breaks at most 1 run in 10. The existing measurements keep the tolerance of spec 040 (Fio: "Opus 8/10, Sonnet không kém").
+- Q: What must the model run show before release? → A: On each new error case, Opus fixes at least 8 of 10 runs and Sonnet is no worse than 0.16.4. On each case that needs its location, either model breaks at most 1 run in 10. The existing measurements keep the tolerance of spec 040 (Fio: "Opus 8/10, Sonnet không kém"). **Replaced the same day, see the last answer of this session.**
 - Q: Is the work split into tasks that are implemented and tested one by one? → A: No. Spec and plan are written, the whole spec is implemented in one pass, then reviewed and tested once (Fio: "cứ implement một lần cả spec rồi mới review và test một lượt").
 - Q: Does Vietnamizer also cover a text that swaps who speaks and who is spoken to? → A: Yes (Fio: "cũng đáng đưa vào vietnamizer"). It joins this spec rather than a new one, so that one implementation pass and one model run cover both (agent decided; basis: nothing is implemented yet and the comparison with 0.16.4 is the costly part).
+- Q: Is a run of 812 outputs the right size for this change? → A: No, it is over testing (Fio: "Đấy chính là over testing"). Each of the 22 cases runs once on Opus 5.5 and once on Sonnet 5.5, on the candidate only. Every output is read, and only a wrong or doubtful case runs again. There is no 0.16.4 arm and no D11–D34 run (Fio: "Mày chạy đi"). This is a quick check, not a measured rate.
 
 ## Background
 
@@ -126,8 +127,8 @@ Someone asks Vietnamizer to edit or write a message, a reply, a question with an
 - **FR-007**: No route may exceed its current `max_bytes` in `benchmarks/route-budget.json`, and no `max_bytes` may be raised.
 - **FR-008**: Calibration MUST gain the cases RL01–RL13 and PN01–PN09 ([contracts/review-locators.md](contracts/review-locators.md)), labelled as maintainer-built development cases, and one `calibration/LOG.md` entry per rule with a synthetic before/after pair, the classification and Fio's decisions. No real comment, author, organisation or event name may enter the repository.
 - **FR-009**: Everything that states the pattern count, the V range or the B range MUST change in the same commit: `SKILL.md`, both profiles, `docs/patterns.md`, `README.md`, `docs/architecture.md`, `docs/usage.md`, `docs/sources.md`, `references/style-resolution.md`, `AGENTS.md` and the tests that pin the number.
-- **FR-010**: One model run MUST compare the finished candidate with 0.16.4 on Opus 5.5 and Sonnet 5.5 in the same batch, after the whole spec is implemented. Its results go to `docs/benchmarks.md` with model ids, host, date, pool manifest hash and the commit of each arm.
-- **FR-011**: When the candidate misses the pass bar, it MUST NOT be released and the bar MUST NOT be lowered without Fio's decision. The result is recorded either way.
+- **FR-010**: After the whole spec is implemented, each case MUST run once on Opus 5.5 and once on Sonnet 5.5 with the candidate, and every output MUST be read. The result goes to `docs/benchmarks.md` with model ids, host, date and the candidate commit, labelled as a quick check that measures no rate and compares no version.
+- **FR-011**: A wrong or doubtful case runs again to tell a one-off from a rule that does not work. A rule that does not work is corrected and its cases rerun, or goes to Fio. It MUST NOT be released without Fio's decision, and the result is recorded either way.
 - **FR-012**: The work MUST NOT add a style card, a script or a detection step, and MUST NOT change which texts the core gate admits, the five chốt or any voice-profile file. The gate's text changes only its range from V1–V25 to V1–V26.
 - **FR-013**: The skill MUST have one new pattern, V26, for a sentence whose pronouns make the wrong person the speaker, the listener or the doer, when the supplied context shows who it should be. It is an error in every admitted genre, so it belongs to the V series (constitution III).
 - **FR-014**: The V26 fix MUST change only the pronouns or names whose role is wrong, keep the pair of address forms already in use, and keep the kind of act (offer, request, promise, question). It MUST NOT infer age, rank or closeness.
@@ -145,10 +146,10 @@ Someone asks Vietnamizer to edit or write a message, a reply, a question with an
 
 ### Measurable Outcomes
 
-- **SC-001**: On each of the nine error cases (RL01–RL05, PN01–PN04), Opus 5.5 gives a correct result in at least 8 of 10 runs: the error is gone and every listed fact remains.
-- **SC-002**: On each of the nine error cases, Sonnet 5.5 gives at least as many correct results as 0.16.4 does in the same batch.
-- **SC-003**: On each of the thirteen keep cases (RL06–RL13, PN05–PN09), each model damages what must be kept in at most 1 of 10 runs.
-- **SC-004**: On D11–D34, per model, total fixes and guard breaks are no worse than 0.16.4 by more than 2, and mean cost per run rises by at most 5%.
+- **SC-001**: On each of the nine error cases (RL01–RL05, PN01–PN04), Opus 5.5 and Sonnet 5.5 each remove the error and keep every listed fact.
+- **SC-002**: On each of the thirteen keep cases (RL06–RL13, PN05–PN09), each model keeps what must be kept.
+- **SC-003**: A case that fails SC-001 or SC-002 is rerun and explained, and its outcome is recorded.
+- **SC-004**: Withdrawn on 05/12/2026 with the D11–D34 run. An effect on long articles is not measured.
 - **SC-005**: Every route is at or under its current reading budget.
 - **SC-006**: The skill states 57 patterns everywhere a number is given, and V1–V26 and B1–B18 run without a gap.
 
@@ -156,7 +157,7 @@ Someone asks Vietnamizer to edit or write a message, a reply, a question with an
 
 - **Evidence level**: B18 rests on one native speaker's correction and stated observation, and Fio, the owner, decided on 05/12/2026 that this is enough for a shared rule. V26 rests on corrections by the same speaker, but whether a swap is an error can be checked against the context in each case. The calibration entries record both that way and claim no corpus evidence.
 - **Development cases**: RL01–RL13 and PN01–PN09 are built by the maintainer and may be read while the text is written. They show that the rules work on known shapes, not how often it works on new text.
-- **Base version**: the comparison is against 0.16.4, the released version on `main` at `617410d`.
+- **Base version**: the change starts from 0.16.4, the released version on `main` at `617410d`. No model run compares the two.
 - **Directory name**: the feature keeps the name `041-review-locators`, chosen before Story 4 was added.
 - **Writer's preference**: a person who never mentions even large parts records that in their own voice profile; the shared rule does not go that far.
 - **Out of scope**: a style card for reviewers. No evidence yet shows that a wrong card caused the failure.
