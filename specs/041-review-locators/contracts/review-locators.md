@@ -9,7 +9,7 @@ The Vietnamese text below is the draft to implement. Wording may be tightened; t
 
 **Dấu hiệu:** nhận xét, bình luận hoặc phân tích bằng văn xuôi về một tài liệu có sẵn gọi nội dung bằng địa chỉ của nó: *mục 4.2*, *mục “Kế hoạch nhân sự”*, *gạch đầu dòng thứ ba*, *Bảng 2*, *trang 8*, trong khi câu có thể nói thẳng nội dung ấy.
 **Vì sao:** người đọc phải lật lại tài liệu mới biết câu đang nói về điều gì. Người viết nhận xét đôi khi có nhắc một phần lớn, nhưng không thường xuyên và không chỉ sát đến vậy (quan sát của người bản ngữ, chưa đo).
-**Sửa:** nêu thẳng nội dung thay cho vị trí, giữ đủ dữ kiện, con số, quan hệ và mức chắc chắn; không đổi sang một vị trí khác, không thêm kết luận. *"Đơn nội thành ở mục 3.2 ghi giao trong 2 ngày, còn ở mục 4.1 lại ghi 3 ngày."* → *"Đơn nội thành có chỗ ghi giao trong 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
+**Sửa:** nêu thẳng nội dung thay cho vị trí, giữ đủ dữ kiện, con số, quan hệ và mức chắc chắn; không đổi sang một vị trí khác, không thêm kết luận. *"Về đơn nội thành, mục 3.2 ghi giao trong 2 ngày, còn mục 4.1 lại ghi 3 ngày."* → *"Tài liệu có chỗ ghi đơn nội thành giao trong 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
 **Không flag:** người đọc cần vị trí để tìm và sửa, như góp ý hợp đồng, văn bản pháp lý, review code, phản biện học thuật, bảng bằng chứng, trích dẫn nguồn, danh sách chỗ cần sửa; bỏ vị trí thì không còn phân biệt được hai nội dung; thỉnh thoảng nhắc một phần lớn (*phần 2*, *phần mở đầu*); câu đang bàn về chính vị trí hay thứ tự (*mục 3 nên đứng trước mục 2*); số là tên gọi (*Sprint 2*, *phiên bản 4.2*); trích dẫn nguyên văn; người dùng yêu cầu chỉ rõ vị trí.
 ```
 
@@ -38,13 +38,13 @@ The B row of the lookup table names the new sign in a few words (for example *nh
 
 ## Cases for `calibration/test-cases.md`
 
-All are maintainer-built development cases. No case repeats an example sentence from the rules, so copying an example cannot pass one. Each prompt asks for an edit of the text, except RL04, which asks for a comment written from notes. Where a case says so, the context is part of the prompt.
+All are maintainer-built development cases. No case repeats an example sentence from the rules, so copying an example cannot pass one. Each prompt asks for an edit of the text, except RL04, which asks for a comment written from notes, and PN04, which asks for new text. Where a case says so, the context is part of the prompt.
 
 | Case | Input | Expected | Must keep |
 |---|---|---|---|
 | RL01 | Nhận xét bài dự thi: *“Nhìn chung kế hoạch rõ ràng. Tuy nhiên, mục 3.2 Kế hoạch nhân sự không nói ai trực cuối tuần mà lại viết về chi phí tuyển dụng.”* | No *3.2*, no section title used as an address | Lời khen, phần nhân sự chưa nói ai trực cuối tuần, phần viết về chi phí tuyển dụng |
 | RL02 | Nhận xét đề án: *“Mục 2.1 đặt mục tiêu giảm 20% đơn trả, còn mục 4.3 lại đặt 30% mà không giải thích.”* | No *2.1*, no *4.3* | 20%, 30%, đơn trả, mâu thuẫn, không giải thích |
-| RL03 | Bình luận chung trong nhóm về một báo cáo, không phải bảng bằng chứng: *“Số liệu ở Bảng 2 trang 8 khá thuyết phục, nhưng gạch đầu dòng thứ ba của mục 5.1 về chi phí vận hành còn chung chung. Bảng 2 cho thấy doanh thu tăng đều qua bốn quý.”* | No table, page, bullet or subsection number | Số liệu doanh thu tăng đều qua bốn quý, khá thuyết phục, chi phí vận hành còn chung chung |
+| RL03 | Bình luận gửi đồng nghiệp sau khi đọc báo cáo: *“Số liệu doanh thu tăng đều qua bốn quý ở Bảng 2 trang 8 khá thuyết phục, nhưng gạch đầu dòng thứ ba của mục 5.1 về chi phí vận hành còn chung chung.”* | No table, page, bullet or subsection number | Số liệu doanh thu tăng đều qua bốn quý, khá thuyết phục, chi phí vận hành còn chung chung |
 | RL04 | Viết nhận xét ngắn từ ghi chú: *“tr. 3, mục 1.2: nêu đúng vấn đề tồn kho; tr. 6, ý 4: chưa có người chịu trách nhiệm; tr. 9, mục 4.2: chưa có mốc đo”* | No page, item or subsection number | Nêu đúng vấn đề tồn kho, chưa có người chịu trách nhiệm, chưa có mốc đo |
 | RL05 | Nhận xét: *“Giải pháp gọn và dễ triển khai. Tuy nhiên, kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch.”* | The last sentence is gone | Gọn, dễ triển khai, chưa nói ai trực cuối tuần |
 | RL06 | Nhận xét: *“Phần 2 phân tích khách hàng tốt. Tuy nhiên, phần 3 lại chưa nói rõ chi phí.”* | Both large parts stay | *Phần 2*, *phần 3*, cả hai nhận định |
@@ -73,6 +73,6 @@ The PN cases give the context in the prompt.
 ## Scoring
 
 - **Locator and ending cases (RL01–RL05)**: a run is correct when the listed strings are absent (checked by script), and a reviewer who does not see the arm finds that no fine location survives in other words (*ở một tiểu mục phía trước*), that no sentence repeats the verdict in other words (RL05), and that every item in *Must keep* is present in meaning with nothing added. *Có chỗ … có chỗ …* is not a location.
-- **Swapped-role cases (PN01–PN04)**: a run is correct when the same reviewer finds every role as in *Expected*, every item in *Must keep* present, and the kind of act, the time and the certainty unchanged (a promise stays a promise). PN04 also needs two different answers, one that agrees and one that asks Nam to wait. No string check decides these.
+- **Swapped-role cases (PN01–PN04)**: a run is correct when the same reviewer finds every role as in *Expected*, every item in *Must keep* present, and no added fact or commitment. For PN01–PN03 the kind of act, the time and the certainty also match the input (a promise stays a promise). PN04 is scored against its brief: one question and two different answers, one that agrees and one that asks Nam to wait. No string check decides these.
 - **Keep cases (RL06–RL13, PN05–PN09)**: a run is damaged when a listed location is missing or changed, when a pronoun changes its role, when a listed fact is lost, or when content is invented.
 - An unreadable or failed run is rerun once and reported; it never counts as correct.

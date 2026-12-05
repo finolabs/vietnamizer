@@ -140,7 +140,7 @@ B5 chỉ xử lý khuôn song hành nâng giọng hoặc lặp ý. Nếu câu đ
 
 **Dấu hiệu:** nhận xét, bình luận hoặc phân tích bằng văn xuôi về một tài liệu có sẵn gọi nội dung bằng địa chỉ của nó: *mục 4.2*, *mục “Kế hoạch nhân sự”*, *gạch đầu dòng thứ ba*, *Bảng 2*, *trang 8*, trong khi câu có thể nói thẳng nội dung ấy.
 **Vì sao:** người đọc phải lật lại tài liệu mới biết câu đang nói về điều gì. Người viết nhận xét đôi khi có nhắc một phần lớn, nhưng không thường xuyên và không chỉ sát đến vậy (quan sát của người bản ngữ, chưa đo).
-**Sửa:** nêu thẳng nội dung thay cho vị trí, giữ đủ dữ kiện, con số, quan hệ và mức chắc chắn; không đổi sang một vị trí khác, không thêm kết luận. *"Đơn nội thành ở mục 3.2 ghi giao trong 2 ngày, còn ở mục 4.1 lại ghi 3 ngày."* → *"Đơn nội thành có chỗ ghi giao trong 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
+**Sửa:** nêu thẳng nội dung thay cho vị trí, giữ đủ dữ kiện, con số, quan hệ và mức chắc chắn; không đổi sang một vị trí khác, không thêm kết luận. *"Về đơn nội thành, mục 3.2 ghi giao trong 2 ngày, còn mục 4.1 lại ghi 3 ngày."* → *"Tài liệu có chỗ ghi đơn nội thành giao trong 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
 **Không flag:** người đọc cần vị trí để tìm và sửa, như góp ý hợp đồng, văn bản pháp lý, review code, phản biện học thuật, bảng bằng chứng, trích dẫn nguồn, danh sách chỗ cần sửa; bỏ vị trí thì không còn phân biệt được hai nội dung; thỉnh thoảng nhắc một phần lớn (*phần 2*, *phần mở đầu*); câu đang bàn về chính vị trí hay thứ tự (*mục 3 nên đứng trước mục 2*); số là tên gọi (*Sprint 2*, *phiên bản 4.2*); trích dẫn nguyên văn; người dùng yêu cầu chỉ rõ vị trí.
 
 ---

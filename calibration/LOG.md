@@ -811,8 +811,8 @@ fixture LXF và các ca LX01–LX29, DT01–DT14; ca HF01–HF18 của 0.16.2 v�
 
 **Nguồn:** Fio sửa lời nhận xét do agent biên tập bằng 0.16.4 ngày 04/12/2026 và nêu quy tắc ngày 05/12/2026.
 Lời nhận xét thật nói về bài của người khác nên không đưa vào repo; cặp dưới đây là ví dụ giả lập cùng dạng.
-**Trước (B18):** *“Đơn nội thành ở mục 3.2 ghi giao trong 2 ngày, còn ở mục 4.1 lại ghi 3 ngày.”*
-**Đối chiếu:** *“Đơn nội thành có chỗ ghi giao trong 2 ngày, có chỗ lại ghi 3 ngày.”*
+**Trước (B18):** *“Về đơn nội thành, mục 3.2 ghi giao trong 2 ngày, còn mục 4.1 lại ghi 3 ngày.”*
+**Đối chiếu:** *“Tài liệu có chỗ ghi đơn nội thành giao trong 2 ngày, có chỗ lại ghi 3 ngày.”*
 **Trước (B4):** *“Điểm yếu của bài là phần so sánh giá chưa nêu nguồn số liệu. Đây là một hạn chế của bài viết.”*
 **Đối chiếu:** *“Điểm yếu của bài là phần so sánh giá chưa nêu nguồn số liệu.”*
 **Khác biệt:** câu gọi nội dung bằng số mục, tên mục nhỏ hay số trang thay vì nói thẳng nội dung. Theo Fio,
