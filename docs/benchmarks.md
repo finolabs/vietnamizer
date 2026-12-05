@@ -323,8 +323,10 @@ B18, và chỉ các ca dưới đây chạy lại, mỗi ca một lượt:
 - Commit `d4177ef`: Sonnet đúng RL03, sai RL02 (không mở file) và RL04 (có mở file nhưng vẫn giữ số mục, số trang).
   Opus chưa chạy ở commit này.
 
-Các ca phải giữ chưa chạy lại sau hai lần sửa `SKILL.md`, nên 13/13 chỉ đúng với `805bac6`. Ảnh hưởng tới bài dài chưa đo.
-Tổng 53 lượt, $9,70.
+- Commit `d4177ef`, năm ca phải giữ vị trí (RL07, RL09, RL10, RL11, RL12): cả hai model giữ đủ, 10/10 lượt. Năm trong
+  mười lượt có mở file chứa B18 mà vẫn giữ nguyên vị trí.
+
+Tám ca phải giữ còn lại không chạy lại sau khi sửa `SKILL.md`. Ảnh hưởng tới bài dài chưa đo. Tổng 63 lượt, $11,50.
 
 ## Trước/sau: sửa chỗ cần sửa, giữ chỗ đã đúng
 
