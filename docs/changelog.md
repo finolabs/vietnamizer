@@ -15,9 +15,10 @@ lời kể lại chép nguyên *em, chị* của người kia nên đổi ngư�
 `SKILL.md` thêm một dòng yêu cầu đọc B18 khi viết hay sửa nhận xét có vị trí; tuyến sửa nhỏ vẫn vừa ngân sách 14.428
 byte, còn lượt đọc B18 chỉ xảy ra khi gặp nhận xét như vậy nên nằm ngoài phép đo. Tổng số pattern lên 57. Thêm ca
 RL01–RL13 và PN01–PN09. Kiểm tra nhanh, mỗi ca một lượt và không so với 0.16.4 (`docs/benchmarks.md`): ở lượt đầu,
-Opus sửa đúng 2/4 ca B18, Sonnet 0/4. Sau đó `SKILL.md` được sửa để yêu cầu đọc B18 và chỉ các ca hỏng được chạy lại:
+Opus sửa đúng 2/4 ca B18, Sonnet 0/4. Sau đó `SKILL.md` được sửa để yêu cầu đọc B18 và các ca hỏng được chạy lại:
 Opus đúng RL01 và RL02; ở lần sửa thứ hai, Sonnet đúng RL03 nhưng vẫn bỏ sót RL02 và RL04, còn Opus không chạy lại.
-Câu đọc B18 bản cuối chưa chạy lại bằng model. Khi nâng cấp, bạn không cần làm thêm bước nào.
+Cũng ở lần sửa thứ hai, cả hai model giữ đủ vị trí ở năm ca cần giữ (RL07, RL09–RL12), 10/10 lượt; tám ca cần giữ
+còn lại không chạy lại. Câu đọc B18 bản cuối chưa chạy lại bằng model. Khi nâng cấp, bạn không cần làm thêm bước nào.
 
 ### 0.16.4 (27/11/2026)
 
