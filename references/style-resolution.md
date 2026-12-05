@@ -37,7 +37,7 @@ Mẫu khác kênh không được trộn thành giọng trung bình; hồ sơ kh
 
 | Họ | Phạm vi | Catalog chẩn đoán |
 |---|---|---|
-| `personal-blog` | Có tác giả/chat/marketing | Pattern B1–B17 ở profiles/personal-blog/rules.md |
+| `personal-blog` | Có tác giả/chat/marketing | Pattern B1–B18 ở profiles/personal-blog/rules.md |
 | `enterprise-technical` | Tra cứu/vận hành/học thuật | Pattern K1–K7 ở profiles/enterprise-technical/rules.md |
 
 ## Registry card

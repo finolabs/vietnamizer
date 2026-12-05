@@ -9,12 +9,12 @@
 ```text
 SKILL.md                                      core gọn: phạm vi, chốt, tuyến đọc và trả kết quả
 references/missing-words.md                    V1–V8,V20
-references/sentence-structure.md               V9–V18,V24–V25
+references/sentence-structure.md               V9–V18,V24–V26
 references/terms-and-lead-ins.md                V19,V21–V23
 references/typography.md                      T1–T6
 references/writing-workflow.md                  workflow bài, không nạp khi sửa nhỏ
 references/style-sources.md                 nguồn mẫu chuyên môn, không nạp khi đã có mẫu
-profiles/personal-blog/rules.md                B1–B17 cho văn bản có giọng cá nhân
+profiles/personal-blog/rules.md                B1–B18 cho văn bản có giọng cá nhân
 profiles/personal-blog/styles/                 năm style card có tác giả hiện diện
 profiles/enterprise-technical/rules.md       K1–K7 và giới hạn của văn kỹ thuật, học thuật
 profiles/enterprise-technical/styles/        sáu style card kỹ thuật, vận hành, học thuật, thông báo, yêu cầu và tin
@@ -78,7 +78,7 @@ dụ đang được bàn tới là vùng bảo toàn từng byte. Xem danh sách
 Từ source 0.13.3, root điều khiển cùng quy trình lập ý → chọn giọng → khai triển → review cho
 viết mới và biên tập. Brief hoặc bản gốc đầy đủ là nguồn đối chiếu; outline không thay nguồn.
 Guide mẫu giữ chi tiết cách dùng bằng chứng giọng cá nhân/tham chiếu chuyên môn, không sở hữu
-quy trình riêng. Không đổi 55 pattern; kiểm nghĩa với brief
+quy trình riêng. Quy trình này không đổi danh mục pattern; kiểm nghĩa với brief
 khi viết mới vẫn do host thực hiện. Ca EW01–EW16 là kỳ vọng thủ công, chưa phải pilot chất lượng.
 
 

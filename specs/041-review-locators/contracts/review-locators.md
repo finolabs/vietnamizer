@@ -9,14 +9,14 @@ The Vietnamese text below is the draft to implement. Wording may be tightened; t
 
 **Dấu hiệu:** nhận xét, bình luận hoặc phân tích bằng văn xuôi về một tài liệu có sẵn gọi nội dung bằng địa chỉ của nó: *mục 4.2*, *mục “Kế hoạch nhân sự”*, *gạch đầu dòng thứ ba*, *Bảng 2*, *trang 8*, trong khi câu có thể nói thẳng nội dung ấy.
 **Vì sao:** người đọc phải lật lại tài liệu mới biết câu đang nói về điều gì. Người viết nhận xét đôi khi có nhắc một phần lớn, nhưng không thường xuyên và không chỉ sát đến vậy (quan sát của người bản ngữ, chưa đo).
-**Sửa:** gọi tên nội dung thay cho vị trí, giữ đủ dữ kiện, con số và quan hệ. *"Mục 3.2 ghi giao hàng trong 2 ngày, còn mục 4.1 lại ghi 3 ngày."* → *"Thời gian giao hàng chưa thống nhất, có chỗ ghi 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
+**Sửa:** nêu thẳng nội dung thay cho vị trí, giữ đủ dữ kiện, con số và quan hệ. *"Mục 3.2 ghi giao hàng trong 2 ngày, còn mục 4.1 lại ghi 3 ngày."* → *"Thời gian giao hàng chưa thống nhất, có chỗ ghi 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
 **Không flag:** người đọc cần vị trí để tìm và sửa, như góp ý hợp đồng, văn bản pháp lý, review code, phản biện học thuật, bảng bằng chứng, trích dẫn nguồn, danh sách chỗ cần sửa; thỉnh thoảng nhắc một phần lớn (*phần 2*, *phần mở đầu*); câu đang bàn về chính vị trí hay thứ tự (*mục 3 nên đứng trước mục 2*); số là tên gọi (*Sprint 2*, *phiên bản 4.2*); trích dẫn nguyên văn; người dùng yêu cầu chỉ rõ vị trí.
 ```
 
 ## B4 extension
 
-- **Dấu hiệu**, added: the last sentence of a comment that only restates the verdict just given, such as *Đây là điểm còn thiếu của kế hoạch*.
-- **Sửa**, added example: *"Kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch."* → *"Kế hoạch chưa nói ai trực cuối tuần."*
+- **Dấu hiệu**, added: the last sentence of a comment that only restates the verdict just given, such as *Đây là một hạn chế của bài viết*.
+- **Sửa**, added example: *"Phần so sánh giá chưa nêu nguồn số liệu. Đây là một hạn chế của bài viết."* → *"Phần so sánh giá chưa nêu nguồn số liệu."*
 - **Không flag**, added: a last sentence that adds a fact, a reason, a consequence or a request.
 
 ## V26 (`references/sentence-structure.md`, after V25)
@@ -26,7 +26,7 @@ The Vietnamese text below is the draft to implement. Wording may be tightened; t
 
 **Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời giữ nguyên *em, chị* của thư đến; lời kể lại giữ *em, chị* của lời nói trực tiếp; câu trả lời gợi ý viết theo vai người hỏi.
 **Vì sao:** *em, anh, chị, mình* có thể chỉ người nói, người nghe hoặc người thứ ba tuỳ ai đang nói với ai. Khi đổi người nói mà không xác định lại vai, câu vẫn trôi chảy nhưng lời hứa, lời nhờ hoặc quyền quyết định chuyển sang người khác.
-**Sửa:** xác định ai đang nói, nói với ai và ai làm, rồi chỉ đổi từ bị sai vai; giữ cặp xưng hô và loại lời nói. Nam báo sẽ viết nốt phần kết và hỏi ý Linh: *"Bạn viết tiếp phần kết luôn nhé?"* → *"Mình viết tiếp phần kết luôn nhé?"* Câu hỏi viết theo vai người hỏi, còn câu trả lời gợi ý viết theo vai người đáp.
+**Sửa:** xác định ai đang nói, nói với ai và ai làm, rồi chỉ đổi từ bị sai vai; giữ cặp xưng hô và loại lời nói. Hà ngỏ ý tự đặt phòng họp cho cả nhóm: *"Bạn đặt phòng họp luôn nhé?"* → *"Mình đặt phòng họp luôn nhé?"* Câu hỏi viết theo vai người hỏi, còn câu trả lời gợi ý viết theo vai người đáp.
 **Không flag:** ngữ cảnh không cho biết ai làm; *mình* chỉ người nói ở câu này và người nghe ở câu khác mà vẫn rõ; đối thoại đổi xưng hô theo người nói; trích dẫn nguyên văn; lời nhờ người đọc làm thật. Không suy tuổi hay vai vế. Chọn xưng hô chưa hợp quan hệ hoặc không nhất quán thuộc B15; chủ thể bị lược không rõ thuộc V18.
 ```
 
@@ -38,7 +38,7 @@ The B row of the lookup table names the new sign in a few words (for example *nh
 
 ## Cases for `calibration/test-cases.md`
 
-All are maintainer-built development cases. Each prompt asks for an edit of the text, except RL04, which asks for a comment written from notes. Where a case says so, the context is part of the prompt.
+All are maintainer-built development cases. No case repeats an example sentence from the rules, so copying an example cannot pass one. Each prompt asks for an edit of the text, except RL04, which asks for a comment written from notes. Where a case says so, the context is part of the prompt.
 
 | Case | Input | Expected | Must keep |
 |---|---|---|---|

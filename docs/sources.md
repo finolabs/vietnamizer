@@ -19,6 +19,7 @@ Mỗi quy tắc phải chỉ rõ nó dựa trên tài liệu, quan sát có bả
 | [Danh hoá động từ trong danh ngữ](https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/4322) | Tham khảo cho V15 |
 | [Cú pháp tiếng Việt nhìn từ ngữ pháp chức năng](https://vjol.info.vn/index.php/tdm/article/download/93747/79245/) | Tham khảo cho cấu trúc đề–thuyết ở V13 |
 | [Tình thái từ](https://voer.edu.vn/c/tinh-thai-tu/4491bb06/712ccc96) và [tiểu từ tình thái trong hành động ngỏ lời](https://vusta.vn/mot-so-tieu-tu-tinh-thai-bieu-dat-tinh-lich-su-trong-hanh-dong-ngo-loi-bang-tieng-viet-p72715.html) | Tham khảo cho B14 |
+| [Farris 2012, *Lexical and Grammatical Properties of Personal Pronouns in Vietnamese*, Rocznik Orientalistyczny LXV(1), tr. 41–50](https://journals.pan.pl//Content/82162/PDF/ROrient%201-12%20Farris.pdf) | Tham khảo cho V26: các từ tự xưng và các từ gọi người nghe trong tiếng Việt trùng nhau một phần, như *anh, em*. Bài không nghiên cứu lỗi đảo vai của AI |
 | [Loại từ CON và CÁI](http://ngonngu.org/Con_Cai.htm) | Tham khảo cho V5 |
 
 ### Nguồn trình bày lại và nguồn cộng đồng
@@ -68,7 +69,7 @@ Phạm Huy Hoàng (Tôi Đi Code Dạo, 2015) và Nguyễn Văn Tuấn (Thời S
 Phiên nghiên cứu nguồn ngày 31/10/2026 đã kiểm byline/ngày trên bài; chưa kiểm bản lưu lịch sử
 hay chứng thực không AI. Chỉ tham khảo cách tổ chức, giải thích và giới hạn chứng cứ;
 không xác minh mọi luận điểm, không dùng dữ kiện lịch sử như hiện tại, không nhập chuyện riêng
-hoặc kết quả tự báo cáo vào bài mới. Đây không phải nguồn quy phạm cho 55 pattern và chưa là
+hoặc kết quả tự báo cáo vào bài mới. Đây không phải nguồn quy phạm cho 57 pattern và chưa là
 bằng chứng hiệu quả của workflow. Reference nguồn sở hữu danh mục; guide mẫu chỉ trỏ tới nó khi cần chọn nguồn, file này ghi vai trò/mức tin cậy.
 
 

@@ -87,3 +87,10 @@ Các chốt và quyền sửa do core sở hữu; không đọc tiếp nhóm kh�
 **Vì sao:** câu mới có thể không sai ngữ pháp nhưng làm mất thông tin đã có. Người đọc không còn biết ai làm gì, thành phần nào phụ thuộc thành phần nào hoặc văn bản tạo ra hiệu lực gì.
 **Sửa:** khôi phục đúng quan hệ từ nguồn trong phạm vi tài liệu. *"Plugin có quan hệ với thư viện A."* → *"Plugin phụ thuộc thư viện A ở runtime."* chỉ khi câu nguồn đã nêu đúng quan hệ đó; không tìm hoặc đoán thêm từ bên ngoài.
 **Không flag:** nguồn chỉ nêu quan hệ chung, quan hệ còn chưa chắc chắn, người dùng yêu cầu ẩn danh/khái quát hóa, hoặc không có nguồn trong phạm vi để đối chiếu. Không dùng pattern này như công cụ kiểm chứng dữ kiện; nếu bản gốc và nguồn mâu thuẫn mà không rõ bên nào đúng thì nêu chỗ lệch thay vì tự sửa.
+
+### V26. Đảo vai người nói và người nghe
+
+**Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời giữ nguyên *em, chị* của thư đến; lời kể lại giữ *em, chị* của lời nói trực tiếp; câu trả lời gợi ý viết theo vai người hỏi.
+**Vì sao:** *em, anh, chị, mình* có thể chỉ người nói, người nghe hoặc người thứ ba tuỳ ai đang nói với ai. Khi đổi người nói mà không xác định lại vai, câu vẫn trôi chảy nhưng lời hứa, lời nhờ hoặc quyền quyết định chuyển sang người khác.
+**Sửa:** xác định ai đang nói, nói với ai và ai làm, rồi chỉ đổi từ bị sai vai; giữ cặp xưng hô và loại lời nói. Hà ngỏ ý tự đặt phòng họp cho cả nhóm: *"Bạn đặt phòng họp luôn nhé?"* → *"Mình đặt phòng họp luôn nhé?"* Câu hỏi viết theo vai người hỏi, còn câu trả lời gợi ý viết theo vai người đáp.
+**Không flag:** ngữ cảnh không cho biết ai làm; *mình* chỉ người nói ở câu này và người nghe ở câu khác mà vẫn rõ; đối thoại đổi xưng hô theo người nói; trích dẫn nguyên văn; lời nhờ người đọc làm thật. Không suy tuổi hay vai vế. Chọn xưng hô chưa hợp quan hệ hoặc không nhất quán thuộc B15; chủ thể bị lược không rõ thuộc V18.

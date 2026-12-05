@@ -1,18 +1,18 @@
-# Danh mục 55 pattern
+# Danh mục 57 pattern
 
 [← README](../README.md)
 
 ## Danh mục pattern
 
-Core chỉ điều phối, không chứa lại 55 định nghĩa. V1–V8,V20 ở
-[thiếu từ](../references/missing-words.md); V9–V18,V24–V25 ở
+Core chỉ điều phối, không chứa lại 57 định nghĩa. V1–V8,V20 ở
+[thiếu từ](../references/missing-words.md); V9–V18,V24–V26 ở
 [câu và quan hệ](../references/sentence-structure.md); V19,V21–V23 ở
 [từ và lời dẫn](../references/terms-and-lead-ins.md); T1–T6 ở
 [typography](../references/typography.md). B/K vẫn ở hai profile. Chỉ tra nhóm có nghi vấn;
 đọc Không flag trước khi sửa lỗi, không dùng danh mục này như checklist nạp mọi file.
 
 
-### Cách dùng từ và cấu trúc câu (V1–V25)
+### Cách dùng từ và cấu trúc câu (V1–V26)
 
 | # | Pattern | Ví dụ hoặc phép kiểm tra |
 |---|---|---|
@@ -41,6 +41,7 @@ Core chỉ điều phối, không chứa lại 55 định nghĩa. V1–V8,V20 �
 | V23 | Phản biện một ý không có đối tượng | Bỏ vỏ *không ai phủ nhận...* khi mạch văn không có ý nào cần phản biện |
 | V24 | Chồng từ chỉ khả năng cùng chức năng | *có khả năng có thể* → giữ một mức khả năng; không đụng các từ có phạm vi nghĩa khác nhau |
 | V25 | Làm mơ hồ quan hệ đã có trong nguồn | Khôi phục *phụ thuộc ở runtime* thay vì *có quan hệ* khi nguồn trong phạm vi đã nêu rõ |
+| V26 | Đảo vai người nói và người nghe | Ngỏ ý tự làm mà viết *Bạn đặt phòng họp luôn nhé?* → *Mình đặt phòng họp luôn nhé?* khi ngữ cảnh cho biết ai làm |
 
 ### Typography (T1–T6)
 
@@ -54,9 +55,9 @@ Core chỉ điều phối, không chứa lại 55 định nghĩa. V1–V8,V20 �
 | T6 | Emoji |
 
 Với văn xuôi thông thường, typography chỉ được sửa khi văn bản đồng thời có ít nhất một pattern
-V1–V25; riêng T2 luôn được rà soát. Thể loại được cổng đầu vào giới hạn ở T1–T6 là ngoại lệ; vùng bảo toàn vẫn giữ nguyên từng byte.
+V1–V26; riêng T2 luôn được rà soát. Thể loại được cổng đầu vào giới hạn ở T1–T6 là ngoại lệ; vùng bảo toàn vẫn giữ nguyên từng byte.
 
-### Blog, bài cá nhân, nội dung công việc và marketing (B1–B17)
+### Blog, bài cá nhân, nội dung công việc và marketing (B1–B18)
 
 | # | Pattern |
 |---|---|
@@ -77,6 +78,7 @@ V1–V25; riêng T2 luôn được rà soát. Thể loại được cổng đầ
 | B15 | Xưng hô lơ lửng và phẳng |
 | B16 | Giả thân mật |
 | B17 | Trộn mức độ trang trọng không chủ đích |
+| B18 | Nhận xét chỉ vị trí quá chi tiết |
 
 ### Tài liệu kỹ thuật, doanh nghiệp và học thuật (K1–K7)
 

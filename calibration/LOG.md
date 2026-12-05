@@ -807,3 +807,26 @@ còn luật giữ chỗ đúng làm Sonnet gần như không sửa.
 trở lại đúng 0.16.2, không phát hành 0.17.0. Gỡ bảng `references/ai-error-lexicon.md`, scanner, `lexicon_check.py`,
 fixture LXF và các ca LX01–LX29, DT01–DT14; ca HF01–HF18 của 0.16.2 vẫn giữ. Các mục cũ ở trên giữ nguyên làm hồ sơ lịch sử.
 
+## 2026-12-05 · nhận xét chỉ vị trí quá chi tiết (spec 041, B18 và B4)
+
+**Nguồn:** Fio sửa lời nhận xét do agent biên tập bằng 0.16.4 ngày 04/12/2026 và nêu quy tắc ngày 05/12/2026.
+Lời nhận xét thật nói về bài của người khác nên không đưa vào repo; cặp dưới đây là ví dụ giả lập cùng dạng.
+**Trước:** *“Mục 3.2 ghi giao hàng trong 2 ngày, còn mục 4.1 lại ghi 3 ngày.”*
+**Đối chiếu:** *“Thời gian giao hàng chưa thống nhất, có chỗ ghi 2 ngày, có chỗ lại ghi 3 ngày.”*
+**Khác biệt:** câu gọi nội dung bằng số mục, tên mục nhỏ hay số trang thay vì nói thẳng nội dung. Theo Fio,
+người thật đôi khi chỉ vị trí nhưng không thường xuyên và không quá đích xác.
+**Phân loại:** hiện tượng mới. K6 chỉ xét tham chiếu tới artifact khác trong tài liệu kỹ thuật, doanh nghiệp.
+Câu cuối nhắc lại nhận định là dấu hiệu mới của B4, không phải pattern riêng.
+**Quyết định:** thêm B18, mở rộng B4. Bằng chứng là quan sát của một người bản ngữ; Fio quyết định như vậy là đủ
+cho quy tắc chung, không cần thêm mẫu. Không đặt ngưỡng số lần. RL01–RL13 là ca phát triển, không chứng minh cải thiện.
+
+## 2026-12-05 · đảo vai người nói và người nghe (spec 041, V26)
+
+**Nguồn:** Fio sửa câu hỏi và nhãn nút do agent viết ngày 18/11/2026 và 05/12/2026. Ví dụ giả lập cùng dạng.
+**Trước:** Hà ngỏ ý tự đặt phòng họp: *“Bạn đặt phòng họp luôn nhé?”*
+**Đối chiếu:** *“Mình đặt phòng họp luôn nhé?”*
+**Khác biệt:** cặp xưng hô đúng, chủ thể rõ, nhưng người làm bị gán sang người nghe nên lời ngỏ ý thành lời nhờ.
+**Phân loại:** hiện tượng mới, làm sai nghĩa ở mọi thể loại được biên tập. B15 xét cách chọn và độ nhất quán của
+xưng hô, V18 xét chủ thể không rõ.
+**Quyết định:** thêm V26, chỉ sửa khi ngữ cảnh cho biết ai làm. Nguồn về từ xưng hô ở `docs/sources.md`; nguồn ấy
+không nghiên cứu lỗi của AI. PN01–PN09 là ca phát triển, không chứng minh cải thiện.
