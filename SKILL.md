@@ -14,7 +14,7 @@ metadata:
 
 Viết từ ý được giao hoặc biên tập phần được giao, giữ nghĩa và đúng giọng. Core này sở hữu
 phạm vi, thứ tự đọc và các chốt; catalog được trỏ bên dưới sở hữu duy nhất nội dung pattern.
-Không nạp toàn bộ thư viện. Không suy tác giả AI từ văn phong hoặc kết quả rà lỗi.
+Không suy tác giả AI từ văn phong hoặc kết quả rà lỗi.
 
 ## Trước khi làm
 
@@ -48,8 +48,10 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 | Chỉ review/nhận xét, không sửa | Trước khi nhận xét, đọc năm chốt bên dưới; với cả bài đọc `references/writing-workflow.md` và card; có mẫu đọc `references/voice-from-samples.md`; tra catalog khi cần kiểm pattern | Không tự sửa hoặc coi tên file là bằng chứng đã đọc |
 | Chỉ typography theo cổng trên | `references/typography.md` khi định sửa T | Workflow, profile/card, guide mẫu |
 
+**Nhận xét tài liệu có số mục, bảng, trang:** mở `profiles/personal-blog/rules.md`, đọc B18 trước.
+
 Rà soát bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
-V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6; nhận xét tài liệu có số mục, bảng, trang thì phải đọc B18;
+V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6;
 không đọc đủ 57 pattern. Trước khi giữ một sửa lỗi phải đọc pattern
 liên quan và Không flag. Lỗi có thể thuộc nhiều nhóm thì đọc phần cần phân biệt;
 chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi nghĩa/quan hệ.
@@ -60,7 +62,7 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V26 |
 | Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
 | Dấu câu, viết hoa, nhãn trang trí, emoji | `references/typography.md` — T1–T6, theo cổng trên |
-| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét chỉ vị trí, kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
+| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
 V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
