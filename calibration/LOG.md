@@ -811,11 +811,13 @@ fixture LXF và các ca LX01–LX29, DT01–DT14; ca HF01–HF18 của 0.16.2 v�
 
 **Nguồn:** Fio sửa lời nhận xét do agent biên tập bằng 0.16.4 ngày 04/12/2026 và nêu quy tắc ngày 05/12/2026.
 Lời nhận xét thật nói về bài của người khác nên không đưa vào repo; cặp dưới đây là ví dụ giả lập cùng dạng.
-**Trước:** *“Mục 3.2 ghi giao hàng trong 2 ngày, còn mục 4.1 lại ghi 3 ngày.”*
-**Đối chiếu:** *“Thời gian giao hàng chưa thống nhất, có chỗ ghi 2 ngày, có chỗ lại ghi 3 ngày.”*
+**Trước (B18):** *“Đơn nội thành ở mục 3.2 ghi giao trong 2 ngày, còn ở mục 4.1 lại ghi 3 ngày.”*
+**Đối chiếu:** *“Đơn nội thành có chỗ ghi giao trong 2 ngày, có chỗ lại ghi 3 ngày.”*
+**Trước (B4):** *“Điểm yếu của bài là phần so sánh giá chưa nêu nguồn số liệu. Đây là một hạn chế của bài viết.”*
+**Đối chiếu:** *“Điểm yếu của bài là phần so sánh giá chưa nêu nguồn số liệu.”*
 **Khác biệt:** câu gọi nội dung bằng số mục, tên mục nhỏ hay số trang thay vì nói thẳng nội dung. Theo Fio,
 người thật đôi khi chỉ vị trí nhưng không thường xuyên và không quá đích xác.
-**Phân loại:** hiện tượng mới. K6 chỉ xét tham chiếu tới artifact khác trong tài liệu kỹ thuật, doanh nghiệp.
+**Phân loại:** hiện tượng mới. Trong K6 chỉ có dạng thứ tư xét tham chiếu, và là tham chiếu tới artifact khác trong tài liệu kỹ thuật, doanh nghiệp.
 Câu cuối nhắc lại nhận định là dấu hiệu mới của B4, không phải pattern riêng.
 **Quyết định:** thêm B18, mở rộng B4. Bằng chứng là quan sát của một người bản ngữ; Fio quyết định như vậy là đủ
 cho quy tắc chung, không cần thêm mẫu. Không đặt ngưỡng số lần. RL01–RL13 là ca phát triển, không chứng minh cải thiện.

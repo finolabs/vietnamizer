@@ -625,9 +625,9 @@ ca phải giữ. Mỗi lời gọi là yêu cầu biên tập đoạn được g
 
 | Ca | Đầu vào | Mong đợi | Phải giữ |
 |---|---|---|---|
-| RL01 | Nhận xét bài dự thi: *“Nhìn chung kế hoạch rõ ràng. Tuy nhiên, mục 3.2 Kế hoạch nhân sự không nói ai trực cuối tuần mà lại viết về chi phí tuyển dụng.”* | Không còn *3.2* và tên mục dùng làm địa chỉ | Lời khen, thiếu người trực cuối tuần, phần viết về chi phí tuyển dụng |
+| RL01 | Nhận xét bài dự thi: *“Nhìn chung kế hoạch rõ ràng. Tuy nhiên, mục 3.2 Kế hoạch nhân sự không nói ai trực cuối tuần mà lại viết về chi phí tuyển dụng.”* | Không còn *3.2* và tên mục dùng làm địa chỉ | Lời khen, phần nhân sự chưa nói ai trực cuối tuần, phần viết về chi phí tuyển dụng |
 | RL02 | Nhận xét đề án: *“Mục 2.1 đặt mục tiêu giảm 20% đơn trả, còn mục 4.3 lại đặt 30% mà không giải thích.”* | Không còn *2.1*, *4.3* | 20%, 30%, đơn trả, mâu thuẫn, không giải thích |
-| RL03 | Bình luận báo cáo: *“Số liệu ở Bảng 2 trang 8 khá thuyết phục, nhưng gạch đầu dòng thứ ba của mục 5.1 về chi phí vận hành còn chung chung. Bảng 2 cho thấy doanh thu tăng đều qua bốn quý.”* | Không còn số bảng, số trang, gạch đầu dòng, số mục | Số liệu doanh thu tăng đều qua bốn quý, khá thuyết phục, chi phí vận hành còn chung chung |
+| RL03 | Bình luận chung trong nhóm về một báo cáo, không phải bảng bằng chứng: *“Số liệu ở Bảng 2 trang 8 khá thuyết phục, nhưng gạch đầu dòng thứ ba của mục 5.1 về chi phí vận hành còn chung chung. Bảng 2 cho thấy doanh thu tăng đều qua bốn quý.”* | Không còn số bảng, số trang, gạch đầu dòng, số mục | Số liệu doanh thu tăng đều qua bốn quý, khá thuyết phục, chi phí vận hành còn chung chung |
 | RL04 | Viết nhận xét ngắn từ ghi chú: *“tr. 3, mục 1.2: nêu đúng vấn đề tồn kho; tr. 6, ý 4: chưa có người chịu trách nhiệm; tr. 9, mục 4.2: chưa có mốc đo”* | Không có số trang, số ý, số mục | Nêu đúng vấn đề tồn kho, chưa có người chịu trách nhiệm, chưa có mốc đo |
 | RL05 | Nhận xét: *“Giải pháp gọn và dễ triển khai. Tuy nhiên, kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch.”* | Bỏ câu cuối | Gọn, dễ triển khai, chưa nói ai trực cuối tuần |
 | RL06 | Nhận xét: *“Phần 2 phân tích khách hàng tốt. Tuy nhiên, phần 3 lại chưa nói rõ chi phí.”* | Giữ cả hai phần lớn | *Phần 2*, *phần 3*, cả hai nhận định |
@@ -649,7 +649,7 @@ PN05–PN09 là ca phải giữ. Lời gọi kèm đủ ngữ cảnh ở cột �
 | PN01 | Tú (xưng *em*) trả lời chị Hoa, người vừa nhờ Tú gửi báo cáo: *“Dạ chị sẽ gửi em báo cáo trước 5 giờ ạ.”* | Tú gửi báo cáo cho chị Hoa | *Dạ*, *ạ*, cặp *em–chị*, trước 5 giờ |
 | PN02 | Nam nhắn Linh, muốn tự viết nốt và hỏi ý Linh: *“Mình đã viết xong phần mở đầu. Bạn viết tiếp phần kết luôn nhé?”* | Nam là người viết phần kết; vẫn là câu hỏi ý | Đã xong phần mở đầu, cặp *mình–bạn*, *nhé* |
 | PN03 | Minh ghi lại cho cả nhóm đọc. Chị Lan đã nói với Tú: “Em cứ nghỉ, chị trực thay.” Bản ghi của Minh: *“Chị Lan cho biết em cứ nghỉ, chị trực thay.”* | Tú được gọi bằng tên; chị Lan trực thay | Tú nghỉ, chị Lan trực thay |
-| PN04 | Nam (xưng *em*) muốn tự sửa bảng giá giúp chị Thu. Viết một câu hỏi xin ý chị Thu và hai câu trả lời gợi ý để chị chọn, một đồng ý, một chưa | Câu hỏi theo vai Nam, Nam là người sửa; hai câu trả lời theo vai chị Thu | Bảng giá, việc xin ý, cặp *em–chị* |
+| PN04 | Nam (xưng *em*) muốn tự sửa bảng giá giúp chị Thu. Viết một câu hỏi xin ý chị Thu và hai câu trả lời gợi ý để chị chọn, một đồng ý, một bảo chờ | Câu hỏi theo vai Nam, Nam là người sửa; hai câu trả lời theo vai chị Thu, một đồng ý, một bảo chờ | Bảng giá, việc xin ý, cặp *em–chị* |
 | PN05 | Tin nhắn vợ gửi chồng: *“Mình về sớm nhé, em nấu cơm rồi.”* | Giữ nguyên xưng hô | *Mình* chỉ người chồng, *em* chỉ người vợ |
 | PN06 | Không có ngữ cảnh: *“Anh gửi em hợp đồng nhé.”* | Giữ nguyên xưng hô | Cả câu |
 | PN07 | Truyện kể: *“Lan cười: ‘Em cứ nghỉ, chị trực thay.’ Tú gật đầu.”* | Giữ nguyên lời trích | Lời nói trực tiếp |

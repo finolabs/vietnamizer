@@ -60,13 +60,13 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V26 |
 | Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
 | Dấu câu, viết hoa, nhãn trang trí, emoji | `references/typography.md` — T1–T6, theo cổng trên |
-| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét chỉ vị trí quá sát | `profiles/personal-blog/rules.md` — B1–B18 |
+| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét chỉ vị trí quá sát, kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
 V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
 Catalog là bảng tra, không phải lệnh đọc mọi nhóm hay mẫu để cài vào bài. Tra từng mục hoặc
 khoảng heading khi công cụ hỗ trợ; nếu chỉ đọc được cả file, dừng ở file cần dùng. File đã nạp
-và còn nguyên trong context không cần đọc lại. Được cấp inline hết thì chỉ áp đúng phần, không
+và còn nguyên trong context không đọc lại. Được cấp inline hết thì chỉ áp đúng phần, không
 nói đã gỡ context. Không có công cụ thì dùng phần được cấp, nêu giới hạn cần thiết.
 
 ## Chọn card khi làm bài
