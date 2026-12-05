@@ -48,7 +48,7 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 | Chỉ review/nhận xét, không sửa | Trước khi nhận xét, đọc năm chốt bên dưới; với cả bài đọc `references/writing-workflow.md` và card; có mẫu đọc `references/voice-from-samples.md`; tra catalog khi cần kiểm pattern | Không tự sửa hoặc coi tên file là bằng chứng đã đọc |
 | Chỉ typography theo cổng trên | `references/typography.md` khi định sửa T | Workflow, profile/card, guide mẫu |
 
-**Nhận xét tài liệu có số mục, bảng, trang:** mở `profiles/personal-blog/rules.md`, đọc B18 trước.
+**Viết/sửa nhận xét tài liệu có số/tên mục, bảng, trang** (trừ nhánh T1–T6): đọc B18, `profiles/personal-blog/rules.md`.
 
 Rà soát bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
 V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6;
@@ -66,10 +66,10 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
 V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
-Catalog là bảng tra, không phải lệnh đọc mọi nhóm hay mẫu để cài vào bài. Tra từng mục hoặc
+Catalog là bảng tra, không phải lệnh đọc mọi nhóm/mẫu để cài vào bài. Tra từng mục hoặc
 khoảng heading khi công cụ hỗ trợ; nếu chỉ đọc được cả file, dừng ở file cần dùng. File đã nạp
 và còn nguyên trong context không đọc lại. Được cấp inline hết thì chỉ áp đúng phần, không
-nói đã gỡ context. Không có công cụ thì dùng phần được cấp, nêu giới hạn cần thiết.
+nói đã gỡ context. Không có công cụ thì dùng phần được cấp, nêu giới hạn.
 
 ## Chọn card khi làm bài
 

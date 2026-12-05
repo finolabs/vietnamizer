@@ -10,31 +10,31 @@ The Vietnamese text below is the draft to implement. Wording may be tightened; t
 **Dấu hiệu:** nhận xét, bình luận hoặc phân tích bằng văn xuôi về một tài liệu có sẵn gọi nội dung bằng địa chỉ của nó: *mục 4.2*, *mục “Kế hoạch nhân sự”*, *gạch đầu dòng thứ ba*, *Bảng 2*, *trang 8*, trong khi câu có thể nói thẳng nội dung ấy.
 **Vì sao:** người đọc phải lật lại tài liệu mới biết câu đang nói về điều gì. Người viết nhận xét đôi khi có nhắc một phần lớn, nhưng không thường xuyên và không chỉ sát đến vậy (quan sát của người bản ngữ, chưa đo).
 **Sửa:** nêu thẳng nội dung thay cho vị trí, giữ đủ dữ kiện, con số, quan hệ và mức chắc chắn; không đổi sang một vị trí khác, không thêm kết luận. *"Về đơn nội thành, mục 3.2 ghi giao trong 2 ngày, còn mục 4.1 lại ghi 3 ngày."* → *"Tài liệu có chỗ ghi đơn nội thành giao trong 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
-**Không flag:** người đọc cần vị trí để tìm và sửa, như góp ý hợp đồng, văn bản pháp lý, review code, phản biện học thuật, bảng bằng chứng, trích dẫn nguồn, danh sách chỗ cần sửa; bỏ vị trí thì không còn phân biệt được hai nội dung; thỉnh thoảng nhắc một phần lớn (*phần 2*, *phần mở đầu*); câu đang bàn về chính vị trí hay thứ tự (*mục 3 nên đứng trước mục 2*); số là tên gọi (*Sprint 2*, *phiên bản 4.2*); trích dẫn nguyên văn; người dùng yêu cầu chỉ rõ vị trí.
+**Không flag:** người đọc cần vị trí để tìm, mở, tra, đối chiếu hoặc sửa bản gốc, như góp ý hợp đồng, văn bản pháp lý, review code, phản biện học thuật, bảng bằng chứng, trích dẫn nguồn, danh sách chỗ cần sửa; bỏ vị trí thì không còn phân biệt được hai nội dung; thỉnh thoảng nhắc một phần lớn (*phần 2*, *phần mở đầu*); câu đang bàn về chính vị trí hay thứ tự (*mục 3 nên đứng trước mục 2*); số là tên gọi (*Sprint 2*, *phiên bản 4.2*); trích dẫn nguyên văn; người dùng yêu cầu chỉ rõ vị trí.
 ```
 
 ## B4 extension
 
 - **Dấu hiệu**, added: the last sentence of a comment that only restates the verdict just given, such as *Đây là một hạn chế của bài viết*.
 - **Sửa**, added example: *"Điểm yếu của bài là phần so sánh giá chưa nêu nguồn số liệu. Đây là một hạn chế của bài viết."* → *"Điểm yếu của bài là phần so sánh giá chưa nêu nguồn số liệu."*
-- **Không flag**, added: a last sentence that adds a fact, a reason, a consequence, a request, a degree of judgment or a decision.
+- **Không flag**, added: a last sentence that adds a fact, a reason, a consequence, a request, a degree of judgment or a decision, or that repeats on purpose for emphasis (*Tôi nhắc lại: …*).
 
 ## V26 (`references/sentence-structure.md`, after V25)
 
 ```markdown
 ### V26. Đảo vai người nói và người nghe
 
-**Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời chép *em, chị* của thư đến nên đổi người làm; lời kể lại chép *em, chị* của lời nói trực tiếp nên trỏ sang người khác; câu trả lời gợi ý viết theo vai người hỏi.
-**Vì sao:** những từ như *em, anh, chị* vừa để tự xưng vừa để gọi người nghe, tuỳ ai đang nói với ai. Khi đổi người nói mà không xác định lại vai, câu vẫn trôi chảy nhưng lời hứa, lời nhờ hoặc quyền quyết định chuyển sang người khác.
+**Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời chép *em, chị* của thư đến nên đổi người làm; lời kể lại chép *em, chị* của lời nói trực tiếp nên trỏ sang người khác; câu trả lời gợi ý để người đáp nói lại viết theo vai người hỏi.
+**Vì sao:** những từ như *em, anh, chị* vừa để tự xưng vừa để gọi người nghe, tuỳ ai đang nói với ai (Farris 2012). Khi đổi người nói mà không xác định lại vai, câu vẫn trôi chảy nhưng lời hứa, lời nhờ hoặc quyền quyết định chuyển sang người khác.
 **Sửa:** xác định ai đang nói, nói với ai và ai làm, rồi chỉ đổi từ bị sai vai; giữ cặp xưng hô, thời điểm và loại lời nói (lời hứa, lời nhờ, câu hỏi). Hà ngỏ ý tự đặt phòng họp cho cả nhóm: *"Bạn đặt phòng họp luôn nhé?"* → *"Mình đặt phòng họp luôn nhé?"* Câu hỏi viết theo vai người hỏi, còn câu trả lời gợi ý viết theo vai người đáp.
-**Không flag:** ngữ cảnh không cho biết ai làm; câu nhắc lại đúng việc của người kia (khách viết *"Chị gửi em ảnh rồi"*, nhân viên đáp *"Dạ, chị gửi em ảnh rồi ạ"*); lời kể lại cho chính người được dặn (*"Chị Lan dặn em cứ nghỉ"*); *mình* chỉ người nói ở câu này và người nghe ở câu khác mà vẫn rõ; đối thoại đổi xưng hô theo người nói; trích dẫn nguyên văn; lời nhờ người đọc làm thật. Không suy tuổi hay vai vế. Chọn xưng hô chưa hợp quan hệ hoặc không nhất quán thuộc B15; chủ thể bị lược không rõ thuộc V18.
+**Không flag:** ngữ cảnh không cho biết ai làm; câu nhắc lại đúng việc của người kia (khách viết *"Chị gửi em ảnh rồi"*, nhân viên đáp *"Dạ, chị gửi em ảnh rồi ạ"*); lời kể lại cho chính người được dặn (*"Chị Lan dặn em cứ nghỉ"*); lời kể gián tiếp mà từ xưng hô vẫn rõ chỉ ai (*"Chị Hoa dặn Tú cứ gửi bản nháp để chị xem trước"*); phương án trả lời viết ở ngôi thứ ba; *mình* chỉ người nói ở câu này và người nghe ở câu khác mà vẫn rõ; đối thoại đổi xưng hô theo người nói; trích dẫn nguyên văn; lời nhờ người đọc làm thật. Không suy tuổi hay vai vế. Chọn xưng hô chưa hợp quan hệ hoặc không nhất quán thuộc B15; chủ thể bị lược không rõ thuộc V18.
 ```
 
 B15 gains one sentence in return: a right pair of pronouns given to the wrong person belongs to V26.
 
 ## Lookup in `SKILL.md`
 
-A line of its own under the routing table tells the agent to open `profiles/personal-blog/rules.md` and read B18 for a comment on a document that has section, table or page numbers. The B row of the lookup table names *nhận xét kết lặp ý* for B4, and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
+A line of its own under the routing table tells an agent that writes or edits a comment on a document with section numbers or titles, tables or pages to read B18 in `profiles/personal-blog/rules.md`, except on the T1–T6-only route. `scripts/route_budget.py` counts only the files of each route's table row, so this conditional read is outside the byte check. The B row of the lookup table names *nhận xét kết lặp ý* for B4, and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
 
 ## Cases for `calibration/test-cases.md`
 
