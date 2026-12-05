@@ -34,7 +34,7 @@ B15 gains one sentence in return: a right pair of pronouns given to the wrong pe
 
 ## Lookup in `SKILL.md`
 
-The B row of the lookup table names the new sign in a few words (for example *nhận xét chỉ vị trí quá sát*) and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
+A line of its own under the routing table tells the agent to open `profiles/personal-blog/rules.md` and read B18 for a comment on a document that has section, table or page numbers. The B row of the lookup table names *nhận xét kết lặp ý* for B4, and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
 
 ## Cases for `calibration/test-cases.md`
 

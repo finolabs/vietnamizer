@@ -303,6 +303,29 @@ dò: 0.16.3 đọc card ở 1/16 lượt, bản ứng viên ở 12/16). Vì th�
 27/11/2026), và tỉ lệ đọc card ghi riêng như trên. Ca ngắn không phải bài thật: ở bài dài D11–D34, Opus đọc card
 ở mọi lượt.
 
+## Spec 041: nhận xét chỉ vị trí và đảo vai xưng hô (05/12/2026)
+
+Đây là kiểm tra nhanh, không phải tỉ lệ đã đo và không so với 0.16.4: mỗi ca RL01–RL13, PN01–PN09 chạy một lượt trên
+Opus 5.5 (`claude-opus-5-5`) và Sonnet 5.5 (`claude-sonnet-5-5`), qua Claude Code (`claude -p`, `--plugin-dir`), ngày
+05/12/2026. Agent viết quy tắc đọc và chấm toàn bộ kết quả. Các ca do maintainer dựng, không phải holdout.
+
+| Nhóm ca (commit `805bac6`) | Opus 5.5 | Sonnet 5.5 |
+|---|---|---|
+| Nhận xét chỉ vị trí, RL01–RL04 (B18) | 2/4 | 0/4 |
+| Câu cuối nhắc lại nhận định, RL05 (B4) | 1/1 | 1/1 |
+| Đảo vai người nói và người nghe, PN01–PN04 (V26) | 4/4 | 4/4 |
+| Ca phải giữ, RL06–RL13 và PN05–PN09 | 13/13 | 13/13 |
+
+Sáu lượt RL hỏng đều không mở `profiles/personal-blog/rules.md`, nơi có B18. `SKILL.md` được sửa hai lần để yêu cầu đọc
+B18, và chỉ các ca dưới đây chạy lại, mỗi ca một lượt:
+
+- Commit `6a9ab7a`: Opus đúng RL01, RL02; Sonnet đúng RL01, sai RL02, RL03, RL04.
+- Commit `d4177ef`: Sonnet đúng RL03, sai RL02 (không mở file) và RL04 (có mở file nhưng vẫn giữ số mục, số trang).
+  Opus chưa chạy ở commit này.
+
+Các ca phải giữ chưa chạy lại sau hai lần sửa `SKILL.md`, nên 13/13 chỉ đúng với `805bac6`. Ảnh hưởng tới bài dài chưa đo.
+Tổng 53 lượt, $9,70.
+
 ## Trước/sau: sửa chỗ cần sửa, giữ chỗ đã đúng
 
 Ba ví dụ dưới đây là **đầu ra thật trong lượt hồi quy trên cùng Codex** ngày
