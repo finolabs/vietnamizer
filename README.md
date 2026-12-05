@@ -19,6 +19,8 @@ Skill cho Claude Code, Codex, Antigravity và các agent đọc được Agent S
   <a href="#antigravity-plugin"><img src="https://img.shields.io/badge/Antigravity-plugin-7FE2CE" alt="Antigravity plugin"></a>
 </p>
 
+<p align="center">Vietnamizer của FINOLABS là skill sửa văn AI thành văn người: biên tập bản nháp AI và bản dịch thô thành tiếng Việt tự nhiên, giữ ý, dữ kiện và giọng người viết.</p>
+
 <p align="center"><strong><a href="https://finolabs.io/vi/finolabs/vietnamizer/">Vietnamizer trên finolabs.io</a></strong> · các sản phẩm khác của <a href="https://finolabs.io/vi/">FINOLABS</a></p>
 
 <p align="center">
