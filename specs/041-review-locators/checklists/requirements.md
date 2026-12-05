@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Review comments that point too precisely at locations
+# Specification Quality Checklist: Over-precise locations in comments, and swapped speaker and listener
 
 **Purpose**: Validate specification completeness and quality before implementation
 **Created**: 2026-12-05

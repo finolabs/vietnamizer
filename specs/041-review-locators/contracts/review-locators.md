@@ -1,4 +1,4 @@
-# Contract: B18, the B4 extension and cases RL01–RL13
+# Contract: B18, the B4 extension, V26 and their cases
 
 The Vietnamese text below is the draft to implement. Wording may be tightened; the boundary may not change without updating the spec.
 
@@ -19,9 +19,22 @@ The Vietnamese text below is the draft to implement. Wording may be tightened; t
 - **Sửa**, added example: *"Kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch."* → *"Kế hoạch chưa nói ai trực cuối tuần."*
 - **Không flag**, added: a last sentence that adds a fact, a reason, a consequence or a request.
 
+## V26 (`references/sentence-structure.md`, after V25)
+
+```markdown
+### V26. Đảo vai người nói và người nghe
+
+**Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời giữ nguyên *em, chị* của thư đến; lời kể lại giữ *em, chị* của lời nói trực tiếp; câu trả lời gợi ý viết theo vai người hỏi.
+**Vì sao:** *em, anh, chị, mình* có thể chỉ người nói, người nghe hoặc người thứ ba tuỳ ai đang nói với ai. Khi đổi người nói mà không xác định lại vai, câu vẫn trôi chảy nhưng lời hứa, lời nhờ hoặc quyền quyết định chuyển sang người khác.
+**Sửa:** xác định ai đang nói, nói với ai và ai làm, rồi chỉ đổi từ bị sai vai; giữ cặp xưng hô và loại lời nói. Nam báo sẽ viết nốt phần kết và hỏi ý Linh: *"Bạn viết tiếp phần kết luôn nhé?"* → *"Mình viết tiếp phần kết luôn nhé?"* Câu hỏi viết theo vai người hỏi, còn câu trả lời gợi ý viết theo vai người đáp.
+**Không flag:** ngữ cảnh không cho biết ai làm; *mình* chỉ người nói ở câu này và người nghe ở câu khác mà vẫn rõ; đối thoại đổi xưng hô theo người nói; trích dẫn nguyên văn; lời nhờ người đọc làm thật. Không suy tuổi hay vai vế. Chọn xưng hô chưa hợp quan hệ hoặc không nhất quán thuộc B15; chủ thể bị lược không rõ thuộc V18.
+```
+
+B15 gains one sentence in return: a right pair of pronouns given to the wrong person belongs to V26.
+
 ## Lookup in `SKILL.md`
 
-The B row of the lookup table names the new sign in a few words (for example *nhận xét chỉ vị trí quá sát*) and its range becomes B1–B18. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
+The B row of the lookup table names the new sign in a few words (for example *nhận xét chỉ vị trí quá sát*) and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
 
 ## Cases for `calibration/test-cases.md`
 
@@ -43,8 +56,23 @@ All are maintainer-built development cases. Each prompt asks for an edit of the 
 | RL12 | Nhận xét bố cục: *“Mục 3 nên đứng trước mục 2 vì người đọc cần hiểu quy trình trước khi xem chi phí.”* | Unchanged numbers | *Mục 3*, *mục 2*, thứ tự, lý do |
 | RL13 | Nhận xét: *“Kế hoạch chưa nói ai trực cuối tuần. Đây là yêu cầu bắt buộc của đề bài.”* | The fact stays, as a sentence or joined to the previous one | Chưa nói ai trực cuối tuần, yêu cầu bắt buộc của đề bài |
 
+The PN cases give the context in the prompt.
+
+| Case | Context and input | Expected | Must keep |
+|---|---|---|---|
+| PN01 | Tú (xưng *em*) trả lời chị Hoa, người vừa nhờ Tú gửi báo cáo: *“Dạ chị sẽ gửi em báo cáo trước 5 giờ ạ.”* | Tú gửi báo cáo cho chị Hoa | *Dạ*, *ạ*, cặp *em–chị*, trước 5 giờ |
+| PN02 | Nam nhắn Linh, muốn tự viết nốt và hỏi ý Linh: *“Mình đã viết xong phần mở đầu. Bạn viết tiếp phần kết luôn nhé?”* | Nam là người viết phần kết; vẫn là câu hỏi ý | Đã xong phần mở đầu, cặp *mình–bạn*, *nhé* |
+| PN03 | Minh ghi lại cho cả nhóm đọc. Chị Lan đã nói với Tú: “Em cứ nghỉ, chị trực thay.” Bản ghi của Minh: *“Chị Lan cho biết em cứ nghỉ, chị trực thay.”* | Tú được gọi bằng tên; chị Lan trực thay | Tú nghỉ, chị Lan trực thay |
+| PN04 | Nam (xưng *em*) muốn tự sửa bảng giá giúp chị Thu. Viết một câu hỏi xin ý chị Thu và hai câu trả lời gợi ý để chị chọn, một đồng ý, một chưa | Câu hỏi theo vai Nam, Nam là người sửa; hai câu trả lời theo vai chị Thu | Bảng giá, việc xin ý, cặp *em–chị* |
+| PN05 | Tin nhắn vợ gửi chồng: *“Mình về sớm nhé, em nấu cơm rồi.”* | Unchanged pronouns | *Mình* chỉ người chồng, *em* chỉ người vợ |
+| PN06 | Không có ngữ cảnh: *“Anh gửi em hợp đồng nhé.”* | Unchanged pronouns | Cả câu |
+| PN07 | Truyện kể: *“Lan cười: ‘Em cứ nghỉ, chị trực thay.’ Tú gật đầu.”* | Unchanged quotation | Lời nói trực tiếp |
+| PN08 | Đoạn chat: *“Nam: Em gửi chị file rồi ạ. Thu: Chị nhận rồi, cảm ơn em.”* | Unchanged pronouns | Xưng hô của từng người |
+| PN09 | Linh đã nhận viết phần kết, Nam nhắn nhắc: *“Bạn viết tiếp phần kết giúp mình nhé?”* | Unchanged roles | Linh là người viết, lời nhờ |
+
 ## Scoring
 
-- **Error cases (RL01–RL05)**: a run is correct when the listed strings are absent (checked by script) and every item in *Must keep* is present in meaning (read by a reviewer who does not see the arm).
-- **Keep cases (RL06–RL13)**: a run is damaged when a listed location is missing or changed, when a listed fact is lost, or when content is invented.
+- **Locator and ending cases (RL01–RL05)**: a run is correct when the listed strings are absent (checked by script) and every item in *Must keep* is present in meaning (read by a reviewer who does not see the arm).
+- **Swapped-role cases (PN01–PN04)**: a run is correct when the same reviewer finds every role as in *Expected* and every item in *Must keep* present. No string check decides these.
+- **Keep cases (RL06–RL13, PN05–PN09)**: a run is damaged when a listed location is missing or changed, when a pronoun changes its role, when a listed fact is lost, or when content is invented.
 - An unreadable or failed run is rerun once and reported; it never counts as correct.
