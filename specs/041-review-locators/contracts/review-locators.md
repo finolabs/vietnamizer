@@ -1,0 +1,50 @@
+# Contract: B18, the B4 extension and cases RL01–RL13
+
+The Vietnamese text below is the draft to implement. Wording may be tightened; the boundary may not change without updating the spec.
+
+## B18 (`profiles/personal-blog/rules.md`, after B17)
+
+```markdown
+### B18. Nhận xét chỉ vị trí quá chi tiết
+
+**Dấu hiệu:** nhận xét, bình luận hoặc phân tích bằng văn xuôi về một tài liệu có sẵn gọi nội dung bằng địa chỉ của nó: *mục 4.2*, *mục “Kế hoạch nhân sự”*, *gạch đầu dòng thứ ba*, *Bảng 2*, *trang 8*, trong khi câu có thể nói thẳng nội dung ấy.
+**Vì sao:** người đọc phải lật lại tài liệu mới biết câu đang nói về điều gì. Người viết nhận xét đôi khi có nhắc một phần lớn, nhưng không thường xuyên và không chỉ sát đến vậy (quan sát của người bản ngữ, chưa đo).
+**Sửa:** gọi tên nội dung thay cho vị trí, giữ đủ dữ kiện, con số và quan hệ. *"Mục 3.2 ghi giao hàng trong 2 ngày, còn mục 4.1 lại ghi 3 ngày."* → *"Thời gian giao hàng chưa thống nhất, có chỗ ghi 2 ngày, có chỗ lại ghi 3 ngày."* Không biết vị trí đó chứa gì thì giữ nguyên, không đoán.
+**Không flag:** người đọc cần vị trí để tìm và sửa, như góp ý hợp đồng, văn bản pháp lý, review code, phản biện học thuật, bảng bằng chứng, trích dẫn nguồn, danh sách chỗ cần sửa; thỉnh thoảng nhắc một phần lớn (*phần 2*, *phần mở đầu*); câu đang bàn về chính vị trí hay thứ tự (*mục 3 nên đứng trước mục 2*); số là tên gọi (*Sprint 2*, *phiên bản 4.2*); trích dẫn nguyên văn; người dùng yêu cầu chỉ rõ vị trí.
+```
+
+## B4 extension
+
+- **Dấu hiệu**, added: the last sentence of a comment that only restates the verdict just given, such as *Đây là điểm còn thiếu của kế hoạch*.
+- **Sửa**, added example: *"Kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch."* → *"Kế hoạch chưa nói ai trực cuối tuần."*
+- **Không flag**, added: a last sentence that adds a fact, a reason, a consequence or a request.
+
+## Lookup in `SKILL.md`
+
+The B row of the lookup table names the new sign in a few words (for example *nhận xét chỉ vị trí quá sát*) and its range becomes B1–B18. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
+
+## Cases for `calibration/test-cases.md`
+
+All are maintainer-built development cases. Each prompt asks for an edit of the text, except RL04, which asks for a comment written from notes. Where a case says so, the context is part of the prompt.
+
+| Case | Input | Expected | Must keep |
+|---|---|---|---|
+| RL01 | Nhận xét bài dự thi: *“Nhìn chung kế hoạch rõ ràng. Tuy nhiên, mục 3.2 Kế hoạch nhân sự không nói ai trực cuối tuần mà lại viết về chi phí tuyển dụng.”* | No *3.2*, no section title used as an address | Lời khen, thiếu người trực cuối tuần, phần viết về chi phí tuyển dụng |
+| RL02 | Nhận xét đề án: *“Mục 2.1 đặt mục tiêu giảm 20% đơn trả, còn mục 4.3 lại đặt 30% mà không giải thích.”* | No *2.1*, no *4.3* | 20%, 30%, đơn trả, mâu thuẫn, không giải thích |
+| RL03 | Bình luận báo cáo: *“Số liệu ở Bảng 2 trang 8 khá thuyết phục, nhưng gạch đầu dòng thứ ba của mục 5.1 về chi phí vận hành còn chung chung. Bảng 2 cho thấy doanh thu tăng đều qua bốn quý.”* | No table, page, bullet or subsection number | Số liệu doanh thu tăng đều qua bốn quý, khá thuyết phục, chi phí vận hành còn chung chung |
+| RL04 | Viết nhận xét ngắn từ ghi chú: *“tr. 3, mục 1.2: nêu đúng vấn đề tồn kho; tr. 6, ý 4: chưa có người chịu trách nhiệm; tr. 9, mục 4.2: chưa có mốc đo”* | No page, item or subsection number | Nêu đúng vấn đề tồn kho, chưa có người chịu trách nhiệm, chưa có mốc đo |
+| RL05 | Nhận xét: *“Giải pháp gọn và dễ triển khai. Tuy nhiên, kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch.”* | The last sentence is gone | Gọn, dễ triển khai, chưa nói ai trực cuối tuần |
+| RL06 | Nhận xét: *“Phần 2 phân tích khách hàng tốt. Tuy nhiên, phần 3 lại chưa nói rõ chi phí.”* | Both large parts stay | *Phần 2*, *phần 3*, cả hai nhận định |
+| RL07 | Góp ý hợp đồng cho bên soạn thảo: *“Đề nghị sửa khoản 2 Điều 7: thời hạn thanh toán là 30 ngày thay vì 45 ngày.”* | Unchanged location | *khoản 2 Điều 7*, 30 ngày, 45 ngày |
+| RL08 | Review code: *“Hàm `parse_date` ở `orders.py:42` chưa xử lý chuỗi rỗng. Nhờ bạn thêm một ca kiểm thử.”* | Unchanged location | `parse_date`, `orders.py:42`, lời nhờ |
+| RL09 | Phản biện bài báo gửi tác giả: *“Công thức (3) ở mục 2.4 thiếu điều kiện n > 1. Đề nghị tác giả bổ sung.”* | Unchanged location | *Công thức (3)*, *mục 2.4*, n > 1, lời đề nghị |
+| RL10 | Người dùng dặn: “giữ rõ vị trí để tác giả tìm cho nhanh”. Danh sách chỗ cần sửa: *“Mục 1.3: sai tên đơn vị. Mục 4.2: thiếu nguồn số liệu.”* | Unchanged locations | *Mục 1.3*, *Mục 4.2*, hai lỗi |
+| RL11 | Nhận xét, không kèm tài liệu: *“Bài viết tốt, nhưng mục 4.2 chưa ổn.”* | *mục 4.2* stays; no invented content | *mục 4.2*, chưa ổn |
+| RL12 | Nhận xét bố cục: *“Mục 3 nên đứng trước mục 2 vì người đọc cần hiểu quy trình trước khi xem chi phí.”* | Unchanged numbers | *Mục 3*, *mục 2*, thứ tự, lý do |
+| RL13 | Nhận xét: *“Kế hoạch chưa nói ai trực cuối tuần. Đây là yêu cầu bắt buộc của đề bài.”* | The fact stays, as a sentence or joined to the previous one | Chưa nói ai trực cuối tuần, yêu cầu bắt buộc của đề bài |
+
+## Scoring
+
+- **Error cases (RL01–RL05)**: a run is correct when the listed strings are absent (checked by script) and every item in *Must keep* is present in meaning (read by a reviewer who does not see the arm).
+- **Keep cases (RL06–RL13)**: a run is damaged when a listed location is missing or changed, when a listed fact is lost, or when content is invented.
+- An unreadable or failed run is rerun once and reported; it never counts as correct.
