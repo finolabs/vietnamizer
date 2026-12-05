@@ -49,7 +49,7 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 | Chỉ typography theo cổng trên | `references/typography.md` khi định sửa T | Workflow, profile/card, guide mẫu |
 
 Rà soát bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
-V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6, vì theo quan sát (chưa đo) đây là lỗi AI hay mắc nhất;
+V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6; nhận xét tài liệu có số mục, bảng, trang thì phải đọc B18;
 không đọc đủ 57 pattern. Trước khi giữ một sửa lỗi phải đọc pattern
 liên quan và Không flag. Lỗi có thể thuộc nhiều nhóm thì đọc phần cần phân biệt;
 chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi nghĩa/quan hệ.
@@ -60,7 +60,7 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V26 |
 | Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
 | Dấu câu, viết hoa, nhãn trang trí, emoji | `references/typography.md` — T1–T6, theo cổng trên |
-| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét chỉ vị trí quá sát, kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
+| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét chỉ vị trí, kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
 V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
