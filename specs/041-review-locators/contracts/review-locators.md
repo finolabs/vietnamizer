@@ -24,7 +24,7 @@ The Vietnamese text below is the draft to implement. Wording may be tightened; t
 ```markdown
 ### V26. Đảo vai người nói và người nghe
 
-**Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời chép *em, chị* của thư đến nên đổi người làm; lời kể lại chép *em, chị* của lời nói trực tiếp nên trỏ sang người khác; câu trả lời gợi ý để người đáp nói lại viết theo vai người hỏi.
+**Dấu hiệu:** câu dùng đúng cặp xưng hô nhưng gán sai người: người viết ngỏ ý tự làm mà câu lại nhờ người đọc làm; thư trả lời chép *em, chị* của thư đến nên đổi người làm; lời kể lại chép *em, chị* của lời nói trực tiếp nên trỏ sang người khác; câu trả lời gợi ý, dành cho người đáp nói, lại viết theo vai người hỏi.
 **Vì sao:** những từ như *em, anh, chị* vừa để tự xưng vừa để gọi người nghe, tuỳ ai đang nói với ai (Farris 2012). Khi đổi người nói mà không xác định lại vai, câu vẫn trôi chảy nhưng lời hứa, lời nhờ hoặc quyền quyết định chuyển sang người khác.
 **Sửa:** xác định ai đang nói, nói với ai và ai làm, rồi chỉ đổi từ bị sai vai; giữ cặp xưng hô, thời điểm và loại lời nói (lời hứa, lời nhờ, câu hỏi). Hà ngỏ ý tự đặt phòng họp cho cả nhóm: *"Bạn đặt phòng họp luôn nhé?"* → *"Mình đặt phòng họp luôn nhé?"* Câu hỏi viết theo vai người hỏi, còn câu trả lời gợi ý viết theo vai người đáp.
 **Không flag:** ngữ cảnh không cho biết ai làm; câu nhắc lại đúng việc của người kia (khách viết *"Chị gửi em ảnh rồi"*, nhân viên đáp *"Dạ, chị gửi em ảnh rồi ạ"*); lời kể lại cho chính người được dặn (*"Chị Lan dặn em cứ nghỉ"*); lời kể gián tiếp mà từ xưng hô vẫn rõ chỉ ai (*"Chị Hoa dặn Tú cứ gửi bản nháp để chị xem trước"*); phương án trả lời viết ở ngôi thứ ba; *mình* chỉ người nói ở câu này và người nghe ở câu khác mà vẫn rõ; đối thoại đổi xưng hô theo người nói; trích dẫn nguyên văn; lời nhờ người đọc làm thật. Không suy tuổi hay vai vế. Chọn xưng hô chưa hợp quan hệ hoặc không nhất quán thuộc B15; chủ thể bị lược không rõ thuộc V18.
@@ -34,7 +34,7 @@ B15 gains one sentence in return: a right pair of pronouns given to the wrong pe
 
 ## Lookup in `SKILL.md`
 
-A line of its own under the routing table tells an agent that writes or edits a comment on a document with section numbers or titles, tables or pages to read B18 in `profiles/personal-blog/rules.md`, except on the T1–T6-only route. `scripts/route_budget.py` counts only the files of each route's table row, so this conditional read is outside the byte check. The B row of the lookup table names *nhận xét kết lặp ý* for B4, and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
+A line of its own under the routing table tells an agent that writes or edits a comment on a document with section numbers or titles, list items, tables or pages to read B18 in `profiles/personal-blog/rules.md`, except on the T1–T6-only route. `scripts/route_budget.py` counts only the files of each route's table row, so this conditional read is outside the byte check. The B row of the lookup table names *nhận xét kết lặp ý* for B4, and its range becomes B1–B18. The row for `references/sentence-structure.md` names swapped roles (for example *đảo vai xưng hô*) and its range becomes V24–V26. The bytes come from tightening existing wording in `SKILL.md` without changing what it says.
 
 ## Cases for `calibration/test-cases.md`
 

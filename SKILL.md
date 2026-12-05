@@ -48,7 +48,7 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 | Chỉ review/nhận xét, không sửa | Trước khi nhận xét, đọc năm chốt bên dưới; với cả bài đọc `references/writing-workflow.md` và card; có mẫu đọc `references/voice-from-samples.md`; tra catalog khi cần kiểm pattern | Không tự sửa hoặc coi tên file là bằng chứng đã đọc |
 | Chỉ typography theo cổng trên | `references/typography.md` khi định sửa T | Workflow, profile/card, guide mẫu |
 
-**Viết/sửa nhận xét tài liệu có số/tên mục, bảng, trang** (trừ nhánh T1–T6): đọc B18, `profiles/personal-blog/rules.md`.
+**Viết/sửa nhận xét tài liệu có số/tên mục/ý, bảng, trang** (trừ nhánh T1–T6): đọc B18 `profiles/personal-blog/rules.md`.
 
 Rà soát bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
 V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6;
