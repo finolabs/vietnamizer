@@ -275,7 +275,7 @@ Skill không kiểm được tài khoản hay quyền nói thay thương hiệu 
 
 ## Lịch sử phiên bản
 
-- **0.16.5** — Bắt nhận xét chỉ đích danh số mục, số trang trong khi người đọc không cần tới (B18), và câu kết chỉ nhắc lại nhận định vừa nói (B4); bắt câu trả lời chép nguyên *em, chị* của người kia nên đảo vai người nói và người nghe (V26).
+- **0.16.5** — Bắt nhận xét nêu số mục, số trang mà người đọc không cần tới (B18) và câu kết chỉ nhắc lại nhận định vừa nói (B4); sửa lỗi gán nhầm vai xưng hô khi ngữ cảnh cho biết ai nói với ai và ai làm việc đó (V26).
 - **0.16.4** — Thêm bốn kiểu viết hay gặp: trả lời khách hàng, thông báo nội bộ, tài liệu yêu cầu sản phẩm (PRD, spec) và tin hay thông cáo báo chí. Mỗi kiểu giữ đúng những gì không được tự thêm, như bồi thường cho khách, mức *phải/nên/có thể* hay độ mạnh của *cho biết*.
 - **0.16.3** — Cowork trên máy lưu hồ sơ giọng ngay trong thư mục project (`.vietnamizer/`); trên Chat lưu thêm được bản đầy đủ vào Google Drive của bạn; áp một hồ sơ đã lưu đọc ít hơn khoảng 58%.
 - **0.16.2** — Bắt dấu hai chấm giữa câu văn xuôi (T2, luôn được rà soát cùng gạch ngang); bắt cụm động từ dịch sát từ tiếng Anh (V9) và từ nghề dễ hiểu sai như *bản dịch sát* (V19); luôn rà soát từ ghép bị viết thành từ đơn và *đội* đứng trơ (V20); README gọn lại, banner và sơ đồ thiết lập giọng mới; Vietnamizer tự biên tập 42 file của chính gói.

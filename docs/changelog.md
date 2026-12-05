@@ -6,15 +6,18 @@
 
 ### 0.16.5 (05/12/2026)
 
-Spec 041, hai lỗi hay gặp khi AI nhận xét một tài liệu có sẵn và một lỗi xưng hô. B18 mới trong profile blog bắt
-nhận xét chỉ đích danh số mục, tên mục, ý, bảng hay trang trong khi người đọc không cần vị trí đó để tìm hay sửa bản
-gốc; cách sửa là nói thẳng nội dung, giữ đủ số liệu, quan hệ và mức chắc chắn. B4 bắt thêm câu kết chỉ nhắc lại nhận
-định vừa nói. V26 mới trong `references/sentence-structure.md` bắt câu trả lời, lời thuật lại hay câu trả lời gợi ý
-chép nguyên *em, chị* của người kia nên đảo vai người nói và người nghe. `SKILL.md` thêm một dòng yêu cầu đọc B18 khi
-viết hay sửa nhận xét có vị trí; tuyến sửa nhỏ vẫn vừa ngân sách 14.428 byte, còn lượt đọc B18 chỉ xảy ra khi gặp
-nhận xét như vậy nên nằm ngoài phép đo. Tổng số pattern lên 57. Thêm ca RL01–RL13 và PN01–PN09. Kiểm tra nhanh mỗi ca
-một lượt (`docs/benchmarks.md`): Opus sửa được B18 sau khi `SKILL.md` yêu cầu đọc file, Sonnet vẫn bỏ sót RL02 và
-RL04, và câu đọc B18 bản cuối chưa chạy lại bằng model. Bản nâng cấp không cần làm gì thêm.
+Spec 041 thêm hai pattern và mở rộng một pattern, nhắm vào hai lỗi hay gặp khi AI nhận xét một tài liệu có sẵn và
+một lỗi xưng hô. B18 mới trong profile blog bắt nhận xét nêu số mục, tên mục, ý, bảng hay trang trong khi người đọc
+không cần vị trí đó để tìm hay sửa bản gốc; cách sửa là nói thẳng nội dung, giữ đủ số liệu, quan hệ và mức chắc chắn.
+B4 bắt thêm câu kết chỉ nhắc lại nhận định vừa nói. V26 mới trong `references/sentence-structure.md` sửa lỗi gán nhầm
+vai khi ngữ cảnh cho biết ai nói với ai và ai làm: người viết ngỏ ý tự làm mà câu lại nhờ người đọc, thư trả lời hay
+lời kể lại chép nguyên *em, chị* của người kia nên đổi người làm, câu trả lời gợi ý viết theo vai người hỏi.
+`SKILL.md` thêm một dòng yêu cầu đọc B18 khi viết hay sửa nhận xét có vị trí; tuyến sửa nhỏ vẫn vừa ngân sách 14.428
+byte, còn lượt đọc B18 chỉ xảy ra khi gặp nhận xét như vậy nên nằm ngoài phép đo. Tổng số pattern lên 57. Thêm ca
+RL01–RL13 và PN01–PN09. Kiểm tra nhanh, mỗi ca một lượt và không so với 0.16.4 (`docs/benchmarks.md`): ở lượt đầu,
+Opus sửa đúng 2/4 ca B18, Sonnet 0/4. Sau đó `SKILL.md` được sửa để yêu cầu đọc B18 và chỉ các ca hỏng được chạy lại:
+Opus đúng RL01 và RL02; ở lần sửa thứ hai, Sonnet đúng RL03 nhưng vẫn bỏ sót RL02 và RL04, còn Opus không chạy lại.
+Câu đọc B18 bản cuối chưa chạy lại bằng model. Khi nâng cấp, bạn không cần làm thêm bước nào.
 
 ### 0.16.4 (27/11/2026)
 
@@ -193,7 +196,7 @@ cách chuyển nằm trong [hướng dẫn cài](installation.md#codex-plugin). 
 
 Mô tả hiển thị của plugin dùng chung một câu tiếng Việt ở cả ba manifest và catalog, kèm bộ từ khóa thống nhất.
 
-- **0.16.5** — B18 mới bắt nhận xét chỉ đích danh số mục, số trang mà người đọc không cần; B4 bắt câu kết chỉ nhắc lại nhận định; V26 mới bắt đảo vai người nói và người nghe khi chép nguyên *em, chị*. Lên 57 pattern.
+- **0.16.5** — B18 mới bắt nhận xét nêu số mục, số trang mà người đọc không cần; B4 bắt câu kết chỉ nhắc lại nhận định; V26 mới sửa lỗi gán nhầm vai khi ngữ cảnh cho biết ai nói với ai và ai làm. Lên 57 pattern.
 - **0.16.4** — Bốn style card mới: `customer-reply`, `internal-announcement`, `product-requirements`, `news-report`; danh sách card theo họ, `SKILL.md` không lớn thêm. Giữ 55 pattern.
 - **0.16.3** — Hồ sơ giọng lưu được trong thư mục project (`.vietnamizer/`) và bản đầy đủ trong Google Drive của bạn; tuyến hồ sơ giọng tách theo việc, áp hồ sơ đọc ít hơn khoảng 58%. Constitution lên 2.11.0. Giữ 55 pattern.
 - **0.16.2** — T2 bắt cả dấu hai chấm giữa câu văn xuôi và luôn được rà; V9, V19 bắt cách nói dịch sát và từ nghề dễ hiểu sai; V20 luôn được soát, gồm *đội* đứng trơ; banner README mới. Giữ 55 pattern. Chưa chạy agent trên các ca mới.
