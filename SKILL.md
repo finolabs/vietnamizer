@@ -14,7 +14,7 @@ metadata:
 
 Viết từ ý được giao hoặc biên tập phần được giao, giữ nghĩa và đúng giọng. Core này sở hữu
 phạm vi, thứ tự đọc và các chốt; catalog được trỏ bên dưới sở hữu duy nhất nội dung pattern.
-Không nạp toàn bộ thư viện. Không suy tác giả AI từ văn phong hoặc kết quả rà lỗi.
+Không suy tác giả AI từ văn phong hoặc kết quả rà lỗi.
 
 ## Trước khi làm
 
@@ -30,7 +30,7 @@ văn thì bảo toàn. Thuật ngữ chỉ đặt trong ngoặc để nhấn kh�
 
 Pháp quy/hợp đồng/công văn/quy chế; cổ phong/nghi lễ/tang lễ/văn khấn; changelog/commit/error/UI;
 thơ/văn chương có nhịp chủ ý: chỉ rà soát T1–T6, không profile/card, không sáng tác trong nhánh này.
-Văn xuôi còn lại: T chỉ sửa khi có ít nhất một lỗi V1–V25 trong phần văn bản được giao, trừ T2 (gạch
+Văn xuôi còn lại: T chỉ sửa khi có ít nhất một lỗi V1–V26 trong phần văn bản được giao, trừ T2 (gạch
 ngang hoặc dấu hai chấm giữa câu làm mờ quan hệ ý) luôn được rà soát; lỗi
 nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Không tự thống nhất biến thể chính tả
 đang dùng nhất quán; quy chuẩn được giao có thể quyết định cách viết, không đổi tên riêng.
@@ -48,26 +48,28 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 | Chỉ review/nhận xét, không sửa | Trước khi nhận xét, đọc năm chốt bên dưới; với cả bài đọc `references/writing-workflow.md` và card; có mẫu đọc `references/voice-from-samples.md`; tra catalog khi cần kiểm pattern | Không tự sửa hoặc coi tên file là bằng chứng đã đọc |
 | Chỉ typography theo cổng trên | `references/typography.md` khi định sửa T | Workflow, profile/card, guide mẫu |
 
-Rà soát văn bản bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
-V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6, vì theo quan sát (chưa đo) đây là lỗi AI hay mắc nhất;
-không biến rà soát thành vòng đọc đủ 55 pattern. Trước khi giữ một sửa lỗi phải đọc pattern
-liên quan và Không flag. Nếu một lỗi có thể thuộc nhiều nhóm, đọc phần cần phân biệt;
+**Viết/sửa nhận xét tài liệu có số/tên mục/ý, bảng, trang** (trừ nhánh T1–T6): đọc B18 `profiles/personal-blog/rules.md`.
+
+Rà soát bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
+V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6;
+không đọc đủ 57 pattern. Trước khi giữ một sửa lỗi phải đọc pattern
+liên quan và Không flag. Lỗi có thể thuộc nhiều nhóm thì đọc phần cần phân biệt;
 chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi nghĩa/quan hệ.
 
 | Nghi vấn | Catalog canonical |
 |---|---|
 | Thiếu hư từ, bổ ngữ, loại từ, tiếng trong từ; dấu thời gian, câu hỏi | `references/missing-words.md` — V1–V8,V20 |
-| Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V25 |
+| Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V26 |
 | Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
 | Dấu câu, viết hoa, nhãn trang trí, emoji | `references/typography.md` — T1–T6, theo cổng trên |
-| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing | `profiles/personal-blog/rules.md` — B1–B17 |
+| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
 V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
-Catalog là bảng tra, không phải lệnh đọc mọi nhóm hay mẫu để cài vào bài. Tra từng mục hoặc
+Catalog là bảng tra, không phải lệnh đọc mọi nhóm/mẫu để cài vào bài. Tra từng mục hoặc
 khoảng heading khi công cụ hỗ trợ; nếu chỉ đọc được cả file, dừng ở file cần dùng. File đã nạp
-và còn nguyên trong context không cần đọc lại. Được cấp inline hết thì chỉ áp đúng phần, không
-nói đã gỡ context. Không có công cụ thì dùng phần được cấp, nêu giới hạn cần thiết.
+và còn nguyên trong context không đọc lại. Được cấp inline hết thì chỉ áp đúng phần, không
+nói đã gỡ context. Không có công cụ thì dùng phần được cấp, nêu giới hạn.
 
 ## Chọn card khi làm bài
 

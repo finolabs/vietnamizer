@@ -13,11 +13,11 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | File | Vai trò |
 |---|---|
 | `SKILL.md` | Kiểm tra thể loại, bộ điều phối tuyến đọc, cổng dữ liệu/thể loại, năm chốt và cách trả kết quả; uỷ quyền nội dung V/T cho catalog. **Đây là nguồn chuẩn.** |
-| `profiles/personal-blog/rules.md` | B1–B17 cho blog, bài cá nhân, nội dung công việc và marketing |
+| `profiles/personal-blog/rules.md` | B1–B18 cho blog, bài cá nhân, nội dung công việc và marketing |
 | `profiles/personal-blog/styles/` | Năm style card tương thích với profile có tác giả hiện diện |
 | `profiles/enterprise-technical/rules.md` | K1–K7 cùng các giới hạn riêng của tài liệu kỹ thuật, doanh nghiệp và học thuật |
 | `profiles/enterprise-technical/styles/` | Sáu style card cho hướng dẫn kỹ thuật, vận hành, học thuật, thông báo nội bộ, tài liệu yêu cầu và tin |
-| `references/missing-words.md`, `references/sentence-structure.md`, `references/terms-and-lead-ins.md` | Nguồn canonical duy nhất V1–V25, chia theo nghi vấn; không đọc cả ba mặc định |
+| `references/missing-words.md`, `references/sentence-structure.md`, `references/terms-and-lead-ins.md` | Nguồn canonical duy nhất V1–V26, chia theo nghi vấn; không đọc cả ba mặc định |
 | `references/typography.md` | Nguồn canonical duy nhất T1–T6; cổng áp dụng ở core |
 | `references/writing-workflow.md` | Workflow meaning-first cho bài/phần có tổ chức, không dùng cho sửa nhỏ |
 | `references/style-sources.md` | Metadata/link tham chiếu chuyên môn, chỉ đọc khi được giao tìm/chọn nguồn |
@@ -39,7 +39,7 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `README.md` | Giới thiệu ngắn, ví dụ, sơ đồ thiết lập giọng, cài nhanh và điều hướng tài liệu |
 | `docs/installation.md`, `docs/usage.md` | Cài đặt theo nền tảng, cách dùng, phạm vi và dữ liệu |
 | `docs/style-and-voice.md`, `docs/architecture.md` | Giọng mẫu/phong cách và cấu trúc nguồn; trỏ về quy tắc canonical |
-| `docs/patterns.md`, `docs/changelog.md`, `docs/sources.md` | Danh mục đủ 55 pattern, lịch sử phiên bản và nguồn có mức độ tin cậy |
+| `docs/patterns.md`, `docs/changelog.md`, `docs/sources.md` | Danh mục đủ 57 pattern, lịch sử phiên bản và nguồn có mức độ tin cậy |
 | `docs/benchmarks.md`, `docs/figures/` | Chỉ mục bằng chứng, hình README, dữ liệu nguồn và công cụ vẽ tùy chọn; không phải raw benchmark |
 | `CONTRIBUTING.md` | Hướng dẫn góp ca sửa sai, kiểm offline, bootstrap tooling và ranh giới source/local |
 | `LICENSE` | MIT notice của sản phẩm, bắt buộc có trong cả hai archive |
@@ -96,10 +96,10 @@ Chúng không phải hướng dẫn chạy, không chứng minh hiệu quả cho
 
 Đây là quyết định kiến trúc quan trọng nhất của repo.
 
-- V1–V25 trong các catalog do `SKILL.md` chỉ định kiểm tra cách dùng từ và cấu trúc câu. Chúng chỉ chạy trên các thể loại được phép biên tập, đồng thời phải tuân theo mục **Không flag** của từng pattern.
-- B1–B17 và K1–K7 phụ thuộc vào thể loại, người đọc và giọng văn. Chúng nằm trong `profiles/`.
+- V1–V26 trong các catalog do `SKILL.md` chỉ định kiểm tra cách dùng từ và cấu trúc câu. Chúng chỉ chạy trên các thể loại được phép biên tập, đồng thời phải tuân theo mục **Không flag** của từng pattern.
+- B1–B18 và K1–K7 phụ thuộc vào thể loại, người đọc và giọng văn. Chúng nằm trong `profiles/`.
 
-Nếu một cách viết tự nhiên trong công văn nhưng dễ thành sáo ngữ trong blog, hãy xử lý nó ở profile. Không đưa vào V1–V25 như một lỗi áp dụng cho mọi văn bản.
+Nếu một cách viết tự nhiên trong công văn nhưng dễ thành sáo ngữ trong blog, hãy xử lý nó ở profile. Không đưa vào V1–V26 như một lỗi áp dụng cho mọi văn bản.
 
 Style card không phải tầng pattern thứ năm. Nó chỉ giải các lựa chọn đều hợp lệ sau khi cổng thể loại
 đã chọn đúng profile; quyền sửa lỗi hoặc điều chỉnh theo mẫu do chế độ trong `SKILL.md` quyết định. Mỗi profile family giữ pattern trong `rules.md` và card tương thích trong

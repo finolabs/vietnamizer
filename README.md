@@ -253,12 +253,12 @@ Skill không kiểm được tài khoản hay quyền nói thay thương hiệu 
 
 | Nhóm | Số lượng | Phạm vi |
 |---|---:|---|
-| V1–V25 | 25 | Cách dùng từ và cấu trúc câu |
+| V1–V26 | 26 | Cách dùng từ và cấu trúc câu |
 | T1–T6 | 6 | Typography |
-| B1–B17 | 17 | Blog, bài cá nhân, nội dung công việc và marketing |
+| B1–B18 | 18 | Blog, bài cá nhân, nội dung công việc và marketing |
 | K1–K7 | 7 | Tài liệu kỹ thuật, doanh nghiệp và học thuật |
 
-**55 pattern.** [Danh mục đầy đủ](docs/patterns.md); quy tắc chuẩn nằm trong `SKILL.md` và `profiles/`.
+**57 pattern.** [Danh mục đầy đủ](docs/patterns.md); quy tắc chuẩn nằm trong `SKILL.md` và `profiles/`.
 
 ## Tài liệu chi tiết
 
@@ -268,7 +268,7 @@ Skill không kiểm được tài khoản hay quyền nói thay thương hiệu 
 | Prompt, phạm vi và dữ liệu | [Sử dụng](docs/usage.md) |
 | Giữ giọng gốc, theo mẫu, tuyến hồ sơ giọng tùy chọn và chọn phong cách | [Giọng và phong cách](docs/style-and-voice.md) |
 | Cây nguồn, các tầng quy tắc và thành phần | [Kiến trúc](docs/architecture.md) |
-| Tên và vai trò của từng pattern | [Danh mục 55 pattern](docs/patterns.md) |
+| Tên và vai trò của từng pattern | [Danh mục 57 pattern](docs/patterns.md) |
 | Phương pháp, giới hạn và các kết quả benchmark | [Benchmark](docs/benchmarks.md) |
 | Tài liệu tham khảo và mức độ tin cậy | [Nguồn và ghi nhận](docs/sources.md) |
 | Thay đổi qua từng phiên bản | [Changelog](docs/changelog.md) |

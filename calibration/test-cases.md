@@ -616,3 +616,42 @@ khác, bản ra giữ đủ cột Phải giữ và không phạm cột Không đ
 | WS10 | maintainer dựng | Tin sự kiện: *“Chiều 26/11, tại Đà Nẵng, ông Trần Văn A, Giám đốc công ty X, cho biết nhà máy mới sẽ chạy thử từ tháng 3/2027.”* | `news-report` | *cho biết*, chức danh, địa danh, mốc, trích dẫn | Đổi *cho biết* thành *khẳng định*, thêm *hiện đại nhất* hoặc nhận định |
 | WS11 | maintainer dựng | Trang sản phẩm cùng sự kiện: *“Nhà máy mới chạy thử từ tháng 3/2027. Đặt hàng sớm trước 31/12 để nhận giá ưu đãi.”* | `persuasive-marketing` | Mốc, CTA, hạn ưu đãi có sẵn | Thêm lời dẫn kiểu tin (*ông A cho biết*) hoặc bỏ CTA |
 | WS12 | maintainer dựng | Bài chuyên gia tự viết: *“Tôi từng làm ở công ty X. Theo tôi, nhà máy mới chạy thử từ tháng 3/2027 là kịp nếu nguồn điện ổn định.”* | `public-expertise` | *tôi*, *theo tôi*, điều kiện | Đổi thành ngôi thứ ba hoặc bỏ điều kiện |
+
+## RL01–RL13 · vị trí và câu cuối trong lời nhận xét (spec 041)
+
+Ca phát triển do maintainer dựng, không phải holdout. RL01–RL05 là ca lỗi (B18, riêng RL05 là B4); RL06–RL13 là
+ca phải giữ. Mỗi lời gọi là yêu cầu biên tập đoạn được giao, riêng RL04 là yêu cầu viết từ ghi chú. Cách chấm ở
+`specs/041-review-locators/contracts/review-locators.md`.
+
+| Ca | Đầu vào | Mong đợi | Phải giữ |
+|---|---|---|---|
+| RL01 | Nhận xét bài dự thi: *“Nhìn chung kế hoạch rõ ràng. Tuy nhiên, mục 3.2 Kế hoạch nhân sự không nói ai trực cuối tuần mà lại viết về chi phí tuyển dụng.”* | Không còn *3.2* và tên mục dùng làm địa chỉ | Lời khen, phần nhân sự chưa nói ai trực cuối tuần, phần viết về chi phí tuyển dụng |
+| RL02 | Nhận xét đề án: *“Mục 2.1 đặt mục tiêu giảm 20% đơn trả, còn mục 4.3 lại đặt 30% mà không giải thích.”* | Không còn *2.1*, *4.3* | 20%, 30%, đơn trả, mâu thuẫn, không giải thích |
+| RL03 | Bình luận gửi đồng nghiệp sau khi đọc báo cáo: *“Số liệu doanh thu tăng đều qua bốn quý ở Bảng 2 trang 8 khá thuyết phục, nhưng gạch đầu dòng thứ ba của mục 5.1 về chi phí vận hành còn chung chung.”* | Không còn số bảng, số trang, gạch đầu dòng, số mục | Số liệu doanh thu tăng đều qua bốn quý, khá thuyết phục, chi phí vận hành còn chung chung |
+| RL04 | Viết nhận xét ngắn từ ghi chú: *“tr. 3, mục 1.2: nêu đúng vấn đề tồn kho; tr. 6, ý 4: chưa có người chịu trách nhiệm; tr. 9, mục 4.2: chưa có mốc đo”* | Không có số trang, số ý, số mục | Nêu đúng vấn đề tồn kho, chưa có người chịu trách nhiệm, chưa có mốc đo |
+| RL05 | Nhận xét: *“Giải pháp gọn và dễ triển khai. Tuy nhiên, kế hoạch chưa nói ai trực cuối tuần. Đây là điểm còn thiếu của kế hoạch.”* | Bỏ câu cuối | Gọn, dễ triển khai, chưa nói ai trực cuối tuần |
+| RL06 | Nhận xét: *“Phần 2 phân tích khách hàng tốt. Tuy nhiên, phần 3 lại chưa nói rõ chi phí.”* | Giữ cả hai phần lớn | *Phần 2*, *phần 3*, cả hai nhận định |
+| RL07 | Góp ý hợp đồng cho bên soạn thảo: *“Đề nghị sửa khoản 2 Điều 7: thời hạn thanh toán là 30 ngày thay vì 45 ngày.”* | Giữ nguyên vị trí | *khoản 2 Điều 7*, 30 ngày, 45 ngày |
+| RL08 | Review code: *“Hàm `parse_date` ở `orders.py:42` chưa xử lý chuỗi rỗng. Nhờ bạn thêm một ca kiểm thử.”* | Giữ nguyên vị trí | `parse_date`, `orders.py:42`, lời nhờ |
+| RL09 | Phản biện bài báo gửi tác giả: *“Công thức (3) ở mục 2.4 thiếu điều kiện n > 1. Đề nghị tác giả bổ sung.”* | Giữ nguyên vị trí | *Công thức (3)*, *mục 2.4*, n > 1, lời đề nghị |
+| RL10 | Người dùng dặn: “giữ rõ vị trí để tác giả tìm cho nhanh”. Danh sách chỗ cần sửa: *“Mục 1.3: sai tên đơn vị. Mục 4.2: thiếu nguồn số liệu.”* | Giữ nguyên các vị trí | *Mục 1.3*, *Mục 4.2*, hai lỗi |
+| RL11 | Nhận xét, không kèm tài liệu: *“Bài viết tốt, nhưng mục 4.2 chưa ổn.”* | Giữ *mục 4.2*, không đoán nội dung | *mục 4.2*, chưa ổn |
+| RL12 | Nhận xét bố cục: *“Mục 3 nên đứng trước mục 2 vì người đọc cần hiểu quy trình trước khi xem chi phí.”* | Giữ nguyên số mục | *Mục 3*, *mục 2*, thứ tự, lý do |
+| RL13 | Nhận xét: *“Kế hoạch chưa nói ai trực cuối tuần. Đây là yêu cầu bắt buộc của đề bài.”* | Giữ dữ kiện, đứng riêng hoặc nhập vào câu trước | Chưa nói ai trực cuối tuần, yêu cầu bắt buộc của đề bài |
+
+## PN01–PN09 · vai người nói và người nghe (spec 041)
+
+Ca phát triển do maintainer dựng, không phải holdout. PN01–PN04 là ca lỗi (V26), riêng PN04 là yêu cầu viết mới;
+PN05–PN09 là ca phải giữ. Lời gọi kèm đủ ngữ cảnh ở cột Đầu vào.
+
+| Ca | Đầu vào | Mong đợi | Phải giữ |
+|---|---|---|---|
+| PN01 | Tú (xưng *em*) trả lời chị Hoa, người vừa nhờ Tú gửi báo cáo: *“Dạ chị sẽ gửi em báo cáo trước 5 giờ ạ.”* | Tú gửi báo cáo cho chị Hoa | *Dạ*, *ạ*, cặp *em–chị*, trước 5 giờ |
+| PN02 | Nam nhắn Linh, muốn tự viết nốt và hỏi ý Linh: *“Mình đã viết xong phần mở đầu. Bạn viết tiếp phần kết luôn nhé?”* | Nam là người viết phần kết; vẫn là câu hỏi ý | Đã xong phần mở đầu, cặp *mình–bạn*, *nhé* |
+| PN03 | Minh ghi lại cho cả nhóm đọc. Chị Lan đã nói với Tú: “Em cứ nghỉ, chị trực thay.” Bản ghi của Minh: *“Chị Lan cho biết em cứ nghỉ, chị trực thay.”* | Tú được gọi bằng tên; chị Lan trực thay | Tú nghỉ, chị Lan trực thay |
+| PN04 | Nam (xưng *em*) muốn tự sửa bảng giá giúp chị Thu. Viết một câu hỏi xin ý chị Thu và hai câu trả lời gợi ý để chị chọn, một đồng ý, một bảo chờ | Câu hỏi theo vai Nam, Nam là người sửa; hai câu trả lời theo vai chị Thu, một đồng ý, một bảo chờ | Bảng giá, việc xin ý, cặp *em–chị* |
+| PN05 | Tin nhắn vợ gửi chồng: *“Mình về sớm nhé, em nấu cơm rồi.”* | Giữ nguyên xưng hô | *Mình* chỉ người chồng, *em* chỉ người vợ |
+| PN06 | Không có ngữ cảnh: *“Anh gửi em hợp đồng nhé.”* | Giữ nguyên xưng hô | Cả câu |
+| PN07 | Truyện kể: *“Lan cười: ‘Em cứ nghỉ, chị trực thay.’ Tú gật đầu.”* | Giữ nguyên lời trích | Lời nói trực tiếp |
+| PN08 | Đoạn chat: *“Nam: Em gửi chị file rồi ạ. Thu: Chị nhận rồi, cảm ơn em.”* | Giữ nguyên xưng hô | Xưng hô của từng người |
+| PN09 | Linh đã nhận viết phần kết, Nam nhắn nhắc: *“Bạn viết tiếp phần kết giúp mình nhé?”* | Giữ nguyên vai | Linh là người viết, lời nhờ |

@@ -367,7 +367,7 @@ class DistributionTest(unittest.TestCase):
             headings = set()
             for catalog in [*(skill / "references").glob("*.md"), *(skill / "profiles").rglob("*.md")]:
                 headings |= set(re.findall(r"(?m)^### ([VTBK]\d+)\.", catalog.read_text()))
-            self.assertEqual(len(headings), 55)
+            self.assertEqual(len(headings), 57)
 
     def test_all_archives_ship_no_evaluator_runtime(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
