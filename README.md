@@ -37,6 +37,8 @@ gần với chính bạn, nhưng đó là niềm tin chứ chưa phải số đo
 **Không cần API key; gói không có mã gọi mạng.** Văn bản vẫn đi qua host bạn dùng
 ([Quyền riêng tư](#quyền-riêng-tư)).
 
+**Gọn nhẹ:** Vietnamizer chỉ có hai skill. Đầu mỗi phiên, phần mô tả của hai skill này chiếm khoảng 150 token; hướng dẫn đầy đủ của từng skill chỉ được nạp khi bạn dùng đến skill đó.
+
 [Cài nhanh](#cài-nhanh) · [Dùng ngay](#dùng-ngay) · [Thiết lập giọng](#thiết-lập-giọng-của-bạn) · [Tài liệu](#tài-liệu-chi-tiết)
 
 ## Vietnamizer hữu ích ở đâu?
