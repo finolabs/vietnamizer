@@ -41,7 +41,7 @@ My Drive/
 
 The Drive part owns the outcome of this lookup. Its answer is the only one the user gets: the call part adds no second message after it.
 
-A compact copy's target and a location the user names go through the same checks before they are read. When the user declines, the compact copy is applied, or the edit keeps the draft's own voice. A location the user gives after a miss belongs to the same call and needs no new consent to read; a location given on its own needs one question that names it. The agent offers to add a row only for a file in the standard folder.
+A compact copy's target and a location the user names go through the same checks before they are read. When the user declines, the compact copy is applied, or the edit keeps the draft's own voice. A location the user gives after a miss belongs to the same call and needs no new consent to read; a location given on its own needs one question that names it. The call part hands a Drive location over to the Drive part and does nothing more with it: no local path check and no local registry row. There the agent finds exactly the folder and file the user named, runs the checks above, checks the header and applies the profile; without a compact copy, a failure means editing in the draft's own voice. It may then offer to add a row, only for a file in the standard folder, and that writes the registry only.
 
 Calling a profile and reading a compact copy's target need only a Drive read tool. Offering Drive as a store needs the create and read tools.
 
@@ -51,10 +51,11 @@ Two folders or two files of the same name: ask, showing the modification times. 
 
 ## Saving or copying a profile
 
-1. After the user picks Drive, look before asking, at metadata only: the folder, its sharing, an existing `<slug>.md` and `registry.json`. Read the registry under the same checks as in a call.
-2. Ask one question that covers everything that will happen: the folder (and that it will be created), `<slug>.md`, the registry row, any sharing found, any file that is overwritten, and any old version that goes to the trash. The save part asks no separate question about the folder or the row for a Drive save.
+1. The folder comes first. Saving goes to the standard folder unless the user picks another one. In another folder, only that folder and the target file are looked at; the standard folder and its registry are not.
+   Then look before asking: the metadata and sharing of the folder and of an existing `<slug>.md`, and, in the standard folder, the content of `registry.json` under the same checks as in a call. A registry that cannot be used is settled here: replace it with a new one, or save the profile without a row.
+2. Ask one question that covers everything that will happen: the folder (and that it will be created), `<slug>.md`, the registry row, any sharing found (the yes then also covers writing to that shared place), any file that is overwritten, and any old version that goes to the trash. The save part asks no separate question about the folder or the row for a Drive save.
 3. Create the profile file, or replace the existing one as "Replacing a file" says, and check it.
-4. Read the registry again, change only this row, and write it. If it changed so that the approved question no longer covers the write, ask again.
+4. Read the registry again just before writing, change only this row, and write it. If it changed so that the approved question no longer covers the write, ask again.
 5. Report each file that was written. If step 4 fails, say that the profile is saved but can be called by its location only.
 
 A backslash before punctuation or changed spaces in text the connector returns come from its reader. What is written therefore has a known source:
@@ -65,7 +66,7 @@ A backslash before punctuation or changed spaces in text the connector returns c
 
 A copy takes the stored text unchanged and leaves the original in place. If a local registry has the same slug, the agent says the local copy is used first on this machine and asks once whether to remove that row.
 
-In a folder the user chose instead, step 4 is skipped and the agent says that other hosts need the location.
+In a folder the user chose instead, the question names no registry, step 4 is skipped and the agent says that other hosts need the location.
 
 ## Replacing a file
 
@@ -74,7 +75,7 @@ Applies to a profile update and to `registry.json`.
 - **A tool that writes content into an existing file is visible**: use it.
 - **Otherwise**, after a yes to a question that says the old file goes to the Drive trash:
   1. Check that the old file has not changed since it was read, and that it can be trashed. If either fails, write nothing and explain.
-  2. Create the new file. Using the id the connector returned, check its name and folder, then read it and compare the whole content with what was meant to be written, ignoring only the reader's own changes. For the registry, every other row and field must still be there. If the check fails, keep the old file where it is and say which file is which.
+  2. Create the new file. Using the id the connector returned, check its name and folder, then read it by that id and compare the whole content with what was meant to be written. Two files of one name are expected at this moment, so the rule on duplicate names does not apply. The comparison uses the exact content from a download tool. With only a text reader, the text must match once the reader's backslashes are removed, and the size in bytes must match too; a registry must parse to the same data. A host that can do neither cannot replace the file. For the registry, every other row and field must still be there. If the check fails, keep the old file where it is and say which file is which.
   3. Trash the old file, by the id checked in step 1. If that fails, say that two files now exist and which one is new.
 
 When the registry must be replaced while saving, the question in "Saving" says so too.

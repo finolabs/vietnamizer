@@ -17,3 +17,17 @@ Codex (`gpt-6.2-sol`, medium) reviewed `0be98ef..ec18ca1` for code and security,
 | C4 | MEDIUM | A host with only a read tool can no longer follow a compact copy's target | Fix now |
 | C5 | MEDIUM | Public text claims other hosts work before any run is recorded | Fix now |
 | C6 | LOW | Route names are matched as substrings in the budget test | Fix now, two lines |
+
+## Round 2, 15/12/2026
+
+Codex re-reviewed `ec18ca1..08a5530`. Closed: S1, S2, S3, C3, C4, C6. Both verdicts: changes requested, nothing above MEDIUM.
+
+| # | Severity | Finding | Disposition |
+|---|---|---|---|
+| C1 | MEDIUM | The registry's content is first read after the profile is written | Fix now |
+| C2 | MEDIUM | A Drive location given after a miss still reaches the local path checks | Fix now |
+| C5 | MEDIUM | README and the style guide still promise more than was run | Fix now |
+| S4 | MEDIUM | The check before trashing conflicts with the duplicate-name rule and can miss lost spaces | Fix now |
+| S5 | MEDIUM | PRIVACY says the registry never holds paths, while unknown fields are kept | Fix now |
+| S6 | MEDIUM | Saving to another folder still inspects the standard folder | Fix now |
+| C7 | LOW | The baselines of the two new routes sit below their limits | Fix now, two numbers |
