@@ -668,7 +668,7 @@ class SkillContractTest(unittest.TestCase):
             "thấy công cụ tạo và đọc file của connector Google Drive",
             "Không thấy công cụ Drive thì không nhắc tới Drive",
             "ngang các kho khác trên mọi host",
-            "dự định gọi được từ host khác",
+            "gọi lại được từ host khác nếu host ấy có cùng connector",
             "không hỏi riêng về thư mục hay dòng sổ",
             "`references/voice-profile-drive.md` mục 9",
             "không vào sổ project hay sổ ở home",

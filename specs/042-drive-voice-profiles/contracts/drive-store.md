@@ -43,7 +43,7 @@ The Drive part owns the outcome of this lookup. Its answer is the only one the u
 
 A compact copy's target and a location the user names go through the same checks before they are read. When the user declines, the compact copy is applied, or the edit keeps the draft's own voice. A location the user gives after a miss belongs to the same call and needs no new consent to read; a location given on its own needs one question that names it. The agent offers to add a row only for a file in the standard folder.
 
-Reading a compact copy's target needs only a Drive read tool. Offering Drive as a store needs the create and read tools.
+Calling a profile and reading a compact copy's target need only a Drive read tool. Offering Drive as a store needs the create and read tools.
 
 When the user names a Google account and another one is visibly connected, the agent says which one is connected and asks before it reads or writes anything in Drive.
 

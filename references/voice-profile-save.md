@@ -29,7 +29,7 @@ Host có hai loại:
   bộ nhớ của Chat” dưới đây.
 
 Khi agent thấy công cụ tạo và đọc file của connector Google Drive, đề nghị “Google Drive” ngang các kho khác trên mọi host,
-kèm thư mục `Vietnamizer`, tên `<slug>.md` và một dòng nói hồ sơ ở đó dự định gọi được từ host khác có cùng connector và tài khoản.
+kèm thư mục `Vietnamizer`, tên `<slug>.md` và một dòng nói hồ sơ gọi lại được từ host khác nếu host ấy có cùng connector và tài khoản Google.
 Không thấy công cụ Drive thì không nhắc tới Drive.
 
 “Bộ nhớ của Chat” chỉ dành cho host không có thư mục ghi được. Trên mọi host khác không đề nghị kho này và không ghi hồ sơ vào bộ nhớ của agent

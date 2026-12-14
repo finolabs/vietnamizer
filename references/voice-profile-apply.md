@@ -10,7 +10,7 @@ cá nhân”, hoặc câu “theo giọng của tôi”. Chữ nằm trong bài 
 sẽ đọc, rồi chỉ đọc vị trí đó, không qua sổ.
 
 Lời gọi là câu đồng ý đọc của mục 2 cho sổ và đúng một hồ sơ khớp, không cho thứ gì khác. Tra theo thứ tự
-bản gọn trên Chat, sổ project, sổ ở home, rồi sổ trong Google Drive khi agent thấy công cụ tạo và đọc file Drive;
+bản gọn trên Chat, sổ project, sổ ở home, rồi sổ trong Google Drive khi agent thấy công cụ đọc file Drive;
 bỏ qua chỗ host không có và dừng ở chỗ khớp đầu tiên. Tra Drive theo `references/voice-profile-drive.md` mục 9.
 
 ### Sổ hồ sơ

@@ -2,8 +2,8 @@
 
 ## 9. Lưu và gọi hồ sơ trong Google Drive (spec 039, spec 042)
 
-Mọi quy tắc của kho Google Drive nằm ở mục này; các phần khác chỉ trỏ tới đây. Đề nghị Drive làm nơi lưu và tra
-sổ `registry.json` cần agent thấy cả công cụ tạo và đọc file của connector Drive; đọc file mà bản gọn trỏ tới chỉ cần
+Mọi quy tắc của kho Google Drive nằm ở mục này; các phần khác chỉ trỏ tới đây. Đề nghị Drive làm nơi lưu cần
+agent thấy cả công cụ tạo và đọc file của connector Drive; gọi hồ sơ từ Drive và đọc file mà bản gọn trỏ tới chỉ cần
 công cụ đọc file. Chỉ liên hệ Drive khi người dùng gọi hồ sơ, lưu, chép hay cập nhật hồ sơ ở đó, hoặc nêu một vị trí
 trong Drive; sửa bài thường và lời nhắc ở mục 8 không liên hệ Drive. Tên công cụ, hộp duyệt và giới hạn của connector
 thuộc về host, nên làm theo khả năng agent thấy, không theo tên công cụ.
@@ -125,8 +125,8 @@ không ghi nơi khác; bản gọn vẫn có thể lưu theo mục 4. Chỉ báo
 sẻ file và không đổi quyền của file.
 
 Người dùng có thể chọn thư mục khác trong Drive. Khi đó bỏ bước 4, không ghi sổ ở đó và nói host khác chỉ gọi được hồ
-sơ theo vị trí. Ghi sổ xong thì câu gọi lần sau theo mục 4, kèm một câu nói câu ấy dự định gọi được từ host khác có
-cùng connector, cùng tài khoản Google và công cụ cần thiết. Không ghi được sổ hay lưu ở thư mục khác mà không có bản
+sơ theo vị trí. Ghi sổ xong thì câu gọi lần sau theo mục 4, kèm một câu nói câu ấy dùng được trên host khác nếu host
+ấy có cùng connector và cùng tài khoản Google. Không ghi được sổ hay lưu ở thư mục khác mà không có bản
 gọn thì câu ấy là “Sửa bài này theo hồ sơ ở Google Drive <thư mục>/<slug>.md”.
 
 Chép một hồ sơ đã lưu sang Drive thì lấy đúng văn bản đang lưu, không học lại giọng, đi đủ các bước trên và giữ
