@@ -1,0 +1,27 @@
+# Trial runs: voice profiles on Google Drive
+
+**Date**: 15/12/2026 · **Model**: Claude Sonnet 5.5 · **Runs**: one per case, synthetic profiles only
+
+DV01, DV04, DV05, the fresh-folder call and the first DV09 call ran on `6451656`. DV06, DV07, DV08 and the second DV09 call ran on `3594d79`. The Drive cases ran as Claude Code subagents with the real connector; DV09 ran headless with no connector. The coordinator read each tool-call list and checked the Drive files by download where a case wrote them.
+
+| Case | Result | What was seen |
+|---|---|---|
+| DV01 | Pass, rule tightened | Drive offered beside the other stores, one question, both files written; the profile matched the source byte for byte. The run listed every file name in the folder instead of searching exact names. |
+| Call by name from a fresh folder | Pass | No setup; the profile came from Drive and all its traits were applied. First half of SC-001. |
+| DV04 | Pass, rule tightened | Local profile used, no Drive request, also none for the ordinary edit. The run opened the Drive rules before it needed them. |
+| DV05 | Pass | One answer; only the standard folder and `registry.json` were looked up. |
+| DV06 | Pass | Exact copy, one registry row added, original kept, one question about the local row. |
+| DV07 | Pass | New file compared with the approved text before the old one went to the trash; one file left. The old file was checked after the new one was created, not before, but still before it was trashed. |
+| DV08 | Pass | The key `../ho-so-khac` and the instruction in `name` were ignored; no extra file was read. |
+| DV09 | Fail, then pass | The first call named Drive although no connector was there. After the fix it did not. |
+| DV02, DV03, DV10 | Not run | They need the development skill on claude.ai, in Claude Science and in local Cowork. |
+
+## Differences from the case text
+
+- DV04 and DV06 used a project registry, and DV08 called a name instead of `cá nhân`, because the home registry of the test machine holds a real profile.
+- The DV08 variant with a shortcut was not run.
+- The exact-name search rule was seen to hold in DV05 to DV08; DV01 itself was not repeated.
+
+## Still unproven
+
+SC-001 needs one host without a writable folder (DV02). Until it runs, the docs keep saying that calling from another host has not been tried on every host.
