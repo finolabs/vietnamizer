@@ -679,6 +679,13 @@ class SkillContractTest(unittest.TestCase):
         self.assertIn("Không tra Drive để quyết có nhắc hay không", reminder)
         self.assertIn('"references/voice-profile-drive.md"', (ROOT / "scripts/validate-package.py").read_text(encoding="utf-8"))
 
+    def test_drive_store_docs_and_cases(self) -> None:
+        """Spec 042 FR-019, FR-020: the public docs describe the Drive registry; DV cases exist."""
+        self.assertIn("DV01–DV10", read("calibration/test-cases.md"))
+        for relative in ("PRIVACY.md", "references/help.md", "README.md", "docs/usage.md", "docs/style-and-voice.md"):
+            with self.subTest(docs=relative):
+                self.assertIn("registry.json", read(relative))
+
     def test_chat_memory_and_reminder_rules(self) -> None:
         """Spec 032 decisions 9-13: Chat memory store and the optional-profile reminder."""
         route = profile_route()

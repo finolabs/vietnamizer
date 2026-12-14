@@ -87,10 +87,12 @@ Vài điều nên biết trước khi bắt đầu:
   bằng tên (`/vietnamizer:vietnamizer <tên>` trên Claude Code cài qua plugin, `/vietnamizer <tên>` khi cài skill
   riêng, `$vietnamizer <tên>` trên Codex,
   hay câu “theo hồ sơ <tên>”), nói kèm chỗ lưu nếu hồ sơ chưa có trong sổ hồ sơ, hoặc dán hồ sơ vào yêu
-  cầu; mỗi lần chỉ áp một hồ sơ.
+  cầu; mỗi lần chỉ áp một hồ sơ. Skill tra sổ project, rồi sổ ở home, và chỉ khi chưa khớp mới tra sổ
+  `registry.json` trong thư mục `Vietnamizer` ở Google Drive, nếu connector Drive đang bật.
 - **Lưu ở đâu.** Skill chỉ đưa ra những kho nó thấy dùng được: file Markdown, Orrery, Obsidian, thư mục
-  project đang mở (`.vietnamizer/`, như thư mục gắn vào Cowork trên máy) và, trên Chat, bộ nhớ của Chat hay
-  Google Drive của bạn khi connector Drive đang bật. Thư mục project nằm trong một repo Git thì skill không đề
+  project đang mở (`.vietnamizer/`, như thư mục gắn vào Cowork trên máy), trên Chat là bộ nhớ của Chat, và trên
+  mọi host có connector Drive là Google Drive của bạn. Hồ sơ lưu vào Drive gọi lại được từ host khác có cùng
+  connector, không cần thiết lập lại. Thư mục project nằm trong một repo Git thì skill không đề
   nghị lưu vào đó ([PRIVACY.md](../PRIVACY.md)).
 - **Gọi hồ sơ bằng tên là đồng ý đọc.** Lời gọi bạn tự gõ được tính là đồng ý cho skill đọc sổ hồ sơ và đúng một hồ
   sơ khớp tên, nên skill không hỏi lại; riêng hồ sơ thương hiệu áp cho văn bản riêng tư thì skill vẫn hỏi
