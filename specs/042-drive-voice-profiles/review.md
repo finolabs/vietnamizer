@@ -31,3 +31,5 @@ Codex re-reviewed `ec18ca1..08a5530`. Closed: S1, S2, S3, C3, C4, C6. Both verdi
 | S5 | MEDIUM | PRIVACY says the registry never holds paths, while unknown fields are kept | Fix now |
 | S6 | MEDIUM | Saving to another folder still inspects the standard folder | Fix now |
 | C7 | LOW | The baselines of the two new routes sit below their limits | Fix now, two numbers |
+
+The coordinator checked each round 2 fix against the contract: all seven are closed. The next independent review is the one on the pull request.

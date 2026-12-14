@@ -707,7 +707,7 @@ class SkillContractTest(unittest.TestCase):
         privacy = read("PRIVACY.md")
         self.assertIn("trường lạ đã có trong sổ được giữ nguyên", privacy)
         self.assertIn("vị trí do chính người dùng nêu", privacy)
-        self.assertIn("chỉ nói về các trường Vietnamizer thêm vào", privacy)
+        self.assertIn("Các trường do skill thêm không chứa nội dung hồ sơ", privacy)
         self.assertIn("không xem được quyền", privacy)
         for relative in ("README.md", "docs/usage.md", "docs/style-and-voice.md"):
             with self.subTest(claim=relative):

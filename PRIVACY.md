@@ -118,7 +118,7 @@ khác, skill không ghi hồ sơ vào bộ nhớ của agent.
 Trên host nào agent thấy công cụ tạo và đọc file của connector Google Drive, Google Drive là một lựa chọn ngang các kho khác khi
 lưu, không được chọn sẵn. Hồ sơ đầy đủ được lưu thành một file Markdown `<slug>.md` trong thư mục `Vietnamizer` ở
 gốc My Drive của chính người dùng, cùng sổ `registry.json`. Skill chỉ thêm vào sổ slug, tên, loại hồ sơ và hồ sơ cá nhân mặc
-định, và lời khẳng định rằng sổ không chứa nội dung hồ sơ, đường dẫn hay chữ nào từ bài viết chỉ nói về các trường Vietnamizer thêm vào; trường lạ đã có trong sổ được giữ nguyên, kể cả khi skill tạo lại file sổ, nên skill không bảo đảm gì về nội dung của chúng. Skill hỏi một câu nêu đủ thư mục, file hồ sơ
+định. Các trường do skill thêm không chứa nội dung hồ sơ, đường dẫn hay chữ nào từ bài viết. Nếu sổ có trường lạ do người dùng hay công cụ khác thêm thì trường lạ đã có trong sổ được giữ nguyên, kể cả khi skill tạo lại file sổ. Skill hỏi một câu nêu đủ thư mục, file hồ sơ
 và dòng sổ trước khi ghi, rồi chỉ ghi khi người dùng đồng ý và host duyệt thao tác. Skill không chia sẻ file, không đổi
 quyền, không chuyển file sang định dạng Google và không xoá vĩnh viễn. Trước khi ghi vào một thư mục đã có, skill xem
 thư mục ấy có đang chia sẻ với người khác không, và khi ghi đè hay cập nhật một file đã có thì xem cả quyền của file đó;
