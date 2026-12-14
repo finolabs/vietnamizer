@@ -39,11 +39,11 @@
   },
   "voice-profile-save": {
    "baseline_bytes": 82498,
-   "max_bytes": 71303
+   "max_bytes": 71384
   },
   "voice-profile-apply": {
    "baseline_bytes": 88673,
-   "max_bytes": 64128
+   "max_bytes": 64202
   },
   "voice-profile-update": {
    "baseline_bytes": 82498,
@@ -54,12 +54,12 @@
    "max_bytes": 16662
   },
   "voice-profile-save-drive": {
-   "baseline_bytes": 82518,
-   "max_bytes": 86119
+   "baseline_bytes": 87638,
+   "max_bytes": 87638
   },
   "voice-profile-apply-drive": {
-   "baseline_bytes": 75558,
-   "max_bytes": 78944
+   "baseline_bytes": 80456,
+   "max_bytes": 80456
   }
  }
 }

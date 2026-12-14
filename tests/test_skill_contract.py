@@ -652,6 +652,13 @@ class SkillContractTest(unittest.TestCase):
             "Nếu chỉ có văn bản đã bị bộ đọc đổi thì xin người dùng bản gốc và chưa ghi gì",
             "đọc file mà bản gọn trỏ tới chỉ cần công cụ đọc file",
             "Chia sẻ, đổi quyền, chuyển định dạng, xoá vĩnh viễn | Không bao giờ",
+            # Spec 042 review round 2: C1, C2, S4, S6.
+            "Thư mục được quyết trước",
+            "đồng ý ấy cũng bao quát việc ghi vào nơi chia sẻ đã nêu",
+            "### Vị trí trong Drive do người dùng nêu",
+            "Hai file cùng tên là điều dự kiến ở lúc này",
+            "kích thước tính bằng byte cũng phải khớp",
+            "Host không làm được cả hai thì không thay được file",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, drive)
@@ -681,6 +688,7 @@ class SkillContractTest(unittest.TestCase):
             "bản gọn trên Chat, sổ project, sổ ở home, rồi sổ trong Google Drive",
             "`references/voice-profile-drive.md` mục 9",
             "câu trả lời là câu của mục 9",
+            "giao cho mục 9 và dừng ở đó",
         ):
             with self.subTest(apply=phrase):
                 self.assertIn(phrase, apply)
@@ -699,10 +707,15 @@ class SkillContractTest(unittest.TestCase):
         privacy = read("PRIVACY.md")
         self.assertIn("trường lạ đã có trong sổ được giữ nguyên", privacy)
         self.assertIn("vị trí do chính người dùng nêu", privacy)
+        self.assertIn("chỉ nói về các trường Vietnamizer thêm vào", privacy)
+        self.assertIn("không xem được quyền", privacy)
         for relative in ("README.md", "docs/usage.md", "docs/style-and-voice.md"):
             with self.subTest(claim=relative):
                 text = read(relative)
                 self.assertIn("cùng tài khoản Google", text)
+                self.assertIn("chưa được chạy thử trên từng host", text)
+                self.assertIn("công cụ đọc file", text)
+                self.assertNotIn("dự định", text)
                 self.assertNotIn("không cần thiết lập lại", text)
 
     def test_chat_memory_and_reminder_rules(self) -> None:

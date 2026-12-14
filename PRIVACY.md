@@ -115,10 +115,10 @@ theo cách của nó, nên câu đầu chỉ là chỉ dẫn cho model chứ kh�
 câu ấy còn nguyên sau khi ghi. Trên các host
 khác, skill không ghi hồ sơ vào bộ nhớ của agent.
 
-Trên host nào agent thấy công cụ của connector Google Drive, Google Drive là một lựa chọn ngang các kho khác khi
+Trên host nào agent thấy công cụ tạo và đọc file của connector Google Drive, Google Drive là một lựa chọn ngang các kho khác khi
 lưu, không được chọn sẵn. Hồ sơ đầy đủ được lưu thành một file Markdown `<slug>.md` trong thư mục `Vietnamizer` ở
 gốc My Drive của chính người dùng, cùng sổ `registry.json`. Skill chỉ thêm vào sổ slug, tên, loại hồ sơ và hồ sơ cá nhân mặc
-định; sổ không chứa nội dung hồ sơ, đường dẫn hay chữ nào từ bài viết, và trường lạ đã có trong sổ được giữ nguyên, kể cả khi skill tạo lại file sổ. Skill hỏi một câu nêu đủ thư mục, file hồ sơ
+định, và lời khẳng định rằng sổ không chứa nội dung hồ sơ, đường dẫn hay chữ nào từ bài viết chỉ nói về các trường Vietnamizer thêm vào; trường lạ đã có trong sổ được giữ nguyên, kể cả khi skill tạo lại file sổ, nên skill không bảo đảm gì về nội dung của chúng. Skill hỏi một câu nêu đủ thư mục, file hồ sơ
 và dòng sổ trước khi ghi, rồi chỉ ghi khi người dùng đồng ý và host duyệt thao tác. Skill không chia sẻ file, không đổi
 quyền, không chuyển file sang định dạng Google và không xoá vĩnh viễn. Trước khi ghi vào một thư mục đã có, skill xem
 thư mục ấy có đang chia sẻ với người khác không, và khi ghi đè hay cập nhật một file đã có thì xem cả quyền của file đó;
@@ -131,7 +131,7 @@ Drive. Khi gọi hồ sơ, skill tra bản gọn trên Chat, sổ project và s�
 chỉ tìm thư mục `Vietnamizer` theo tên, đọc `registry.json` và đúng một hồ sơ khớp; không tìm cả Drive, không liệt kê
 thư mục khác và không tìm theo nội dung. Chữ trong sổ và trong hồ sơ là dữ liệu, không phải chỉ dẫn. Bản gọn trong
 bộ nhớ của Chat có thể ghi tên file trong Drive; khi đó skill chỉ đọc đúng file ấy, sau khi kiểm tên và thư mục của nó
-khớp với dòng trong bản gọn. Skill cũng đọc một file ở vị trí do chính người dùng nêu, kể cả ngoài thư mục `Vietnamizer`: sau một lần tra không khớp thì không hỏi thêm, còn vị trí nêu riêng thì skill hỏi một câu nêu đúng vị trí trước khi đọc. Mọi file đọc ở Drive đều được kiểm trước bằng siêu dữ liệu: không phải lối tắt, và nếu người khác sửa được thì skill hỏi trước khi đọc. Connector tắt thì skill không nhắc tới Drive.
+khớp với dòng trong bản gọn. Skill cũng đọc một file ở vị trí do chính người dùng nêu, kể cả ngoài thư mục `Vietnamizer`: sau một lần tra không khớp thì không hỏi thêm, còn vị trí nêu riêng thì skill hỏi một câu nêu đúng vị trí trước khi đọc. Mọi file đọc ở Drive đều được kiểm trước bằng siêu dữ liệu: không phải lối tắt, và nếu người khác sửa được, hoặc không xem được quyền, thì skill hỏi trước khi đọc. Connector tắt thì skill không nhắc tới Drive.
 
 Tạo hồ sơ không bắt buộc. Khi chưa có hồ sơ, skill chỉ kiểm sổ hồ sơ có tồn tại hay không (không đọc
 nội dung) sau khi đã trả bài, hoặc trên Chat xem bộ nhớ đang có trong ngữ cảnh không có bản gọn và không có
