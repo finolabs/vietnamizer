@@ -654,6 +654,7 @@ class SkillContractTest(unittest.TestCase):
             "Chia sẻ, đổi quyền, chuyển định dạng, xoá vĩnh viễn | Không bao giờ",
             # Spec 042 review round 2: C1, C2, S4, S6.
             "Thư mục được quyết trước",
+            "gì khác trong Drive, kể cả trong thư mục ấy",
             "đồng ý ấy cũng bao quát việc ghi vào nơi chia sẻ đã nêu",
             "### Vị trí trong Drive do người dùng nêu",
             "Hai file cùng tên là điều dự kiến ở lúc này",
@@ -689,6 +690,9 @@ class SkillContractTest(unittest.TestCase):
             "`references/voice-profile-drive.md` mục 9",
             "câu trả lời là câu của mục 9",
             "giao cho mục 9 và dừng ở đó",
+            # Spec 042 trial runs: DV04, DV09.
+            "chỉ mở file ấy khi các chỗ trước đều chưa khớp",
+            "Thiếu công cụ Drive thì không nhắc tới Drive",
         ):
             with self.subTest(apply=phrase):
                 self.assertIn(phrase, apply)

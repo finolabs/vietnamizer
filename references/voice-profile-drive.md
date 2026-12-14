@@ -67,7 +67,7 @@ trước khi đọc hay ghi bất cứ gì trong Drive; hồ sơ không thấy t
 
 Drive là chỗ tra cuối: chỉ tra khi bản gọn trên Chat, sổ project và sổ ở home (chỗ nào host có) đều chưa khớp,
 theo thứ tự ở mục 5. Lời gọi là câu đồng ý đọc sổ của Drive và đúng một hồ sơ khớp. Phần này sở hữu kết quả của lần
-tra: câu trả lời của nó là câu duy nhất người dùng nhận, và phần gọi ở mục 5 không thêm câu thứ hai sau nó.
+tra: câu trả lời của nó là câu duy nhất người dùng nhận.
 
 1. Tìm thư mục chuẩn ở gốc My Drive theo tên, rồi tìm `registry.json` trong đúng thư mục đó theo tên chính xác.
    Không tìm cả Drive, không liệt kê thư mục khác, không tìm theo nội dung. Qua phần kiểm trước khi đọc rồi mới đọc sổ.
@@ -110,7 +110,7 @@ Cả lần lưu chỉ có một câu hỏi; phần lưu ở mục 4 không hỏi
 1. Thư mục được quyết trước: thư mục chuẩn, trừ khi người dùng chọn thư mục khác. Ở thư mục khác chỉ xem thư mục ấy
    và file đích; thư mục chuẩn và sổ của nó không bị đụng tới, và không có dòng sổ nào được ghi. Xem siêu dữ liệu trước khi
    hỏi: quyền của thư mục, file `<slug>.md` nếu đã có, và ở thư mục chuẩn thì cả nội dung
-   `registry.json` qua phần kiểm trước khi đọc; không tìm hay liệt kê gì khác trong Drive. Sổ không dùng được thì
+   `registry.json` qua phần kiểm trước khi đọc; tìm theo tên chính xác, không tìm hay liệt kê gì khác trong Drive, kể cả trong thư mục ấy. Sổ không dùng được thì
    quyết ngay ở đây, bằng câu đồng ý riêng: thay bằng sổ mới, hoặc lưu hồ sơ không có dòng sổ. Xác định luôn host có
    công cụ ghi nội dung vào file đã có không, vì khi không có thì file cũ phải vào thùng rác.
 2. Hỏi một câu nêu đủ thư mục (kèm việc sẽ tạo nó, nếu chưa có), file `<slug>.md`, dòng sẽ ghi vào `registry.json`
