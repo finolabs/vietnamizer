@@ -26,7 +26,11 @@ Host có hai loại:
   Đề nghị thêm kho “thư mục project này (`.vietnamizer/`)” theo đoạn **Kho project** dưới đây.
 - **Không có thư mục ghi được:** Chat và các host không đọc được file trên máy, thường là claude.ai bản
   web, Desktop, Mobile và Cowork chạy trên cloud. Đề nghị thêm “Bộ nhớ của Chat” theo mục “Bản gọn trong
-  bộ nhớ của Chat” dưới đây, và “Google Drive” theo đoạn **Google Drive** khi thấy công cụ của nó.
+  bộ nhớ của Chat” dưới đây.
+
+Khi agent thấy công cụ tạo và đọc file của connector Google Drive, đề nghị “Google Drive” ngang các kho khác trên mọi host,
+kèm thư mục `Vietnamizer`, tên `<slug>.md` và một dòng nói hồ sơ ở đó gọi được từ host khác có cùng connector.
+Không thấy công cụ Drive thì không nhắc tới Drive.
 
 “Bộ nhớ của Chat” chỉ dành cho host không có thư mục ghi được. Trên mọi host khác không đề nghị kho này và không ghi hồ sơ vào bộ nhớ của agent
 (`MEMORY.md` của Claude Code, memories của Codex, `AGENTS.md`, `CLAUDE.md`). Không ghi hồ sơ vào bộ nhớ project
@@ -64,7 +68,7 @@ việc tạo thư mục, kể cả đã được yêu cầu lưu. Không tạo t
 - **File Markdown:** ghi đúng đường dẫn người dùng đã chọn với quy tắc tên trên; không
   tự thay bằng thư mục đề nghị nếu đường dẫn đã chọn không dùng được.
 - **Kho project:** theo đoạn dưới.
-- **Google Drive:** theo đoạn dưới; ghi toàn bộ hồ sơ.
+- **Google Drive:** theo `references/voice-profile-drive.md` mục 9; ghi toàn bộ hồ sơ.
 - **Bộ nhớ của Chat:** chỉ trên host không có thư mục ghi được; ghi bản gọn theo mục dưới, không ghi toàn bộ hồ sơ.
 
 Nếu kho không truy cập được hoặc thao tác ghi bị từ chối, báo kết quả và không ghi ở nơi
@@ -79,25 +83,12 @@ Không đề nghị kho project khi thư mục nằm trong cây làm việc Git,
 kết tượng trưng, hay khi thư mục ấy là thư mục chỉ dẫn, bộ nhớ của agent. Người dùng tự nêu đúng chỗ đó thì đi như
 file Markdown với các điều kiện đích ở trên, và dòng sổ ghi vào sổ ở home, không tạo sổ trong thư mục đó.
 
-**Google Drive.** Chỉ trên host không có thư mục ghi được, và chỉ khi agent thấy công cụ tạo và đọc file của connector Google Drive.
-Không thấy công cụ Drive thì không nhắc tới Drive. Câu chọn kho nêu tên file `<slug>.md` và thư mục `Vietnamizer` trong
-Drive của chính người dùng; người dùng có thể đổi thư mục. Kiểm đích là kiểm đúng file `<slug>.md` trong đúng thư mục
-đó, không tìm hay liệt kê gì khác trong Drive. Chưa có thư mục thì câu chọn kho nói sẽ tạo nó; câu trả lời đồng ý là
-câu đồng ý riêng cho việc tạo đúng thư mục ấy. File chứa toàn bộ hồ sơ, đúng nội dung đã trình, ở dạng Markdown.
-Trước khi ghi vào một thư mục đã có, chỉ xem quyền truy cập của thư mục ấy, và khi ghi đè hay cập nhật một file đã có
-thì xem cả quyền của chính file đó (siêu dữ liệu, không đọc nội dung): thư mục hay file
-chia sẻ với người khác, nằm trong bộ nhớ dùng chung, hay không xem được quyền thì nói rõ người khác có thể thấy hồ sơ
-và để người dùng chọn thư mục riêng tư khác, hoặc đồng ý riêng việc ghi vào đó. Thư mục do agent vừa tạo ở gốc Drive của
-người dùng thì riêng tư. Chỉ ghi sau câu đồng ý của người dùng và hộp duyệt của host. Người dùng từ chối ở hộp duyệt hay ghi lỗi thì nói chưa
-lưu vào Drive và không ghi nơi khác; bản gọn vẫn có thể lưu như dưới đây. Chỉ báo đã lưu khi connector trả về file đã
-tạo, rồi nêu thư mục và tên file. Không chia sẻ file và không đổi quyền của file.
-
 Lưu vào Drive xong, host có bộ nhớ của Chat thì hỏi một câu có lưu thêm bản gọn trỏ tới file đó không (mục dưới).
 Bản gọn ấy giúp lần gọi sau tìm đúng file.
 
 ### Ghi sổ và câu gọi lần sau (spec 032)
 
-Khung sổ và điều kiện đọc sổ ở mục 5. Sau khi lưu thành công, hỏi đúng một câu có ghi dòng của hồ sơ vào sổ không. Chỉ hỏi câu này trên host ghi được file; Chat không có file thì bỏ qua. Hồ sơ ở kho project thì sổ là sổ của
+Khung sổ và điều kiện đọc sổ ở mục 5. Sau khi lưu thành công, hỏi đúng một câu có ghi dòng của hồ sơ vào sổ không. Chỉ hỏi câu này trên host ghi được file; Chat không có file thì bỏ qua. Hồ sơ lưu vào Google Drive ghi dòng vào sổ của Drive theo `references/voice-profile-drive.md` mục 9, không vào sổ project hay sổ ở home. Hồ sơ ở kho project thì sổ là sổ của
 thư mục project đó; hồ sơ ở kho khác thì sổ là `~/.agents/vietnamizer/registry.md`. Câu ấy nêu đường dẫn tuyệt
 đối của sổ và dòng sẽ ghi. Thư mục `~/.agents/vietnamizer/` chưa có thì câu ấy nói sẽ tạo nó; câu trả lời đồng ý là câu đồng ý riêng cho việc tạo đúng thư mục đó. Lựa chọn là “Ghi” (đề xuất) và “Không ghi”;
 hồ sơ cá nhân mà sổ đã có một dòng cá nhân mặc định thì thêm “Ghi và đặt làm mặc định”. Dòng cá nhân đầu tiên trong sổ là mặc định, không cần hỏi.
@@ -112,8 +103,8 @@ Claude Code cài skill riêng `/vietnamizer <slug>`, Codex `$vietnamizer <slug>`
 Dòng vừa ghi là hồ sơ cá nhân mặc định thì nói thêm cùng lệnh ấy với `cá nhân` thay cho slug, hay câu “theo
 giọng của tôi”, cũng gọi được hồ sơ này.
 Người dùng không ghi vào sổ, hoặc host không ghi được file, thì câu ấy kèm vị trí: “Sửa bài này theo
-hồ sơ ở <vị trí>”. Bản gọn trong bộ nhớ của Chat thì câu ấy là “Sửa bài này theo hồ sơ <tên>”. Chỉ lưu vào
-Drive, không có bản gọn, thì câu ấy là “Sửa bài này theo hồ sơ ở Google Drive <thư mục>/<slug>.md”.
+hồ sơ ở <vị trí>”. Bản gọn trong bộ nhớ của Chat thì câu ấy là “Sửa bài này theo hồ sơ <tên>”. Lưu vào Drive
+thì câu ấy theo mục 9.
 
 ### Bản gọn trong bộ nhớ của Chat (spec 032)
 

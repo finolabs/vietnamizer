@@ -32,7 +32,8 @@ class RouteBudgetTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         for route in ("short-edit", "whole-article", "long-or-multi-round", "follow-sample", "voice-profile",
                       "help", "review-only", "typography-only", "voice-profile-learn", "voice-profile-save",
-                      "voice-profile-apply", "voice-profile-update", "voice-profile-reminder"):
+                      "voice-profile-apply", "voice-profile-update", "voice-profile-reminder",
+                      "voice-profile-save-drive", "voice-profile-apply-drive"):
             self.assertIn(route, result.stdout)
         whole = next(line for line in result.stdout.splitlines() if line.startswith("whole-article "))
         self.assertIn("SKILL.md, references/writing-workflow.md", whole)

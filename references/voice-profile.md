@@ -9,15 +9,15 @@ Tuyến này chia theo việc. Đọc file này trước, rồi chỉ đọc ph�
 | Gọi và áp hồ sơ đã lưu | `references/voice-profile-apply.md` | 5 |
 | Cập nhật hồ sơ, chấm đoạn mẫu, kiểm A/B | `references/voice-profile-update.md` | 6, 7 |
 | Nhắc tạo hồ sơ khi chưa có, tắt lời nhắc | `references/voice-profile-reminder.md` | 8 |
+| Lưu, gọi, chép, thay hồ sơ ở Google Drive | `references/voice-profile-drive.md` | 9 |
 
 Số mục dùng chung cho cả tuyến: “mục 5” là mục 5 ở file ghi trong bảng. Việc này dẫn sang việc khác (học
 xong thì lưu, gọi xong thì cập nhật) thì đọc phần kia khi tới bước ấy, không đọc trước.
 
 ## 1. Chọn đúng tuyến (FR-001, FR-020)
 
-Chỉ mở tuyến này khi người dùng yêu cầu học, xây dựng, cập nhật hoặc áp dụng hồ sơ giọng
-viết cá nhân, hoặc dựng, cập nhật hay áp dụng một hồ sơ thương hiệu họ gọi bằng tên. Yêu cầu lưu hồ sơ đã được xem
-lại đi tiếp ở mục 4. Không tự mở tuyến vì một
+Chỉ mở tuyến này khi người dùng yêu cầu học, xây dựng, lưu, cập nhật hoặc áp dụng hồ sơ giọng
+viết cá nhân, hoặc dựng, cập nhật hay áp dụng một hồ sơ thương hiệu họ gọi bằng tên. Không tự mở tuyến vì một
 yêu cầu sửa bài thông thường hoặc vì tác vụ có mẫu giọng; giữ tuyến do `SKILL.md` chọn.
 Chỉ nạp hướng dẫn phân tích khi xây dựng hồ sơ; dùng lại hồ sơ không cần phân tích lại mẫu.
 
@@ -48,4 +48,4 @@ dùng hồ sơ nào.
 
 Slug lấy từ tên do người dùng chọn, chỉ gồm chữ ASCII thường, chữ số và dấu gạch nối, tối đa 40 ký tự.
 Bỏ dấu tiếng Việt và đổi `đ` thành `d` trước khi lọc (ví dụ “Giọng công việc” thành `giong-cong-viec`).
-Có thể chuyển tên thành slug bằng tay; không lấy slug từ mẫu. File hồ sơ Markdown luôn tên `<slug>.md`.
+Không lấy slug từ mẫu. File hồ sơ Markdown luôn tên `<slug>.md`.

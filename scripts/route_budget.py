@@ -32,6 +32,11 @@ TASKS = (
     ("voice-profile-apply", "voice-profile", ("references/voice-profile-apply.md", "references/voice-from-samples.md")),
     ("voice-profile-update", "voice-profile", ("references/voice-profile-update.md", "references/voice-profile-save.md")),
     ("voice-profile-reminder", None, ("references/voice-profile-reminder.md",)),
+    # Spec 042: lưu vào Drive và gọi từ Drive đọc thêm phần Drive.
+    ("voice-profile-save-drive", "voice-profile",
+     ("references/voice-profile-save.md", "references/voice-profile-apply.md", "references/voice-profile-drive.md")),
+    ("voice-profile-apply-drive", "voice-profile",
+     ("references/voice-profile-apply.md", "references/voice-from-samples.md", "references/voice-profile-drive.md")),
 )
 PATH = re.compile(r"`((?:references|profiles)/[^`\s]+\.md)`")
 

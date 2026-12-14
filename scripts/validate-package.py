@@ -107,6 +107,7 @@ REFERENCE_FILES = {
     "references/voice-profile-apply.md",
     "references/voice-profile-update.md",
     "references/voice-profile-reminder.md",
+    "references/voice-profile-drive.md",
     "references/voice-analysis.md",
     "references/sino-vietnamese.md",
     "references/terminology-consistency.md",
