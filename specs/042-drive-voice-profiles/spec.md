@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-12
 
-**Status**: Draft. The lookup method and how Drive is offered were settled by Fio on 12/12/2026 (see Clarifications).
+**Status**: Approved by Fio on 14/12/2026 ("Duyệt, viết plan"). The constitution text in FR-018 is approved separately.
 
 **Input**: Fio, 12/12/2026: "vietnamizer built-in có hỗ trợ setup writing profile ở google drive chưa, dành cho ai dùng chat, cowork, science...", then "Mày viết đi" to the proposal that Drive be a choice on every host with the connector, so that one profile serves both Chat and Cowork.
 
@@ -31,7 +31,7 @@ Someone who uses both Chat and local Cowork therefore keeps two copies that drif
 
 Facts checked on 12/12/2026:
 
-- **Claude Science has two forms.** Claude Science in Claude is a set of plugins used in a Claude chat. The desktop app works with local folders, and its user can add skills and connectors. Anthropic's pages do not say whether the Google Drive connector can be added to the desktop app ([in Claude](https://claude.com/docs/claude-science-in-claude/connectors-and-skills), [desktop app](https://claude.com/docs/claude-science/connectors-and-skills)).
+- **Claude Science now lives in Claude.** It is a set of plugins used in a Claude chat ([connectors and skills](https://claude.com/docs/claude-science-in-claude/connectors-and-skills)). Access to the standalone desktop app ends on 16/12/2026, and on 08/01/2027 for Enterprise ([migration FAQ](https://claude.com/docs/claude-science/migration-faq), read on 14/12/2026), so this spec does not cover that app.
 - **The connector may be unable to change a file it did not create.** Anthropic's page says this of renaming, sharing, moving and trashing ([Google Drive connector](https://claude.com/docs/connectors/google/drive)).
 - **The connector may have no tool that replaces a file's content.** In the session that wrote this spec, it offered tools to create a file, change its metadata and trash it, and none to write new content into an existing file. Updating a profile there means creating a new file and trashing the old one.
 - **The recorded Drive run searched too widely.** In case PJ06 of spec 039, the agent searched the whole Drive by part of the file name, although the rule says to look in the named folder only.
@@ -178,7 +178,6 @@ A user corrects a profile that lives on Drive. After they approve the exact chan
 | claude.ai Chat | Call a profile saved from Claude Code, with no compact copy |
 | Claude Science in Claude | One call, in a chat with the plugins on |
 | Local Cowork | One save and one call, if Fio runs them or allows the desktop app to be driven; otherwise listed as not checked |
-| Claude Science desktop app | First find out whether the Drive connector can be added. If not, list it as not supported |
 | Codex, Antigravity and others | Not checked. The rules apply there only when the Drive tools are visible |
 
 ## Out of Scope
@@ -186,6 +185,7 @@ A user corrects a profile that lives on Drive. After they approve the exact chan
 - Converting the home and project registries to JSON.
 - Automatic sync between copies, offline caches and version history.
 - Other cloud stores, and profiles shared within a team.
+- The standalone Claude Science app, which is being retired.
 - How strongly a saved voice is applied. PJ06 showed a weak result, which is a separate problem from storage.
 
 ## Assumptions

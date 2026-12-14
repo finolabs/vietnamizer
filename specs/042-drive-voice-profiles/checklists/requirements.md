@@ -34,4 +34,4 @@
 - The spec names files, folders and JSON. Those are the product's storage contract, and JSON is Fio's decision, so naming them states scope.
 - FR-018 needs Fio's approval of the exact constitution text before any skill text changes. That is the first planning step.
 - The change reads and writes private data through a connector, so its pull request needs a security review beside the code review.
-- Two hosts may stay unchecked: local Cowork and the Claude Science desktop app. The spec records this instead of claiming coverage.
+- Local Cowork may stay unchecked. The spec records this instead of claiming coverage.
