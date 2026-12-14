@@ -29,7 +29,7 @@ Host có hai loại:
   bộ nhớ của Chat” dưới đây.
 
 Khi agent thấy công cụ tạo và đọc file của connector Google Drive, đề nghị “Google Drive” ngang các kho khác trên mọi host,
-kèm thư mục `Vietnamizer`, tên `<slug>.md` và một dòng nói hồ sơ ở đó gọi được từ host khác có cùng connector.
+kèm thư mục `Vietnamizer`, tên `<slug>.md` và một dòng nói hồ sơ ở đó dự định gọi được từ host khác có cùng connector và tài khoản.
 Không thấy công cụ Drive thì không nhắc tới Drive.
 
 “Bộ nhớ của Chat” chỉ dành cho host không có thư mục ghi được. Trên mọi host khác không đề nghị kho này và không ghi hồ sơ vào bộ nhớ của agent
@@ -53,11 +53,11 @@ ràng; không liệt kê các hồ sơ khác để chọn thay người dùng.
 sau khi được báo hồ sơ có thể bị commit. Từ chối đích là file hoặc thư mục chỉ dẫn/bộ nhớ của agent
 (`AGENTS.md`, `CLAUDE.md`, `.claude/`, thư mục skill và các file/thư mục tương đương của Codex, Gemini). Hồ sơ ở đó sẽ tự nạp, trái với tuyến này.
 
-Trước khi ghi, kiểm tồn tại đúng một đích (đường dẫn file, tiêu đề note Orrery, file Obsidian, file trong Drive),
+Trước khi ghi, kiểm tồn tại đúng một đích (đường dẫn file, tiêu đề note Orrery, file Obsidian),
 không liệt kê nơi khác. Nếu đã có, hỏi tên khác hoặc một câu đồng ý ghi đè riêng, hoặc, nếu người dùng
 nêu tên đúng file đó là hồ sơ cần cập nhật và đồng ý đọc (mục 2), đi tuyến cập nhật ở mục 6. Bản đã có do người dùng sửa tay là bản có thẩm quyền.
 
-Chốt đích cụ thể trước khi ghi. Nếu phải tạo thư mục mới, hỏi một câu đồng ý **riêng** cho
+Chốt đích cụ thể trước khi ghi. Khi người dùng chọn Google Drive, mục 9 lo từ bước kiểm đích đến câu đồng ý, nên không hỏi riêng về thư mục hay dòng sổ. Với kho khác, nếu phải tạo thư mục mới, hỏi một câu đồng ý **riêng** cho
 việc tạo thư mục, kể cả đã được yêu cầu lưu. Không tạo thư mục trước câu trả lời đó.
 
 - **Orrery:** tạo note trong thư mục người dùng chọn, tiêu đề `Hồ sơ giọng — <tên>` và nội
@@ -88,7 +88,7 @@ Bản gọn ấy giúp lần gọi sau tìm đúng file.
 
 ### Ghi sổ và câu gọi lần sau (spec 032)
 
-Khung sổ và điều kiện đọc sổ ở mục 5. Sau khi lưu thành công, hỏi đúng một câu có ghi dòng của hồ sơ vào sổ không. Chỉ hỏi câu này trên host ghi được file; Chat không có file thì bỏ qua. Hồ sơ lưu vào Google Drive ghi dòng vào sổ của Drive theo `references/voice-profile-drive.md` mục 9, không vào sổ project hay sổ ở home. Hồ sơ ở kho project thì sổ là sổ của
+Khung sổ và điều kiện đọc sổ ở mục 5. Sau khi lưu thành công, hỏi đúng một câu có ghi dòng của hồ sơ vào sổ không. Chỉ hỏi câu này trên host ghi được file; Chat không có file thì bỏ qua. Hồ sơ lưu vào Google Drive ghi dòng vào sổ của Drive theo `references/voice-profile-drive.md` mục 9, không vào sổ project hay sổ ở home và không hỏi câu này. Hồ sơ ở kho project thì sổ là sổ của
 thư mục project đó; hồ sơ ở kho khác thì sổ là `~/.agents/vietnamizer/registry.md`. Câu ấy nêu đường dẫn tuyệt
 đối của sổ và dòng sẽ ghi. Thư mục `~/.agents/vietnamizer/` chưa có thì câu ấy nói sẽ tạo nó; câu trả lời đồng ý là câu đồng ý riêng cho việc tạo đúng thư mục đó. Lựa chọn là “Ghi” (đề xuất) và “Không ghi”;
 hồ sơ cá nhân mà sổ đã có một dòng cá nhân mặc định thì thêm “Ghi và đặt làm mặc định”. Dòng cá nhân đầu tiên trong sổ là mặc định, không cần hỏi.

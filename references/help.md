@@ -17,7 +17,7 @@ Trình bốn ý, mỗi ý kèm một câu yêu cầu mẫu, rồi mời bắt đ
    `/vietnamizer:vietnamizer <tên>` (Claude Code cài qua plugin; cài skill riêng thì `/vietnamizer <tên>`),
    `$vietnamizer <tên>` (Codex) hoặc câu “theo hồ sơ <tên>”; cùng lệnh ấy với `cá nhân` hay câu “theo giọng của tôi” dùng hồ sơ cá nhân mặc định. Sau mỗi lần lưu, skill
    in đúng câu cần gõ. Cowork trên máy lưu hồ sơ ở `.vietnamizer/` của thư mục đã gắn. Trên Chat không có file (claude.ai bản web, Desktop, Mobile và Cowork chạy trên cloud), hồ sơ lưu được thành bản gọn trong
-   bộ nhớ của Chat. Có connector Drive thì lưu vào Drive (sổ `registry.json`) cho host khác gọi lại. Ví dụ: “Viết lại bài này theo hồ sơ `giong-cong-viec`.”
+   bộ nhớ của Chat. Có connector Drive thì lưu vào Drive (sổ `registry.json`). Ví dụ: “Viết lại bài này theo hồ sơ `giong-cong-viec`.”
 3. **Học giọng.** Dán 10–20 bài tự viết, đưa file export LinkedIn hoặc Facebook, hoặc để Vietnamizer
    đọc trang của chính bạn qua trình duyệt nếu host có công cụ đó (có cảnh báo điều khoản của LinkedIn và Facebook).
    Giọng thương hiệu học từ bộ quy chuẩn, bài đã đăng và tài liệu nội bộ người dùng đưa, hoặc đọc fanpage,

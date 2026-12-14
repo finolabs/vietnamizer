@@ -30,11 +30,12 @@ class RouteBudgetTest(unittest.TestCase):
     def test_current_tree_is_within_budget(self) -> None:
         result = subprocess.run([sys.executable, "-I", str(SCRIPT)], cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        names = {line.split(" ")[0] for line in result.stdout.splitlines() if line}
         for route in ("short-edit", "whole-article", "long-or-multi-round", "follow-sample", "voice-profile",
                       "help", "review-only", "typography-only", "voice-profile-learn", "voice-profile-save",
                       "voice-profile-apply", "voice-profile-update", "voice-profile-reminder",
                       "voice-profile-save-drive", "voice-profile-apply-drive"):
-            self.assertIn(route, result.stdout)
+            self.assertIn(route, names)
         whole = next(line for line in result.stdout.splitlines() if line.startswith("whole-article "))
         self.assertIn("SKILL.md, references/writing-workflow.md", whole)
 

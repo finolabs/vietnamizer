@@ -91,8 +91,8 @@ Vài điều nên biết trước khi bắt đầu:
   `registry.json` trong thư mục `Vietnamizer` ở Google Drive, nếu connector Drive đang bật.
 - **Lưu ở đâu.** Skill chỉ đưa ra những kho nó thấy dùng được: file Markdown, Orrery, Obsidian, thư mục
   project đang mở (`.vietnamizer/`, như thư mục gắn vào Cowork trên máy), trên Chat là bộ nhớ của Chat, và trên
-  mọi host có connector Drive là Google Drive của bạn. Hồ sơ lưu vào Drive gọi lại được từ host khác có cùng
-  connector, không cần thiết lập lại. Thư mục project nằm trong một repo Git thì skill không đề
+  mọi host có connector Drive là Google Drive của bạn. Hồ sơ lưu vào Drive dự định gọi lại được từ host khác khi host ấy có cùng
+  connector, cùng tài khoản Google và công cụ đọc file; chưa có lần chạy nào trên từng host được ghi lại. Thư mục project nằm trong một repo Git thì skill không đề
   nghị lưu vào đó ([PRIVACY.md](../PRIVACY.md)).
 - **Gọi hồ sơ bằng tên là đồng ý đọc.** Lời gọi bạn tự gõ được tính là đồng ý cho skill đọc sổ hồ sơ và đúng một hồ
   sơ khớp tên, nên skill không hỏi lại; riêng hồ sơ thương hiệu áp cho văn bản riêng tư thì skill vẫn hỏi

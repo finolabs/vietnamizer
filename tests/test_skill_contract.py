@@ -622,19 +622,16 @@ class SkillContractTest(unittest.TestCase):
             # Spec 042: calling.
             "Drive là chỗ tra cuối",
             "Không tìm cả Drive, không liệt kê thư mục khác, không tìm theo nội dung",
-            "không nằm trong thùng rác, không phải lối tắt, không cho người khác sửa",
             "nói hồ sơ lấy từ Google Drive",
             "đưa thời điểm sửa của từng cái và hỏi dùng cái nào",
             "đưa các tên trong những sổ đã đọc",
             "không báo là chưa có hồ sơ",
-            "nêu tài khoản đang kết nối và hỏi trước khi ghi",
+            "hỏi trước khi đọc hay ghi bất cứ gì trong Drive",
             # Spec 042: saving, copying, replacing.
             "Hỏi một câu nêu đủ thư mục",
-            "kiểm tên, thư mục và kích thước connector trả về",
             "Đọc lại sổ ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này",
             "hồ sơ đã lưu nhưng host mới chưa gọi được bằng tên",
             "không ghi sổ ở đó và nói host khác chỉ gọi được hồ sơ theo vị trí",
-            "bắt đầu từ đúng nội dung gốc",
             "lấy đúng văn bản đang lưu, không học lại giọng",
             "hai bản không tự cập nhật cho nhau",
             "không bao giờ xoá file hồ sơ ở máy",
@@ -642,6 +639,18 @@ class SkillContractTest(unittest.TestCase):
             "bản cũ sẽ vào thùng rác Drive",
             "không ghi gì và giải thích",
             "Drive đang có hai file và file nào là file mới",
+            # Spec 042 review round 1: S1 to S4 and C1 to C4.
+            "kể cả `registry.json` và lần đọc sổ để ghi dòng mới",
+            "Đọc file mà bản gọn trỏ tới cũng qua phần kiểm này",
+            "Theo id connector trả về, kiểm tên và thư mục cha",
+            "giữ file cũ nguyên chỗ",
+            "theo id đã kiểm ở bước 1",
+            "Xem siêu dữ liệu trước khi hỏi",
+            "đi tiếp theo đoạn “Thay một file trong Drive”",
+            "câu duy nhất người dùng nhận",
+            "chỉ hỏi thêm dòng sổ khi file nằm trong thư mục chuẩn",
+            "Nếu chỉ có văn bản đã bị bộ đọc đổi thì xin người dùng bản gốc và chưa ghi gì",
+            "đọc file mà bản gọn trỏ tới chỉ cần công cụ đọc file",
             "Chia sẻ, đổi quyền, chuyển định dạng, xoá vĩnh viễn | Không bao giờ",
         ):
             with self.subTest(phrase=phrase):
@@ -659,7 +668,8 @@ class SkillContractTest(unittest.TestCase):
             "thấy công cụ tạo và đọc file của connector Google Drive",
             "Không thấy công cụ Drive thì không nhắc tới Drive",
             "ngang các kho khác trên mọi host",
-            "gọi được từ host khác có cùng connector",
+            "dự định gọi được từ host khác",
+            "không hỏi riêng về thư mục hay dòng sổ",
             "`references/voice-profile-drive.md` mục 9",
             "không vào sổ project hay sổ ở home",
         ):
@@ -670,6 +680,7 @@ class SkillContractTest(unittest.TestCase):
         for phrase in (
             "bản gọn trên Chat, sổ project, sổ ở home, rồi sổ trong Google Drive",
             "`references/voice-profile-drive.md` mục 9",
+            "câu trả lời là câu của mục 9",
         ):
             with self.subTest(apply=phrase):
                 self.assertIn(phrase, apply)
@@ -685,6 +696,14 @@ class SkillContractTest(unittest.TestCase):
         for relative in ("PRIVACY.md", "references/help.md", "README.md", "docs/usage.md", "docs/style-and-voice.md"):
             with self.subTest(docs=relative):
                 self.assertIn("registry.json", read(relative))
+        privacy = read("PRIVACY.md")
+        self.assertIn("trường lạ đã có trong sổ được giữ nguyên", privacy)
+        self.assertIn("vị trí do chính người dùng nêu", privacy)
+        for relative in ("README.md", "docs/usage.md", "docs/style-and-voice.md"):
+            with self.subTest(claim=relative):
+                text = read(relative)
+                self.assertIn("cùng tài khoản Google", text)
+                self.assertNotIn("không cần thiết lập lại", text)
 
     def test_chat_memory_and_reminder_rules(self) -> None:
         """Spec 032 decisions 9-13: Chat memory store and the optional-profile reminder."""

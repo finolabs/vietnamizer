@@ -70,9 +70,9 @@ Bản gọn có dòng `Bản đầy đủ` thì đọc file ấy theo mục 9.
    dùng chọn một (chỉ tên, chưa đọc hồ sơ nào), dùng hồ sơ được chọn, rồi hỏi có đặt nó làm mặc định
    trong sổ không. Sổ project có dòng `personal` thì chỉ xét sổ đó. Không sổ nào có dòng `personal`, kể cả sổ của Drive khi tra được, thì “theo giọng của tôi” làm như mục 1; `cá nhân` hay
    `personal` đi bước 4.
-4. Không khớp: tra Drive nếu có; vẫn không khớp thì nói tên đó chưa có trong sổ, đưa các tên đang có trong các sổ đã đọc để chọn, hoặc nhờ người dùng
+4. Không khớp: tra Drive nếu có; đã tra Drive thì câu trả lời là câu của mục 9, kể cả khi không thấy hồ sơ hay không đọc được Drive, và không thêm câu nào sau nó. Không tra Drive thì nói tên đó chưa có trong sổ, đưa các tên đang có trong các sổ đã đọc để chọn, hoặc nhờ người dùng
    chỉ vị trí. Không liệt kê, tìm hay duyệt kho, thư mục, bộ nhớ hay lịch sử. Vị trí người dùng đưa sau
-   đó thuộc cùng lời gọi, nên không hỏi thêm câu đồng ý đọc. Kiểm theo bước 5 rồi đọc, xong thì có thể hỏi ghi
+   đó thuộc cùng lời gọi, nên không hỏi thêm câu đồng ý đọc; vị trí trong Google Drive thì kiểm và đọc theo mục 9. Kiểm theo bước 5 rồi đọc, xong thì có thể hỏi ghi
    dòng vào sổ theo mục 4.
 5. Trước khi đọc, kiểm vị trí của dòng: đường dẫn tuyệt đối tới file
    `.md` (dòng `project` thì ghép đường dẫn tuyệt đối của thư mục project với `Vị trí`; hoặc note, file trong đúng space hay vault của dòng), không `..`, không liên kết tượng trưng,
