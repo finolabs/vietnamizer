@@ -51,7 +51,7 @@ Two folders or two files of the same name: ask, showing the modification times. 
 
 ## Saving or copying a profile
 
-1. Look before asking, at metadata only: the folder, its sharing, an existing `<slug>.md` and `registry.json`. Read the registry under the same checks as in a call.
+1. After the user picks Drive, look before asking, at metadata only: the folder, its sharing, an existing `<slug>.md` and `registry.json`. Read the registry under the same checks as in a call.
 2. Ask one question that covers everything that will happen: the folder (and that it will be created), `<slug>.md`, the registry row, any sharing found, any file that is overwritten, and any old version that goes to the trash. The save part asks no separate question about the folder or the row for a Drive save.
 3. Create the profile file, or replace the existing one as "Replacing a file" says, and check it.
 4. Read the registry again, change only this row, and write it. If it changed so that the approved question no longer covers the write, ask again.
