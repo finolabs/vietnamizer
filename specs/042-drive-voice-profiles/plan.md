@@ -24,7 +24,8 @@ The storage format and the steps are in [contracts/drive-store.md](contracts/dri
 | Local registries first, Drive last | No network request when the machine already knows the profile, and nothing changes for current users | Drive first: slower, and it changes which copy existing users get |
 | Rows name a file and hold no id | A replaced file gets a new id | Storing ids, which go stale |
 | Write the profile before the registry | A failure in between leaves a usable file, not a row that points to nothing | Registry first |
-| Plain-text type for `registry.json` | The connector's text reader does not list JSON | Base64 download, which a Chat without code may decode wrongly |
+| Plain-text type and no arrays in `registry.json` | The connector's text reader does not list JSON, and it escapes square brackets | An `application/json` file; a list of rows |
+| Slug as the key, no file name | A slug cannot appear twice, and no path can be planted | A `file` field in each row |
 | The reminder never checks Drive | It runs after ordinary edits, which must not contact Drive (FR-003) | Looking in Drive before reminding |
 
 ## Constitution Check
@@ -36,7 +37,7 @@ The storage format and the steps are in [contracts/drive-store.md](contracts/dri
 | III. Shared rules apart from profiles | Profiles stay user data | Pass |
 | IV. Labelled evidence | No threshold is tuned; runs are reported as single checks | Pass |
 | V. Self-standing Markdown skill | No script or service is added; the host's connector does the work | Pass |
-| Constraint "Tuyến hồ sơ giọng" | Today it makes Drive an extra to the compact copy | **Amendment needed**, blocks step 2 |
+| Constraint "Tuyến hồ sơ giọng" | Today it makes Drive an extra to the compact copy | Amended to 2.12.0 in step 1 |
 
 ## Files
 
@@ -62,7 +63,7 @@ calibration/test-cases.md                # DV01–DV10
 
 Fio's way of working for this repository (05/12/2026) is spec and plan, then the whole spec in one pass, then one review and one test. There is no `tasks.md`. The depth gate would otherwise ask for one, because the change handles private data. The security review below covers that risk.
 
-**Step 0. Check the connector**, with synthetic files in Fio's Drive that go to the trash afterwards: create a small `registry.json` as plain text, read it as text, then replace it. If text reading fails, the plan returns to Fio before any rule is written.
+**Step 0. Check the connector. Done on 15/12/2026**, with two synthetic files that are now in the Drive trash. Plain-text JSON can be created, read and replaced. It changed the registry from a list to an object and added the rules on escapes and trashed files; research.md has the details.
 
 **Step 1. Amendment.** Apply the approved text and its Sync Impact Report.
 
@@ -88,7 +89,7 @@ Fio's way of working for this repository (05/12/2026) is spec and plan, then the
 | DV05 | Claude Code | A name found nowhere: names listed, no wider search |
 | DV06 | Claude Code | Copy a local profile to Drive: identical text, original kept |
 | DV07 | Claude Code | Update: the old file is trashed only after the new one is checked; one file remains |
-| DV08 | Claude Code | A registry with a path in `file` and an instruction in `name`: neither is followed |
+| DV08 | Claude Code | A registry with a path as a key and an instruction in `name`: neither is followed |
 | DV09 | Claude Code | Connector off: same stores and flow as 0.16.5 |
 | DV10 | Local Cowork | One save and one call, only with Fio's help; otherwise recorded as not run |
 
@@ -106,4 +107,4 @@ Push, pull request, merge and release follow Fio's go.
 
 ## Open decisions
 
-- **Constitution text** (owner: Fio). Blocks step 1.
+None. Fio approved the constitution text and the start of the work on 15/12/2026 ("Duyệt, làm đi").

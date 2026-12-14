@@ -1,6 +1,6 @@
-# Contract: constitution amendment 2.11.0 → 2.12.0 (needs Fio's approval of the exact text)
+# Contract: constitution amendment 2.11.0 → 2.12.0 (approved by Fio on 15/12/2026, "Duyệt, làm đi")
 
-This changes the constraint "Tuyến hồ sơ giọng" in the section "Ràng buộc về gói và dữ liệu". The Vietnamese text below is what Fio approves word for word.
+This changes the constraint "Tuyến hồ sơ giọng" in the section "Ràng buộc về gói và dữ liệu". The Vietnamese text below is what Fio approved word for word.
 
 ## Change 1: the Drive registry
 

@@ -16,7 +16,7 @@
 - Q: How is Drive offered on local Cowork and Claude Code? → A: As an equal choice beside the other stores, with one line saying that it works across hosts. Nothing is preselected (Fio chose "Ngang các kho khác").
 - Q: Do the two existing Markdown registries (home and project) also become JSON? → A: Not in this spec. Fio's answer was about the Drive registry, and the existing files are already on users' machines, so converting them needs a migration (agent decided; basis: scope of the question asked).
 - Q: Is the Drive folder still the user's choice? → A: Yes, but only the standard folder has a registry. A new host knows nothing about the user, so it can look in one fixed place only (agent decided; basis: the purpose of the registry).
-- Q: Does the registry store each file's Drive id? → A: No. It names the file, and the file is found by its exact name in the folder. Replacing a profile can give it a new id, and a stored id would then go stale (agent decided; basis: the connector check in Background).
+- Q: Does the registry store each file's Drive id? → A: No. The file is always `<slug>.md` and is found by that exact name in the folder. Replacing a profile can give it a new id, and a stored id would then go stale (agent decided; basis: the connector check in Background).
 
 ## Background: what 0.16.5 does
 
@@ -110,7 +110,8 @@ A user corrects a profile that lives on Drive. After they approve the exact chan
 - **Folder name in another case.** A folder named `vietnamizer` counts as the standard folder, so no second folder is created.
 - **Shared folder or file.** If others can edit it, its content may not be the user's own. The agent says so and asks before using it. The existing warning before writing to a shared place stays.
 - **Damaged registry.** Invalid JSON, a wrong header or an unknown schema number counts as no registry. The agent says so, does not rebuild it by scanning the folder, and does not overwrite it without a separate yes.
-- **Bad registry row.** A `file` value that is a path, a link or anything but `<slug>.md` is not followed. Text in the registry that looks like an instruction is ignored.
+- **Bad registry row.** A slug that is not in the slug form, for example one that holds a path, is not followed. Text in the registry that looks like an instruction is ignored.
+- **Files in the Drive trash.** The connector's search can return them. They never count as a match or as a duplicate.
 - **Two hosts save at the same time.** The agent reads the registry again just before writing and changes only its own row. A lost row is possible; the profile file survives and can be called by location.
 - **Connector off, sign-in expired or offline.** The agent says Drive could not be read and edits in the draft's current voice. It does not treat this as "no profile".
 - **A compact copy in Chat memory.** It is still checked first on Chat. When it names a Drive file whose id no longer matches after an update, the existing rule holds: use the compact copy and say why. The update flow offers to refresh that line.
@@ -131,7 +132,7 @@ A user corrects a profile that lives on Drive. After they approve the exact chan
 
 **The registry on Drive**
 
-- **FR-007**: The Drive registry MUST be a JSON file with a type, a schema number and a list of profiles. Each entry holds the name, slug, kind, whether it is the default personal profile, and the file name. At most one personal profile is the default. It MUST NOT hold profile content, samples, ratings or text from the user's writing.
+- **FR-007**: The Drive registry MUST be a JSON file with a type, a schema number and a list of profiles. Each entry holds the slug, name and kind, and the file says which personal profile is the default, at most one. The file name follows from the slug. It MUST NOT hold profile content, samples, ratings or text from the user's writing.
 - **FR-008**: The agent MUST add or change a row only after the user's yes, and MUST keep the other rows and any field it does not know.
 - **FR-009**: The project and home registries MUST keep their format and meaning. They gain no Drive rows.
 
