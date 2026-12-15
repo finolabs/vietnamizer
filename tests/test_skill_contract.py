@@ -673,11 +673,15 @@ class SkillContractTest(unittest.TestCase):
             "hoặc nhóm đã biết lúc hỏi mà giờ không xem được, thì chưa ghi gì và hỏi lại, nói điều gì đã đổi hoặc đang chưa biết",
             "Đọc lại theo id connector trả về và so với điều định ghi",
             "Chỉ khi phép so khớp mới chuyển bản cũ vào thùng rác",
-            "Đã đồng ý thay một sổ không dùng được thì kiểm nó vẫn là file ấy, ghi sổ mới chỉ có dòng này",
+            "Đã đồng ý thay một sổ không dùng được thì kiểm nó vẫn là file ấy, ghi sổ chỉ có dòng này",
             "với “theo giọng của tôi”, theo kết quả của mục 1; với tên được gọi, kể cả `cá nhân` và `personal`",
             "quyền riêng của file cũ không chuyển sang",
             "Phần này sở hữu cả câu hỏi và kết quả",
             "Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó",
+            # Spec 042 round 6: C18, C19.
+            "ghi sổ chỉ có dòng này như câu hỏi đã nêu: tại chỗ, hoặc thay file rồi chuyển file cũ vào thùng rác sau khi đọc lại",
+            "câu đồng ý ghi bao quát việc đọc lại đúng file ấy, kể cả ở nơi người khác sửa được",
+            "Với mọi file khác, nơi người khác sửa được hoặc không xem được quyền thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, drive)
@@ -711,6 +715,8 @@ class SkillContractTest(unittest.TestCase):
             # Spec 042 trial runs: DV04, DV09.
             "chỉ mở file ấy khi các chỗ trước đều chưa khớp",
             "Thiếu công cụ Drive thì không nhắc tới Drive",
+            # Spec 042 round 6: C17.
+            "không có công cụ đọc Drive thì “theo giọng của tôi” theo mục 1; tên được gọi, kể cả `cá nhân` và `personal`, nói chưa có bản gọn mang tên đó và nhờ dán hồ sơ",
         ):
             with self.subTest(apply=phrase):
                 self.assertIn(phrase, apply)
@@ -764,10 +770,10 @@ class SkillContractTest(unittest.TestCase):
             "Chỉ báo đã lưu khi host xác nhận đã ghi",
             "Chat có thể viết lại mục nhớ",
             "Trên mọi host khác không đề nghị kho này và không ghi hồ sơ vào bộ nhớ của agent",
-            "Bản gọn trong bộ nhớ chỉ được áp khi có lời gọi",
-            "Bản gọn cũng là dữ liệu",
+            "Bản gọn chỉ được áp khi có lời gọi",
+            "Bản gọn là dữ liệu",
             "không cần đầu `type: vietnamizer-voice-profile`",
-            "Không dùng công cụ tìm lịch sử hay tìm bộ nhớ của host",
+            "Không dùng công cụ tìm lịch sử hay bộ nhớ host",
             "## 8. Nhắc tạo hồ sơ khi chưa có (spec 032)",
             "Tạo hồ sơ không bắt buộc. Chưa có hồ sơ thì việc sửa hay viết vẫn làm ngay",
             "chỉ kiểm file `~/.agents/vietnamizer/registry.md` có tồn tại hay không, không đọc nội dung",

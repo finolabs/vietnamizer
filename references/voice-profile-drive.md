@@ -53,11 +53,10 @@ Kiểm đầu hồ sơ thì không cần nội dung gốc.
 ### Kiểm trước khi đọc hoặc ghi
 
 Trước khi đọc nội dung một file trong Drive, kể cả `registry.json` và lần đọc sổ để ghi dòng mới, agent chỉ xem siêu
-dữ liệu và quyền của thư mục chứa nó và của chính file ấy: phải có đúng một file, không nằm trong thùng rác, không
-phải lối tắt (connector có thể đọc xuyên lối tắt ra ngoài thư mục `Vietnamizer`). Ngoại lệ duy nhất: file vừa tạo khi
-thay một file, xác định bằng id connector trả về. Thư mục hay file mà người khác sửa
-được, hoặc không xem được quyền, thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc. Người dùng
-không đồng ý thì không đọc, rồi áp bản gọn đang có hoặc giữ giọng của chính bản nháp. Đọc file mà bản gọn trỏ tới cũng
+dữ liệu và quyền của thư mục chứa nó và của file ấy: phải có đúng một file, không nằm trong thùng rác, không
+phải lối tắt (connector có thể đọc xuyên lối tắt ra ngoài thư mục `Vietnamizer`). Ngoại lệ duy nhất: file vừa ghi, theo id connector trả về; câu đồng ý ghi bao quát việc đọc lại đúng file ấy, kể cả ở nơi người khác sửa
+được. Với mọi file khác, nơi người khác sửa được hoặc không xem được quyền thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc. Người dùng
+không đồng ý thì không đọc, rồi áp bản gọn đang có hoặc giữ giọng của bản nháp. Đọc file mà bản gọn trỏ tới cũng
 qua phần kiểm này, như mọi vị trí người dùng nêu.
 
 Người dùng nêu một tài khoản Google mà agent thấy tài khoản khác đang kết nối thì nêu tài khoản đang kết nối và hỏi
@@ -107,7 +106,7 @@ mọi lần ghi” với sổ là file duy nhất trong danh sách, và chỉ gh
 ### Chuẩn bị trước mọi lần ghi
 
 Mọi lần ghi vào Drive dùng đúng một phần chuẩn bị này: lưu, chép, cập nhật hồ sơ và thêm dòng sổ cho file gọi theo vị
-trí. Nó chạy trước khi hỏi, và một câu hỏi duy nhất theo sau bao quát tất cả; không nơi nào hỏi thêm.
+trí. Nó chạy trước khi hỏi; một câu hỏi duy nhất theo sau bao quát tất cả, không nơi nào hỏi thêm.
 
 1. Liệt kê file sẽ ghi: hồ sơ, sổ, hoặc cả hai. Thư mục do người dùng chọn khác thư mục chuẩn, hay chưa có sổ dùng được
    mà người dùng không muốn dòng sổ, thì sổ không nằm trong danh sách và không bao giờ quay lại sổ về sau.
@@ -130,26 +129,23 @@ Rồi ghi từng file một, hồ sơ trước, sổ sau; xong cả bốn bướ
 3. Đọc lại theo id connector trả về và so với điều định ghi.
 4. Chỉ khi phép so khớp mới chuyển bản cũ vào thùng rác, nếu có.
 
-Thư mục do agent vừa tạo ở gốc Drive của người dùng thì riêng tư. File thay bằng file mới lấy quyền của thư mục, và
+Thư mục agent vừa tạo ở gốc Drive của người dùng thì riêng tư. File thay bằng file mới lấy quyền của thư mục, và
 quyền riêng của file cũ không chuyển sang; câu hỏi nói rõ điều đó khi file cũ có quyền riêng.
 
 ### Lưu hoặc chép hồ sơ vào Drive
 
-Cả lần lưu chỉ có một câu hỏi, của phần “Chuẩn bị trước mọi lần ghi”; phần lưu ở mục 4 không hỏi thêm.
-
 1. Thư mục được quyết trước: thư mục chuẩn, trừ khi người dùng chọn thư mục khác. Ở thư mục khác chỉ xem thư mục ấy
    và file đích, không đụng tới thư mục chuẩn và sổ. Tìm theo tên chính xác, không tìm hay liệt kê
    gì khác trong Drive, kể cả trong thư mục ấy.
-2. Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó.
+2. Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó; lần lưu không hỏi thêm câu nào.
 3. Ghi file chứa toàn bộ hồ sơ, đúng nội dung đã trình, ở dạng Markdown, theo bốn bước ghi ở phần chuẩn bị, kèm kiểm
    tên, thư mục và kích thước. File đã có và việc ghi đè đã được đồng ý thì đi tiếp theo đoạn “Thay một file trong
    Drive”, không tạo lại.
 4. Bỏ bước này khi sổ không nằm trong danh sách, và nói host khác chỉ gọi được hồ sơ theo vị trí. Nếu có: đọc lại sổ
    ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này, giữ các dòng và trường khác, rồi ghi sổ theo bốn bước ghi,
    thay file khi sổ đã có. Chưa có sổ thì tạo theo khung trên. Đã đồng ý thay một sổ không dùng được thì kiểm nó vẫn
-   là file ấy, ghi sổ mới chỉ có dòng này, rồi chuyển file cũ vào thùng rác theo “Thay một file trong Drive”. Sổ đã đổi đến mức câu đã duyệt không còn bao quát việc ghi thì hỏi lại.
-5. Báo từng file đã ghi. Bước 4 lỗi thì nói hồ sơ đã lưu nhưng host mới chưa gọi được bằng tên, và đưa câu gọi theo
-   vị trí.
+   là file ấy, ghi sổ chỉ có dòng này như câu hỏi đã nêu: tại chỗ, hoặc thay file rồi chuyển file cũ vào thùng rác sau khi đọc lại. Sổ đã đổi đến mức câu đã duyệt không còn bao quát việc ghi thì hỏi lại.
+5. Báo từng file đã ghi. Bước 4 lỗi thì nói hồ sơ đã lưu nhưng host mới chưa gọi được bằng tên, và đưa câu gọi theo vị trí.
 
 Người dùng từ chối ở hộp duyệt hay ghi lỗi thì nói chưa lưu vào Drive, nêu file nào đã ghi, file nào
 chưa, và không ghi nơi khác; bản gọn vẫn có thể lưu theo mục 4. Chỉ báo đã lưu khi connector trả về file đã tạo. Không
