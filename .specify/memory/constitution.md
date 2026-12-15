@@ -1,5 +1,17 @@
 <!--
 Sync Impact Report
+- Version change: 2.11.0 -> 2.12.0 (MINOR: the voice-profile constraint lets every host with the Google
+  Drive connector save a full profile there and find it through a JSON registry in the `Vietnamizer`
+  folder; no principle's obligation is removed).
+- Owner approval: 2026-12-15, Fio approved the exact text in specs/042-drive-voice-profiles/contracts/
+  constitution-amendment.md ("Duyệt, làm đi").
+- Modified constraint "Tuyến hồ sơ giọng": the Drive registry is read last, after the registries on the
+  machine, and on Chat after a compact copy with the called name; Drive is used only when the user calls,
+  saves or updates a profile or names a Drive location; an old file may be replaced and trashed after the
+  user is told and agrees.
+- Principle V unchanged: the host's own connector does the reading and writing.
+- Previous amendment: 2.10.0 -> 2.11.0 (below).
+
 - Version change: 2.10.0 -> 2.11.0 (MINOR: the voice-profile constraint gains two stores, a project
   registry in `.vietnamizer/` of an attached project folder and a full copy in the user's Google Drive;
   no principle's obligation is removed).
@@ -247,7 +259,12 @@ Evaluator ngoài (Jev/TypeSafe) đã bị gỡ theo quyết định owner ngày 
   có thể chỉ định một hồ sơ đã lưu bằng tên, bằng chữ `cá nhân` hoặc bằng câu “theo giọng của tôi”
   ngay trong tin nhắn của mình. Khi đó skill được đọc sổ hồ sơ của project đang mở, tức file `.vietnamizer/registry.md` trong thư mục
   project người dùng đã gắn vào phiên và agent ghi được; không có sổ ấy thì đọc sổ
-  `~/.agents/vietnamizer/registry.md`. Hồ sơ lưu theo project nằm trong `.vietnamizer/profiles/` của
+  `~/.agents/vietnamizer/registry.md`.
+  Khi các sổ trên máy không có hồ sơ khớp, hoặc host không đọc được file trên máy, và host có
+  connector Google Drive, skill được đọc sổ `registry.json` trong thư mục `Vietnamizer` ở gốc My
+  Drive của người dùng. Trên Chat, nếu bộ nhớ có bản gọn mang tên được gọi thì skill dùng bản gọn đó
+  trước.
+  Hồ sơ lưu theo project nằm trong `.vietnamizer/profiles/` của
   chính thư mục đó, chỉ khi người dùng chọn lưu vào project.
   Sổ chỉ ghi tên, loại, kho và vị trí của từng hồ sơ, cùng hồ sơ cá nhân nào là mặc định; sổ không
   chứa nội dung hồ sơ. Lời gọi của người dùng được tính là đồng ý cho skill đọc sổ và đọc đúng một
@@ -259,10 +276,18 @@ Evaluator ngoài (Jev/TypeSafe) đã bị gỡ theo quyết định owner ngày 
   bằng câu nói rõ chỉ dùng khi người dùng gọi tên hồ sơ với Vietnamizer, và không chứa trích đoạn
   bài viết. Trước khi ghi, người dùng xem đúng văn bản sẽ ghi, được báo bộ nhớ nạp vào mọi cuộc trò
   chuyện và được gợi ý lưu trong một Project để thu hẹp phạm vi; chỉ ghi khi họ đồng ý. Người dùng
-  xoá được bản gọn trong phần cài đặt của Chat. Skill chỉ áp bản gọn ấy khi người dùng gọi tên nó. Khi host có connector Google Drive, người dùng có thể
-  chọn lưu thêm bản đầy đủ của hồ sơ thành một file Markdown trong Drive của chính họ. Bản gọn có thể ghi tên
-  file đó để lần gọi sau đọc đúng file ấy. Skill chỉ ghi khi người dùng đồng ý và host duyệt thao tác; lần gọi
-  chỉ đọc đúng file đã ghi tên, không đọc hay tìm file nào khác trong Drive.
+  xoá được bản gọn trong phần cài đặt của Chat. Skill chỉ áp bản gọn ấy khi người dùng gọi tên nó.
+  Trên mọi host có connector Google Drive, người dùng có thể chọn lưu bản đầy đủ của hồ sơ thành một
+  file Markdown trong Drive của chính họ. Nếu file nằm trong thư mục `Vietnamizer` ở gốc My Drive,
+  skill ghi thêm một dòng vào sổ `registry.json` của thư mục đó khi người dùng đồng ý, để các host
+  khác gọi được hồ sơ. Bản gọn có thể ghi tên file đó để lần gọi sau đọc đúng file ấy. Skill chỉ ghi
+  lên Drive khi người dùng đồng ý và host duyệt thao tác. Skill chỉ dùng Drive khi người dùng gọi,
+  lưu hoặc cập nhật hồ sơ, hoặc chỉ ra một vị trí trên Drive; việc sửa bài thông thường và lời nhắc
+  tạo hồ sơ không dùng tới Drive. Mỗi lần gọi, skill chỉ tìm thư mục `Vietnamizer`, đọc sổ trong đó
+  và đọc đúng một hồ sơ khớp tên, hoặc đọc đúng file mà bản gọn hay người dùng đã chỉ ra. Skill
+  không đọc hay tìm file nào khác trong Drive. Khi connector không ghi đè được nội dung của một
+  file, skill được tạo file mới để thay và chuyển file cũ vào thùng rác của Drive, sau khi đã báo rõ
+  việc này và người dùng đồng ý.
   Trên các host khác, skill không ghi hồ sơ vào bộ nhớ của agent. Khi người dùng chưa có hồ sơ,
   skill vẫn sửa bài ngay theo giọng hiện có và chỉ nhắc một dòng, tối đa một lần mỗi phiên, rằng có
   thể tạo hồ sơ; tạo hay không là do người dùng. Để biết đã có hồ sơ chưa, skill chỉ kiểm sổ hồ sơ
@@ -305,4 +330,4 @@ không tương thích một principle, MINOR khi thêm hoặc mở rộng govern
 Mọi spec và review MUST kiểm tra các principle này. Complexity không truy ngược được tới outcome
 hoặc acceptance criterion MUST bị bỏ.
 
-**Version**: 2.11.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-11-26
+**Version**: 2.12.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-15

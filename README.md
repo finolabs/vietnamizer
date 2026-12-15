@@ -122,8 +122,8 @@ nói “Thiết lập giọng” là được (trên Claude Code có thêm `/vie
 6. **Lưu.** Chỉ lưu khi bạn yêu cầu, vào Orrery, Obsidian hoặc một thư mục Markdown (gợi ý
    `~/.agents/vietnamizer/profiles`), kèm tên trong sổ hồ sơ `~/.agents/vietnamizer/registry.md`. Trong Cowork
    trên máy, hồ sơ và sổ lưu được ngay trong thư mục project, ở `.vietnamizer/`. Trên Chat, hồ sơ thành bản gọn
-   trong bộ nhớ của Chat sau khi bạn đồng ý, và nếu connector Google Drive đang bật thì lưu thêm được bản đầy đủ
-   vào Drive của bạn ([PRIVACY.md](PRIVACY.md)).
+   trong bộ nhớ của Chat sau khi bạn đồng ý. Host nào có công cụ tạo và đọc file của Google Drive cũng đưa thêm lựa chọn lưu vào
+   thư mục `Vietnamizer` trong Drive của bạn, kèm sổ `registry.json`; gọi lại hồ sơ từ host khác cần công cụ đọc file và cùng tài khoản Google, và việc này chưa được chạy thử trên từng host ([PRIVACY.md](PRIVACY.md)).
 
 Lần sau, gọi hồ sơ bằng tên, ví dụ `/vietnamizer:vietnamizer giong-cong-viec` (plugin Claude Code),
 `$vietnamizer giong-cong-viec` (Codex), hoặc nói “Viết lại bài này theo hồ sơ giong-cong-viec”. Dùng
