@@ -54,8 +54,8 @@ Kiểm đầu hồ sơ thì không cần nội dung gốc.
 
 Trước khi đọc nội dung một file trong Drive, kể cả `registry.json` và lần đọc sổ để ghi dòng mới, agent chỉ xem siêu
 dữ liệu và quyền của thư mục chứa nó và của file ấy: phải có đúng một file, không nằm trong thùng rác, không
-phải lối tắt (connector có thể đọc xuyên lối tắt ra ngoài thư mục `Vietnamizer`). Ngoại lệ duy nhất: file vừa ghi, theo id connector trả về; câu đồng ý ghi bao quát việc đọc lại đúng file ấy, kể cả ở nơi người khác sửa
-được. Với mọi file khác, nơi người khác sửa được hoặc không xem được quyền thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc. Người dùng
+phải lối tắt (connector có thể đọc xuyên lối tắt ra ngoài thư mục `Vietnamizer`). Ngoại lệ duy nhất: bước đọc lại của lần ghi vừa được đồng ý, theo id connector trả về; câu đồng ý ghi bao quát đúng lần đọc lại ấy, kể cả ở nơi người khác sửa
+được. Mọi lần đọc khác ở nơi người khác sửa được hoặc không xem được quyền, kể cả lần đọc sau đó của chính file ấy, thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc. Người dùng
 không đồng ý thì không đọc, rồi áp bản gọn đang có hoặc giữ giọng của bản nháp. Đọc file mà bản gọn trỏ tới cũng
 qua phần kiểm này, như mọi vị trí người dùng nêu.
 
@@ -172,7 +172,8 @@ nguyên bản gốc. Chép xong, nói hai bản không tự cập nhật cho nha
      với điều định ghi. Hai file cùng tên là điều dự kiến ở lúc này, nên quy tắc đúng một file không áp dụng; id xác
      định file mới. Với công cụ tải file thì nội dung phải giống hệt. Chỉ có bộ đọc văn bản thì văn bản phải khớp sau
      khi bỏ các dấu gạch chéo ngược do bộ đọc chèn, và kích thước tính bằng byte cũng phải khớp; sổ phải cho ra cùng dữ
-     liệu, với mọi dòng và trường khác còn nguyên. Host không làm được cả hai thì không thay được file. Không qua thì
+     liệu; khi cập nhật sổ dùng được thì mọi dòng và trường khác còn nguyên; sau khi người dùng duyệt đặt lại sổ không dùng
+     được thì so với sổ một dòng định ghi, đúng thì qua và file cũ vào thùng rác. Host không làm được cả hai thì không thay được file. Không qua thì
      giữ file cũ nguyên chỗ, chưa chuyển gì vào thùng rác và nói file nào là file nào.
   3. Chuyển file cũ vào thùng rác theo id đã kiểm ở bước 1. Việc này lỗi thì nói Drive đang có hai file và file nào là
      file mới.

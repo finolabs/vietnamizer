@@ -680,8 +680,11 @@ class SkillContractTest(unittest.TestCase):
             "Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó",
             # Spec 042 round 6: C18, C19.
             "ghi sổ chỉ có dòng này như câu hỏi đã nêu: tại chỗ, hoặc thay file rồi chuyển file cũ vào thùng rác sau khi đọc lại",
-            "câu đồng ý ghi bao quát việc đọc lại đúng file ấy, kể cả ở nơi người khác sửa được",
-            "Với mọi file khác, nơi người khác sửa được hoặc không xem được quyền thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc",
+            # Spec 042 round 7: C20, S15.
+            "Ngoại lệ duy nhất: bước đọc lại của lần ghi vừa được đồng ý, theo id connector trả về",
+            "câu đồng ý ghi bao quát đúng lần đọc lại ấy, kể cả ở nơi người khác sửa được",
+            "Mọi lần đọc khác ở nơi người khác sửa được hoặc không xem được quyền, kể cả lần đọc sau đó của chính file ấy, thì nội dung có thể không phải của người dùng: nói rõ và hỏi trước khi đọc",
+            "khi cập nhật sổ dùng được thì mọi dòng và trường khác còn nguyên; sau khi người dùng duyệt đặt lại sổ không dùng được thì so với sổ một dòng định ghi, đúng thì qua và file cũ vào thùng rác",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, drive)
@@ -720,6 +723,11 @@ class SkillContractTest(unittest.TestCase):
         ):
             with self.subTest(apply=phrase):
                 self.assertIn(phrase, apply)
+        self.assertIn("nhiều bản thì hỏi chọn theo tên", apply)
+        self.assertIn(
+            "ngay sau khi bạn đồng ý cho ghi một file, skill đọc lại đúng file đó một lần để kiểm tra, không hỏi lại",
+            read("PRIVACY.md"),
+        )
         self.assertIn("`references/voice-profile-drive.md` mục 9", read("references/voice-profile-update.md"))
         self.assertIn(
             "phần “Chuẩn bị trước mọi lần ghi” của `references/voice-profile-drive.md` mục 9 trước",

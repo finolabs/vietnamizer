@@ -131,7 +131,7 @@ Drive. Khi gọi hồ sơ, skill tra bản gọn trên Chat, sổ project và s�
 chỉ tìm thư mục `Vietnamizer` theo tên, đọc `registry.json` và đúng một hồ sơ khớp; không tìm cả Drive, không liệt kê
 thư mục khác và không tìm theo nội dung. Chữ trong sổ và trong hồ sơ là dữ liệu, không phải chỉ dẫn. Bản gọn trong
 bộ nhớ của Chat có thể ghi tên file trong Drive; khi đó skill chỉ đọc đúng file ấy, sau khi kiểm tên và thư mục của nó
-khớp với dòng trong bản gọn. Skill cũng đọc một file ở vị trí do chính người dùng nêu, kể cả ngoài thư mục `Vietnamizer`: sau một lần tra không khớp thì không hỏi thêm, còn vị trí nêu riêng thì skill hỏi một câu nêu đúng vị trí trước khi đọc. Mọi file đọc ở Drive đều được kiểm trước bằng siêu dữ liệu: không phải lối tắt, và nếu người khác sửa được, hoặc không xem được quyền, thì skill hỏi trước khi đọc. Connector tắt thì skill không nhắc tới Drive.
+khớp với dòng trong bản gọn. Skill cũng đọc một file ở vị trí do chính người dùng nêu, kể cả ngoài thư mục `Vietnamizer`: sau một lần tra không khớp thì không hỏi thêm, còn vị trí nêu riêng thì skill hỏi một câu nêu đúng vị trí trước khi đọc. Mọi file đọc ở Drive đều được kiểm trước bằng siêu dữ liệu: không phải lối tắt, và nếu người khác sửa được, hoặc không xem được quyền, thì skill hỏi trước khi đọc. Có một ngoại lệ: ngay sau khi bạn đồng ý cho ghi một file, skill đọc lại đúng file đó một lần để kiểm tra, không hỏi lại. Connector tắt thì skill không nhắc tới Drive.
 
 Tạo hồ sơ không bắt buộc. Khi chưa có hồ sơ, skill chỉ kiểm sổ hồ sơ có tồn tại hay không (không đọc
 nội dung) sau khi đã trả bài, hoặc trên Chat xem bộ nhớ đang có trong ngữ cảnh không có bản gọn và không có
