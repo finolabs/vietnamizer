@@ -78,3 +78,13 @@ Codex reviewed `13da800` and approved both kinds (code comment 7723550760, secur
 | S13 | Security, deferrable | MEDIUM | An audience that was known and can no longer be read does not stop the write | Fix now: ask again |
 | S14 | Security, deferrable | LOW | docs/style-and-voice.md says the registry holds only four fields | Fix now, one sentence |
 | T1 | Coordinator's trial | MEDIUM | The trial trashed the old registry before reading the new one back, and checked the audience once for two writes | Fix now: the steps of each write stand in one ordered list |
+
+## Round 6: after the merge
+
+Codex approved `74d23c2` on both kinds (code comment 7724388807, security comment 7724394138) with four deferrable findings. PR 109 merged. The privacy sentence was corrected in release 0.16.6 (PR 110). The owner then asked for the other three (15/12/2026).
+
+| # | Source | Severity | Finding | Disposition |
+|---|---|---|---|---|
+| C17 | Code, deferrable | MEDIUM | On Chat with neither a compact copy nor Drive, "theo giọng của tôi" asks for a pasted profile instead of editing | Fix: section 1 decides; only a called name gets the paste request |
+| C18 | Code, deferrable | MEDIUM | An approved reset of an unusable registry always goes through the trash, even where the question named an in-place write | Fix: the write follows the way the question named |
+| C19 | Code, deferrable | MEDIUM | Reading back a file just written to a shared folder can need a second question | Fix: the yes to the write covers that one read, by the returned id |
