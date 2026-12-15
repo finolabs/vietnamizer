@@ -64,7 +64,7 @@ Then write one file at a time, profile first, registry second, and finish these 
 
 1. Look again at who can see the folder and the target file. If the audience is wider than the one the question named, or it was known then and cannot be seen now, write nothing and ask again, saying what changed or is now unknown.
 2. Write the file.
-3. Read it back by the id the connector returned and compare it with what was meant to be written. The yes to the write covers this one read, also in a folder or file others can edit: no second question. Every other read there still asks first.
+3. Read it back by the id the connector returned and compare it with what was meant to be written. The yes to the write covers this one read, also in a folder or file others can edit: no second question. Every other read there still asks first, a later read of the same file included.
 4. Only after that comparison holds, move the old version to the trash, when there is one.
 
 A replacement is a new file. It takes the folder's access, and access given to the old file alone does not carry over; the question says so when the old file had any.
@@ -95,7 +95,7 @@ Applies to a profile update and to `registry.json`.
 - **A tool that writes content into an existing file is visible**: use it.
 - **Otherwise**, after a yes to a question that says the old file goes to the Drive trash:
   1. Check that the old file has not changed since it was read, and that it can be trashed. If either fails, write nothing and explain.
-  2. Create the new file. Using the id the connector returned, check its name and folder, then read it by that id and compare the whole content with what was meant to be written. Two files of one name are expected at this moment, so the rule on duplicate names does not apply. The comparison uses the exact content from a download tool. With only a text reader, the text must match once the reader's backslashes are removed, and the size in bytes must match too; a registry must parse to the same data. A host that can do neither cannot replace the file. For the registry, every other row and field must still be there. If the check fails, keep the old file where it is and say which file is which.
+  2. Create the new file. Using the id the connector returned, check its name and folder, then read it by that id and compare the whole content with what was meant to be written. Two files of one name are expected at this moment, so the rule on duplicate names does not apply. The comparison uses the exact content from a download tool. With only a text reader, the text must match once the reader's backslashes are removed, and the size in bytes must match too; a registry must parse to the same data. A host that can do neither cannot replace the file. When a usable registry is updated, every other row and field must still be there; an approved reset of an unusable one is compared with the one-row registry that was meant to be written. If the check fails, keep the old file where it is and say which file is which.
   3. Trash the old file, by the id checked in step 1. If that fails, say that two files now exist and which one is new.
 
 When the registry must be replaced while saving, the question in "Saving" says so too.

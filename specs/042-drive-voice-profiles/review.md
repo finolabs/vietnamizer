@@ -88,3 +88,14 @@ Codex approved `74d23c2` on both kinds (code comment 7724388807, security commen
 | C17 | Code, deferrable | MEDIUM | On Chat with neither a compact copy nor Drive, "theo giọng của tôi" asks for a pasted profile instead of editing | Fix: section 1 decides; only a called name gets the paste request |
 | C18 | Code, deferrable | MEDIUM | An approved reset of an unusable registry always goes through the trash, even where the question named an in-place write | Fix: the write follows the way the question named |
 | C19 | Code, deferrable | MEDIUM | Reading back a file just written to a shared folder can need a second question | Fix: the yes to the write covers that one read, by the returned id |
+
+## Round 7: first review of pull request 112
+
+Codex reviewed `18b9ae8` and asked for rework on both kinds (code comment 7727604466, security comment 7727610081). All findings are accepted.
+
+| # | Source | Severity | Finding | Disposition |
+|---|---|---|---|---|
+| C20 | Code B1 | MEDIUM | An approved registry reset by a new file still has to keep every other row, so its own read-back fails | Fix: that check applies when a usable registry is updated; a reset is compared with the intended one-row registry |
+| C21 | Code B2, security B2 | MEDIUM | PRIVACY.md promises a question before every read of a file others can edit | Fix: name the one exception |
+| C22 | Code B3 | LOW | The shorter lookup text no longer says to choose a compact copy by name | Fix: restore the words |
+| S15 | Security B1 | MEDIUM | The exception for the file just written can be read as covering a later read of that file | Fix: tie it to the read-back step of that write |
