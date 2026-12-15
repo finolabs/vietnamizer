@@ -204,7 +204,7 @@ hành mà host chạy (macOS, Linux, Windows). Các script
 
 ## Cài đặt theo nền tảng
 
-Bản hiện tại là **0.16.6**. [Tải các gói từ GitHub Release](https://github.com/finolabs/vietnamizer/releases/latest).
+Bản hiện tại là **0.16.7**. [Tải các gói từ GitHub Release](https://github.com/finolabs/vietnamizer/releases/latest).
 
 ### Skills CLI
 
@@ -281,6 +281,7 @@ Skill không kiểm được tài khoản hay quyền nói thay thương hiệu 
 
 ## Lịch sử phiên bản
 
+- **0.16.7** — Sửa các trường hợp biên khi lưu và gọi hồ sơ giọng trên Google Drive: gọi “theo giọng của tôi” khi chưa có hồ sơ thì bài vẫn được sửa ngay, sổ `registry.json` bị hỏng thay được bằng sổ mới sau khi bạn đồng ý, và file vừa ghi được đọc lại để kiểm mà không hỏi thêm. Chưa chạy thử trên host thật.
 - **0.16.6** — Host nào có công cụ tạo và đọc file của Google Drive cũng lưu được hồ sơ giọng vào đó. Hồ sơ nằm trong thư mục chuẩn và đã có dòng trong sổ `registry.json` thì host khác đọc được Drive của cùng tài khoản Google tìm được theo tên. Chưa chạy thử trên Chat, Claude Science và Cowork.
 - **0.16.5** — Bắt nhận xét nêu số mục, số trang mà người đọc không cần tới (B18) và câu kết chỉ nhắc lại nhận định vừa nói (B4); sửa lỗi gán nhầm vai xưng hô khi ngữ cảnh cho biết ai nói với ai và ai làm việc đó (V26).
 - **0.16.4** — Thêm bốn kiểu viết hay gặp: trả lời khách hàng, thông báo nội bộ, tài liệu yêu cầu sản phẩm (PRD, spec) và tin hay thông cáo báo chí. Mỗi kiểu giữ đúng những gì không được tự thêm, như bồi thường cho khách, mức *phải/nên/có thể* hay độ mạnh của *cho biết*.

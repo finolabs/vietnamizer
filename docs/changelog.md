@@ -4,6 +4,22 @@
 
 ## Lịch sử phiên bản
 
+### 0.16.7 (15/12/2026)
+
+Bản vá cho kho hồ sơ giọng trên Google Drive của 0.16.6, sửa các trường hợp biên mà quy tắc cũ xử lý chưa đúng:
+
+- **Chưa có hồ sơ cá nhân trên Chat.** Khi không có bản gọn trong bộ nhớ và cũng không có công cụ đọc Drive, câu “theo
+  giọng của tôi” không còn dẫn tới yêu cầu dán hồ sơ. Skill sửa bài ngay theo giọng của bản nháp và báo một dòng rằng
+  chưa có hồ sơ cá nhân. Khi bạn gọi đích danh một hồ sơ, kể cả `cá nhân`, skill vẫn nhờ bạn dán hồ sơ đó.
+- **Thay sổ `registry.json` không dùng được.** Sau khi bạn đồng ý, skill ghi sổ mới đúng theo cách câu hỏi đã nêu: ghi đè
+  tại chỗ hoặc tạo file mới. Nếu tạo file mới, skill so sổ vừa ghi với dòng định ghi; đúng thì file cũ mới vào thùng
+  rác của Drive. Trước đây bước so này đòi giữ nguyên các dòng cũ, điều mà một sổ hỏng không đáp ứng được.
+- **Đọc lại file vừa ghi.** Lời đồng ý cho ghi bao quát thêm đúng một lần đọc lại file đó để kiểm tra, kể cả trong thư mục
+  người khác sửa được. Mọi lần đọc khác ở những nơi như vậy, hoặc ở nơi không xem được quyền, vẫn phải hỏi trước.
+
+`PRIVACY.md` nói rõ hai cách thay sổ và lần đọc lại này. Các quy tắc mới đã qua kiểm tự động và review, chưa được chạy
+thử trên host thật. Tổng số pattern vẫn là 57. Khi nâng cấp, bạn không cần làm gì với hồ sơ và sổ đang có.
+
 ### 0.16.6 (15/12/2026)
 
 Spec 042 đưa Google Drive thành một kho hồ sơ giọng ngang các kho khác. Trước đây skill chỉ đề nghị Drive ở host không
@@ -219,6 +235,7 @@ cách chuyển nằm trong [hướng dẫn cài](installation.md#codex-plugin). 
 
 Mô tả hiển thị của plugin dùng chung một câu tiếng Việt ở cả ba manifest và catalog, kèm bộ từ khóa thống nhất.
 
+- **0.16.7** — Sửa các trường hợp biên của kho Google Drive: “theo giọng của tôi” khi chưa có hồ sơ, thay sổ `registry.json` không dùng được, và đọc lại file vừa ghi ở nơi người khác sửa được. Chưa chạy thử trên host thật. Giữ 57 pattern.
 - **0.16.6** — Google Drive thành một kho ngang các kho khác trên host có công cụ tạo và đọc file của Drive. Hồ sơ nằm trong thư mục chuẩn và đã có dòng trong sổ `registry.json` thì host khác đọc được Drive của cùng tài khoản tìm được theo tên. Chưa chạy thử trên Chat, Claude Science và Cowork. Constitution lên 2.12.0. Giữ 57 pattern.
 - **0.16.5** — B18 mới bắt nhận xét nêu số mục, số trang mà người đọc không cần; B4 bắt câu kết chỉ nhắc lại nhận định; V26 mới sửa lỗi gán nhầm vai khi ngữ cảnh cho biết ai nói với ai và ai làm. Lên 57 pattern.
 - **0.16.4** — Bốn style card mới: `customer-reply`, `internal-announcement`, `product-requirements`, `news-report`; danh sách card theo họ, `SKILL.md` không lớn thêm. Giữ 55 pattern.
