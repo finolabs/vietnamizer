@@ -7,12 +7,10 @@
 ### 0.16.6 (15/12/2026)
 
 Spec 042 đưa Google Drive thành một kho hồ sơ giọng ngang các kho khác. Trước đây skill chỉ đề nghị Drive ở host không
-có thư mục ghi được; giờ host nào có công cụ tạo và đọc file của Drive cũng có lựa chọn này. Khi lưu vào thư mục chuẩn
-`Vietnamizer` trong Drive của bạn, skill ghi cả file hồ sơ và một dòng trong sổ `registry.json` ở cùng thư mục. Host khác
-có công cụ đọc file của Drive và dùng cùng tài khoản Google có thể tìm hồ sơ đã ghi trong sổ theo tên mà không cần thiết
-lập lại; câu “theo giọng của tôi” chỉ chọn trong các hồ sơ cá nhân, không chọn hồ sơ thương hiệu. Hồ sơ lưu ở thư mục
-Drive khác hoặc không có dòng trong sổ chỉ gọi được khi bạn nêu vị trí file. Hồ sơ lưu ở máy vẫn được tra trước; sửa bài
-thường và lời gọi đã tìm thấy hồ sơ ở máy không liên hệ Drive. Skill cũng chép được hồ sơ từ kho khác sang Drive, giữ
+có thư mục ghi được; giờ host nào có công cụ tạo và đọc file của Drive cũng có lựa chọn này. Trong thư mục chuẩn
+`Vietnamizer` ở Drive của bạn có thêm sổ `registry.json`. Hồ sơ nằm trong thư mục đó và đã có dòng trong sổ thì host khác
+đọc được Drive của cùng tài khoản Google tìm được theo tên, không cần thiết lập lại. Qua sổ này, câu “theo giọng của
+tôi” chỉ chọn trong các hồ sơ cá nhân. Hồ sơ lưu ở máy vẫn được tra trước; sửa bài thường và lời gọi đã tìm thấy hồ sơ ở máy không liên hệ Drive. Skill cũng chép được hồ sơ từ kho khác sang Drive, giữ
 đúng nguyên văn. Quy tắc nằm trong file mới `references/voice-profile-drive.md`, và constitution lên 2.12.0.
 `PRIVACY.md` nói rõ sổ chứa gì và khi nào trường lạ trong sổ được giữ. Tổng số pattern vẫn là 57.
 
@@ -25,7 +23,8 @@ xác nhận.
 
 Khi nâng cấp, hồ sơ đang lưu ở máy không cần làm thêm gì. Nếu bạn đã có hồ sơ trên Drive mà chưa có sổ, hãy nêu đúng vị
 trí file đó khi gọi skill. Với file `<slug>.md` nằm trong thư mục chuẩn, skill sẽ hỏi có thêm dòng sổ không; bạn đồng ý
-thì lần sau gọi được theo tên. File nằm ở nơi khác thì tiếp tục gọi theo vị trí, hoặc yêu cầu skill chép vào thư mục chuẩn.
+thì lần sau gọi được theo tên. File nằm ở nơi khác vẫn gọi được như trước; muốn gọi
+theo tên qua sổ thì yêu cầu skill chép nó vào thư mục chuẩn.
 
 ### 0.16.5 (05/12/2026)
 
@@ -220,7 +219,7 @@ cách chuyển nằm trong [hướng dẫn cài](installation.md#codex-plugin). 
 
 Mô tả hiển thị của plugin dùng chung một câu tiếng Việt ở cả ba manifest và catalog, kèm bộ từ khóa thống nhất.
 
-- **0.16.6** — Google Drive thành một kho ngang các kho khác trên host có công cụ tạo và đọc file của Drive. Hồ sơ trong thư mục chuẩn có dòng ở sổ `registry.json`, nên host khác đọc được Drive của cùng tài khoản tìm được theo tên. Chưa chạy thử trên Chat, Claude Science và Cowork. Constitution lên 2.12.0. Giữ 57 pattern.
+- **0.16.6** — Google Drive thành một kho ngang các kho khác trên host có công cụ tạo và đọc file của Drive. Hồ sơ nằm trong thư mục chuẩn và đã có dòng trong sổ `registry.json` thì host khác đọc được Drive của cùng tài khoản tìm được theo tên. Chưa chạy thử trên Chat, Claude Science và Cowork. Constitution lên 2.12.0. Giữ 57 pattern.
 - **0.16.5** — B18 mới bắt nhận xét nêu số mục, số trang mà người đọc không cần; B4 bắt câu kết chỉ nhắc lại nhận định; V26 mới sửa lỗi gán nhầm vai khi ngữ cảnh cho biết ai nói với ai và ai làm. Lên 57 pattern.
 - **0.16.4** — Bốn style card mới: `customer-reply`, `internal-announcement`, `product-requirements`, `news-report`; danh sách card theo họ, `SKILL.md` không lớn thêm. Giữ 55 pattern.
 - **0.16.3** — Hồ sơ giọng lưu được trong thư mục project (`.vietnamizer/`) và bản đầy đủ trong Google Drive của bạn; tuyến hồ sơ giọng tách theo việc, áp hồ sơ đọc ít hơn khoảng 58%. Constitution lên 2.11.0. Giữ 55 pattern.
