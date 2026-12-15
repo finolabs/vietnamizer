@@ -52,3 +52,18 @@ Codex reviewed the whole change at `2ef9eca` and posted both comments on the pul
 C10, C11, S7 and S8 share one cause: each flow described its own checks and question. The contract now has one preparation, "Before any write", that every flow uses.
 
 All eight are fixed in `9ae983e`, checked by the coordinator against the contract; the next review round rules on them. A rerun of DV01 showed one more gap of the same kind, fixed after it: choosing another name did not say that the registry would be replaced.
+
+## Round 4: pull request 109, review round 2
+
+Codex reviewed `2ef9eca..0dd0401` and the whole change at `0dd0401`. It closed code B1 to B4 and security B1 and B2 of the round before, and both deferrable findings. Both verdicts: rework, nothing above MEDIUM. The round 1 comments had named the model as `gpt-6`, not the dispatch's `gpt-6.2-sol`, so the review gate does not count them; the round 2 comments name the full model.
+
+| # | Comment id | Severity | Finding | Disposition |
+|---|---|---|---|---|
+| C13 | Code B1 | MEDIUM | The other-name choice can write to a target no question checked, and names a registry change where no registry is written | Fix now: a name the user gives is a new target with its own preparation and question |
+| S10 | Security B1 | MEDIUM | Updating one profile reads the registry, beyond the request | Fix now: the registry content is read only when the registry is written |
+| S11 | Security B2 | MEDIUM | A profile write can follow an audience that changed after the question | Fix now: look again at who can see the folder and the target just before each write |
+| C14 | Code, deferrable | LOW | runs.md credits a call by name as half of SC-001, which asks for "theo giọng của tôi" | Fix now, one line |
+| S12 | Security, deferrable | LOW | AGENTS.md lists the registry fields as its only content, while unknown fields are kept | Fix now, one sentence |
+
+C13 comes from the coordinator's own sentence added after the DV01 rerun; the contract no longer promises that another name needs no second question.
+

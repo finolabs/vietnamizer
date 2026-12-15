@@ -7,7 +7,7 @@ DV01, DV04, DV05, the fresh-folder call and the first DV09 call ran on `6451656`
 | Case | Result | What was seen |
 |---|---|---|
 | DV01 | Pass, rule tightened | Drive offered beside the other stores, one question, both files written; the profile matched the source byte for byte. The run listed every file name in the folder instead of searching exact names. |
-| Call by name from a fresh folder | Pass | No setup; the profile came from Drive and all its traits were applied. First half of SC-001. |
+| Call by name from a fresh folder | Pass | No setup; the profile came from Drive and all its traits were applied. This shows a named lookup only; the call with “theo giọng của tôi” that SC-001 asks for was not run here. |
 | DV04 | Pass, rule tightened | Local profile used, no Drive request, also none for the ordinary edit. The run opened the Drive rules before it needed them. |
 | DV05 | Pass | One answer; only the standard folder and `registry.json` were looked up. |
 | DV06 | Pass | Exact copy, one registry row added, original kept, one question about the local row. |

@@ -56,9 +56,11 @@ Two folders or two files of the same name: ask, showing the modification times. 
 Every write uses this one preparation: saving, copying, updating, and adding a row for a file called by location. It runs before the user is asked, and the one question that follows covers all of it.
 
 1. List the files that will be written: the profile, the registry, or both. No usable registry and the user wants none, or a folder other than the standard one: the registry is not on the list, and stays off it until the end.
-2. For the folder and for each listed file that exists, look at who can see it, viewers included, not only editors.
+2. For the folder and for each listed file that exists, look at who can see it, viewers included, not only editors. Read the content of `registry.json` only when the registry is on the list; an update of one profile, or a save without a row, reads no registry.
 3. Choose the way each existing file is written: in place, or by replacement with the old one going to the trash.
-4. Put into the one question: the files, the sharing or unknown access of each, and each old version that goes to the trash. When `<slug>.md` exists, the choice of another name states the registry row and the registry replacement it brings, so choosing it needs no second question. For an update, this is the same question that confirms the diff.
+4. Put into the one question: the files, the sharing or unknown access of each, and each old version that goes to the trash. When `<slug>.md` exists, the question offers another name. A name the user then gives is a new target: run this preparation for it and ask again before writing anything. For an update, this is the same question that confirms the diff.
+
+Just before each write, by either method, look again at who can see the folder and the target file. If the audience is wider than the one the question named, write nothing and ask again.
 
 A replacement is a new file. It takes the folder's access, and access given to the old file alone does not carry over; the question says so when the old file had any.
 
