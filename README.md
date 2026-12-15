@@ -281,7 +281,7 @@ Skill không kiểm được tài khoản hay quyền nói thay thương hiệu 
 
 ## Lịch sử phiên bản
 
-- **0.16.6** — Hồ sơ giọng lưu trên Google Drive có thêm sổ `registry.json`, để host khác có connector Drive và cùng tài khoản Google tìm được hồ sơ khi bạn nói “theo giọng của tôi”. Chưa chạy thử trên Chat, Claude Science và Cowork.
+- **0.16.6** — Host nào có công cụ tạo và đọc file của Google Drive cũng lưu được hồ sơ giọng vào đó. Hồ sơ trong thư mục chuẩn được ghi vào sổ `registry.json`, để host khác đọc được Drive của cùng tài khoản Google tìm theo tên; “theo giọng của tôi” chọn trong các hồ sơ cá nhân. Chưa chạy thử trên Chat, Claude Science và Cowork.
 - **0.16.5** — Bắt nhận xét nêu số mục, số trang mà người đọc không cần tới (B18) và câu kết chỉ nhắc lại nhận định vừa nói (B4); sửa lỗi gán nhầm vai xưng hô khi ngữ cảnh cho biết ai nói với ai và ai làm việc đó (V26).
 - **0.16.4** — Thêm bốn kiểu viết hay gặp: trả lời khách hàng, thông báo nội bộ, tài liệu yêu cầu sản phẩm (PRD, spec) và tin hay thông cáo báo chí. Mỗi kiểu giữ đúng những gì không được tự thêm, như bồi thường cho khách, mức *phải/nên/có thể* hay độ mạnh của *cho biết*.
 - **0.16.3** — Cowork trên máy lưu hồ sơ giọng ngay trong thư mục project (`.vietnamizer/`); trên Chat lưu thêm được bản đầy đủ vào Google Drive của bạn; áp một hồ sơ đã lưu đọc ít hơn khoảng 58%.
