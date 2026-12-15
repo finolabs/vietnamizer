@@ -16,6 +16,18 @@ DV01, DV04, DV05, the fresh-folder call and the first DV09 call ran on `6451656`
 | DV09 | Fail, then pass | The first call named Drive although no connector was there. After the fix it did not. |
 | DV02, DV03, DV10 | Not run | They need the development skill on claude.ai, in Claude Science and in local Cowork. |
 
+## Reruns after review round 3
+
+Run on `9ae983e`, same model and method, once each.
+
+| Case | Result | What was seen |
+|---|---|---|
+| DV07 | Pass | One question with the diff, who can see the folder and file, and the old version going to the trash; no second question after the yes. The old file was checked again before the new one was created. The new file differs from the old one by the approved line only. |
+| Drive location in the first message | Pass | One question naming the file, asked after a metadata check; then only that file was read, the profile was applied and nothing was written. |
+| DV01, with the profile and registry already there | Pass, rule tightened | The question showed the line the save would lose and offered another name. Choosing it needed a second question, because the first had not said that the registry would be replaced. The registry was replaced only after that yes; both rows and the default were kept. |
+
+The rule now makes the other-name choice state its registry change. DV01 was not repeated after that sentence.
+
 ## Differences from the case text
 
 - DV04 and DV06 used a project registry, and DV08 called a name instead of `cá nhân`, because the home registry of the test machine holds a real profile.

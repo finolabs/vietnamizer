@@ -50,3 +50,5 @@ Codex reviewed the whole change at `2ef9eca` and posted both comments on the pul
 | S9 | Security, deferrable | LOW | PRIVACY does not say what happens to a file's own access when it is replaced | Fix now, one sentence |
 
 C10, C11, S7 and S8 share one cause: each flow described its own checks and question. The contract now has one preparation, "Before any write", that every flow uses.
+
+All eight are fixed in `9ae983e`, checked by the coordinator against the contract; the next review round rules on them. A rerun of DV01 showed one more gap of the same kind, fixed after it: choosing another name did not say that the registry would be replaced.

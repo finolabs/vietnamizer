@@ -118,7 +118,7 @@ trí. Nó chạy trước khi hỏi, và một câu hỏi duy nhất theo sau ba
 3. Chọn cho từng file đã có: ghi tại chỗ, hoặc thay bằng file mới với bản cũ vào thùng rác (“Thay một file trong Drive”).
 4. Đưa vào câu hỏi: thư mục (kèm việc sẽ tạo nó, nếu chưa có), từng file sẽ ghi, nơi chia sẻ hoặc quyền chưa biết của
    từng cái (có thì nói rõ người khác có thể thấy hồ sơ, để người dùng chọn thư mục riêng tư khác hoặc đồng ý ghi vào
-   đó), file bị ghi đè và bản cũ nào vào thùng rác Drive. `<slug>.md` đã có thì thêm lựa chọn tên khác. Với bản cập
+   đó), file bị ghi đè và bản cũ nào vào thùng rác Drive. `<slug>.md` đã có thì thêm lựa chọn tên khác, nêu luôn dòng sổ và việc thay sổ đi kèm. Với bản cập
    nhật, câu hỏi này cũng là câu xác nhận diff. Câu đồng ý bao quát việc ghi vào nơi chia sẻ đã nêu; hộp duyệt của host
    vẫn áp dụng.
 
@@ -156,7 +156,7 @@ nguyên bản gốc. Chép xong, nói hai bản không tự cập nhật cho nha
 
 ### Thay một file trong Drive
 
-Đoạn này dùng cho bản cập nhật hồ sơ (mục 6), cho việc ghi đè hồ sơ đã được đồng ý khi lưu, và cho `registry.json`. Cách ghi do phần chuẩn bị chọn, và câu hỏi của nó đã nêu bản cũ vào thùng rác.
+Đoạn này dùng cho bản cập nhật hồ sơ (mục 6), cho việc ghi đè hồ sơ đã được đồng ý khi lưu, và cho `registry.json`. Cách ghi do phần chuẩn bị chọn.
 
 - Thấy công cụ ghi nội dung mới vào một file đã có thì dùng nó.
 - Không có công cụ ấy thì chỉ làm sau câu đồng ý nói rõ bản cũ sẽ vào thùng rác Drive:

@@ -664,6 +664,7 @@ class SkillContractTest(unittest.TestCase):
             "thêm dòng sổ cho file gọi theo vị",
             "không bao giờ quay lại sổ",
             "câu hỏi này cũng là câu xác nhận diff",
+            "thêm lựa chọn tên khác, nêu luôn dòng sổ và việc thay sổ đi kèm",
             "quyền riêng của file cũ không chuyển sang",
             "Phần này sở hữu cả câu hỏi và kết quả",
             "Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó",

@@ -58,7 +58,7 @@ Every write uses this one preparation: saving, copying, updating, and adding a r
 1. List the files that will be written: the profile, the registry, or both. No usable registry and the user wants none, or a folder other than the standard one: the registry is not on the list, and stays off it until the end.
 2. For the folder and for each listed file that exists, look at who can see it, viewers included, not only editors.
 3. Choose the way each existing file is written: in place, or by replacement with the old one going to the trash.
-4. Put into the one question: the files, the sharing or unknown access of each, and each old version that goes to the trash. For an update, this is the same question that confirms the diff.
+4. Put into the one question: the files, the sharing or unknown access of each, and each old version that goes to the trash. When `<slug>.md` exists, the choice of another name states the registry row and the registry replacement it brings, so choosing it needs no second question. For an update, this is the same question that confirms the diff.
 
 A replacement is a new file. It takes the folder's access, and access given to the old file alone does not carry over; the question says so when the old file had any.
 
