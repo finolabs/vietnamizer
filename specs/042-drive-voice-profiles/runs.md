@@ -32,7 +32,7 @@ The rule now makes the other-name choice state its registry change. DV01 was not
 
 - DV04 and DV06 used a project registry, and DV08 called a name instead of `cá nhân`, because the home registry of the test machine holds a real profile.
 - The DV08 variant with a shortcut was not run.
-- The exact-name search rule was seen to hold in DV05 to DV08; DV01 itself was not repeated.
+- The exact-name search rule was seen to hold in DV05 to DV08 and in the DV01 rerun, which searched only the folder, `registry.json` and the profile by name.
 
 ## Still unproven
 
