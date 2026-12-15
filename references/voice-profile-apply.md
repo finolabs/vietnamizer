@@ -70,9 +70,8 @@ Bản gọn có dòng `Bản đầy đủ` thì đọc file ấy theo mục 9.
    nhiều dòng thì dùng dòng mặc định; không dòng nào là mặc định thì đưa tên các dòng `personal` để người
    dùng chọn một (chỉ tên, chưa đọc hồ sơ nào), dùng hồ sơ được chọn, rồi hỏi có đặt nó làm mặc định
    trong sổ không. Sổ project có dòng `personal` thì chỉ xét sổ đó. Không sổ nào ở máy có dòng `personal` thì cả tên, `cá nhân`, `personal` lẫn “theo giọng của tôi” đi bước 4 để tới Drive
-   khi agent thấy công cụ đọc file Drive. Kết quả của mục 1 cho “theo giọng của tôi” chỉ đến sau khi Drive không khớp,
-   không đọc được hoặc host không có công cụ Drive.
-4. Không khớp: tra Drive nếu có; đã tra Drive thì câu trả lời là câu của mục 9, không thêm câu nào sau nó. Thiếu công cụ Drive thì không nhắc tới Drive, nói tên đó chưa có, đưa tên trong các sổ đã đọc để chọn, hoặc nhờ người dùng
+   khi agent thấy công cụ đọc file Drive.
+4. Không khớp: tra Drive nếu có; đã tra Drive thì câu trả lời là câu của mục 9, không thêm câu nào sau nó. Kết quả của mục 1 cho “theo giọng của tôi” chỉ đến sau khi Drive không khớp hoặc host không có công cụ Drive. Thiếu công cụ Drive thì không nhắc tới Drive; tên được gọi, kể cả `cá nhân` và `personal`, thì nói tên đó chưa có, đưa tên trong các sổ đã đọc để chọn, hoặc nhờ người dùng
    chỉ vị trí. Không liệt kê, tìm hay duyệt kho, thư mục, bộ nhớ hay lịch sử. Vị trí người dùng đưa sau
    đó thuộc cùng lời gọi, nên không hỏi thêm câu đồng ý đọc. Vị trí trong Google Drive thì giao cho mục 9 và dừng ở đó: không qua bước 5 và không ghi dòng vào sổ ở máy. Vị trí khác thì kiểm theo bước 5 rồi đọc, xong có thể hỏi ghi
    dòng vào sổ theo mục 4.

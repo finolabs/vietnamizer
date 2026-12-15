@@ -77,8 +77,8 @@ tra: câu trả lời của nó là câu duy nhất người dùng nhận.
 4. Áp hồ sơ. Câu trả lời nêu tên hồ sơ và nói hồ sơ lấy từ Google Drive.
 
 Có hai thư mục hay hai file cùng tên thì không đoán: đưa thời điểm sửa của từng cái và hỏi dùng cái nào. Không có
-thư mục, không có sổ hay sổ không có tên được gọi thì nói tên ấy chưa có, đưa các tên trong những sổ đã đọc và nhờ
-người dùng chỉ vị trí nếu họ có, rồi dừng tra; không tìm nơi khác. Connector tắt, phiên đăng nhập hết hạn hay mất
+thư mục, không có sổ hay sổ không có tên được gọi thì: với “theo giọng của tôi”, theo kết quả của mục 1; với tên được gọi, kể cả `cá nhân` và `personal`, nói tên ấy
+chưa có, đưa các tên trong những sổ đã đọc và nhờ người dùng chỉ vị trí nếu họ có, rồi dừng tra. Không tìm nơi khác. Connector tắt, phiên đăng nhập hết hạn hay mất
 mạng thì nói không đọc được Drive và biên tập theo giọng hiện có của bản nháp; không báo là chưa có hồ sơ.
 
 ### Bản gọn trỏ tới Drive
@@ -122,8 +122,13 @@ trí. Nó chạy trước khi hỏi, và một câu hỏi duy nhất theo sau ba
    và hỏi lại trước khi ghi. Với bản cập nhật, câu hỏi này cũng là câu xác nhận diff. Câu đồng ý bao quát việc ghi vào nơi chia sẻ đã nêu; hộp duyệt của host
    vẫn áp dụng.
 
-Ngay trước mỗi lần ghi, tại chỗ hay bằng thay file, xem lại ai thấy thư mục và file đích; nếu nhóm người thấy rộng hơn
-nhóm mà câu hỏi đã nêu thì chưa ghi gì và hỏi lại.
+Rồi ghi từng file một, hồ sơ trước, sổ sau; xong cả bốn bước cho một file mới sang file kế:
+
+1. Xem lại ai thấy thư mục và file đích. Nhóm người thấy rộng hơn nhóm câu hỏi đã nêu, hoặc nhóm đã biết lúc hỏi mà giờ
+   không xem được, thì chưa ghi gì và hỏi lại, nói điều gì đã đổi hoặc đang chưa biết.
+2. Ghi file, tại chỗ hay bằng thay file.
+3. Đọc lại theo id connector trả về và so với điều định ghi.
+4. Chỉ khi phép so khớp mới chuyển bản cũ vào thùng rác, nếu có.
 
 Thư mục do agent vừa tạo ở gốc Drive của người dùng thì riêng tư. File thay bằng file mới lấy quyền của thư mục, và
 quyền riêng của file cũ không chuyển sang; câu hỏi nói rõ điều đó khi file cũ có quyền riêng.
@@ -136,12 +141,13 @@ Cả lần lưu chỉ có một câu hỏi, của phần “Chuẩn bị trướ
    và file đích, không đụng tới thư mục chuẩn và sổ. Tìm theo tên chính xác, không tìm hay liệt kê
    gì khác trong Drive, kể cả trong thư mục ấy.
 2. Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó.
-3. Tạo file chứa toàn bộ hồ sơ, đúng nội dung đã trình, ở dạng Markdown, rồi kiểm tên, thư mục và kích thước theo
-   id connector trả về. File đã có và việc ghi đè đã được đồng ý thì đi tiếp theo đoạn “Thay một file trong Drive”,
-   không tạo lại.
+3. Ghi file chứa toàn bộ hồ sơ, đúng nội dung đã trình, ở dạng Markdown, theo bốn bước ghi ở phần chuẩn bị, kèm kiểm
+   tên, thư mục và kích thước. File đã có và việc ghi đè đã được đồng ý thì đi tiếp theo đoạn “Thay một file trong
+   Drive”, không tạo lại.
 4. Bỏ bước này khi sổ không nằm trong danh sách, và nói host khác chỉ gọi được hồ sơ theo vị trí. Nếu có: đọc lại sổ
-   ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này, giữ các dòng và trường khác, rồi ghi sổ theo đoạn thay file dưới
-   đây. Chưa có sổ thì tạo theo khung trên. Sổ đã đổi đến mức câu đã duyệt không còn bao quát việc ghi thì hỏi lại.
+   ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này, giữ các dòng và trường khác, rồi ghi sổ theo bốn bước ghi,
+   thay file khi sổ đã có. Chưa có sổ thì tạo theo khung trên. Đã đồng ý thay một sổ không dùng được thì kiểm nó vẫn
+   là file ấy, ghi sổ mới chỉ có dòng này, rồi chuyển file cũ vào thùng rác theo “Thay một file trong Drive”. Sổ đã đổi đến mức câu đã duyệt không còn bao quát việc ghi thì hỏi lại.
 5. Báo từng file đã ghi. Bước 4 lỗi thì nói hồ sơ đã lưu nhưng host mới chưa gọi được bằng tên, và đưa câu gọi theo
    vị trí.
 
@@ -159,7 +165,7 @@ nguyên bản gốc. Chép xong, nói hai bản không tự cập nhật cho nha
 
 ### Thay một file trong Drive
 
-Đoạn này dùng cho bản cập nhật hồ sơ (mục 6), cho việc ghi đè hồ sơ đã được đồng ý khi lưu, và cho `registry.json`. Cách ghi do phần chuẩn bị chọn.
+Đoạn này dùng cho bản cập nhật hồ sơ (mục 6), cho việc ghi đè hồ sơ đã được đồng ý khi lưu, và cho `registry.json`. Cách ghi do phần chuẩn bị chọn; ba bước dưới đây là bước 2 đến 4 của bốn bước ghi.
 
 - Thấy công cụ ghi nội dung mới vào một file đã có thì dùng nó.
 - Không có công cụ ấy thì chỉ làm sau câu đồng ý nói rõ bản cũ sẽ vào thùng rác Drive:

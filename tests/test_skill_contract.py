@@ -667,8 +667,14 @@ class SkillContractTest(unittest.TestCase):
             "thêm lựa chọn tên khác. Tên người dùng đưa ra là đích mới",
             "chạy lại phần chuẩn bị cho nó và hỏi lại trước khi ghi",
             "Chỉ đọc nội dung `registry.json` khi sổ nằm trong danh sách",
-            "Ngay trước mỗi lần ghi, tại chỗ hay bằng thay file, xem lại ai thấy thư mục và file đích",
-            "nhóm mà câu hỏi đã nêu thì chưa ghi gì và hỏi lại",
+            # Spec 042 review round 5: C15, C16, S13, T1.
+            "Rồi ghi từng file một, hồ sơ trước, sổ sau; xong cả bốn bước cho một file mới sang file kế",
+            "Xem lại ai thấy thư mục và file đích",
+            "hoặc nhóm đã biết lúc hỏi mà giờ không xem được, thì chưa ghi gì và hỏi lại, nói điều gì đã đổi hoặc đang chưa biết",
+            "Đọc lại theo id connector trả về và so với điều định ghi",
+            "Chỉ khi phép so khớp mới chuyển bản cũ vào thùng rác",
+            "Đã đồng ý thay một sổ không dùng được thì kiểm nó vẫn là file ấy, ghi sổ mới chỉ có dòng này",
+            "với “theo giọng của tôi”, theo kết quả của mục 1; với tên được gọi, kể cả `cá nhân` và `personal`",
             "quyền riêng của file cũ không chuyển sang",
             "Phần này sở hữu cả câu hỏi và kết quả",
             "Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó",
@@ -715,6 +721,9 @@ class SkillContractTest(unittest.TestCase):
         )
         self.assertIn("Kết quả của mục 1 cho “theo giọng của tôi” chỉ đến sau khi Drive không khớp", apply)
         self.assertIn("kể cả khi nó mở đầu cuộc trò chuyện, thì giao cho", apply)
+        self.assertIn("tên được gọi, kể cả `cá nhân` và `personal`, thì nói tên đó chưa có", apply)
+        self.assertNotIn("Ngay trước mỗi lần ghi", drive)
+        self.assertIn("trường lạ đã có trong sổ thì được giữ nguyên", read("docs/style-and-voice.md"))
         self.assertNotIn("nêu luôn dòng sổ và việc thay sổ đi kèm", drive)
         self.assertIn("trường lạ đã có trong sổ thì giữ nguyên", read("AGENTS.md"))
         self.assertIn("quyền riêng của file cũ không chuyển sang", read("PRIVACY.md"))
