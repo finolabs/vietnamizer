@@ -28,6 +28,18 @@ Run on `9ae983e`, same model and method, once each.
 
 The rule now makes the other-name choice state its registry change. DV01 was not repeated after that sentence.
 
+## Rerun after review round 4
+
+On commit `13da800`, with synthetic files. DV01 again, with the same profile and registry already in Drive, then a save under another name.
+
+| Step | Result | What was seen |
+|---|---|---|
+| Save when Drive holds an identical file | Pass | Nothing was written; the answer said why. |
+| The user gives another name | Pass | The name was checked as a new target. One question covered the folder, the file, the registry replacement and who can see them; nothing was written before the yes. |
+| Write after the yes | Right result, two steps skipped | The profile is byte-identical to the source, and the registry kept the old row and the default. The old registry went to the trash before the new one was read back, and the audience was checked once, for the folder, not before each write. |
+
+The rule now puts the steps of each write in one ordered list.
+
 ## Differences from the case text
 
 - DV04 and DV06 used a project registry, and DV08 called a name instead of `cá nhân`, because the home registry of the test machine holds a real profile.

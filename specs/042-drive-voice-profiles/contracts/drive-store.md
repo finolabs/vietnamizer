@@ -49,7 +49,7 @@ Calling a profile and reading a compact copy's target need only a Drive read too
 
 When the user names a Google account and another one is visibly connected, the agent says which one is connected and asks before it reads or writes anything in Drive.
 
-Two folders or two files of the same name: ask, showing the modification times. No registry or no match: say so and stop. A failed connection is reported as a failure, not as "no profile".
+Two folders or two files of the same name: ask, showing the modification times. No registry or no match for a name: say so, ask for a location and stop. For "theo giọng của tôi" the outcome is the one of section 1 instead, whether Drive missed or the host has no Drive tool: edit in the draft's own voice and say in one line that there is no personal profile. A missing profile never holds back the edit. A failed connection is reported as a failure, not as "no profile".
 
 ## Before any write
 
@@ -60,7 +60,12 @@ Every write uses this one preparation: saving, copying, updating, and adding a r
 3. Choose the way each existing file is written: in place, or by replacement with the old one going to the trash.
 4. Put into the one question: the files, the sharing or unknown access of each, and each old version that goes to the trash. When `<slug>.md` exists, the question offers another name. A name the user then gives is a new target: run this preparation for it and ask again before writing anything. For an update, this is the same question that confirms the diff.
 
-Just before each write, by either method, look again at who can see the folder and the target file. If the audience is wider than the one the question named, write nothing and ask again.
+Then write one file at a time, profile first, registry second, and finish these steps for one file before starting the next:
+
+1. Look again at who can see the folder and the target file. If the audience is wider than the one the question named, or it was known then and cannot be seen now, write nothing and ask again, saying what changed or is now unknown.
+2. Write the file.
+3. Read it back by the id the connector returned and compare it with what was meant to be written.
+4. Only after that comparison holds, move the old version to the trash, when there is one.
 
 A replacement is a new file. It takes the folder's access, and access given to the old file alone does not carry over; the question says so when the old file had any.
 
@@ -70,7 +75,7 @@ A replacement is a new file. It takes the folder's access, and access given to t
    Then look before asking: the metadata and sharing of the folder and of an existing `<slug>.md`, and, in the standard folder, the content of `registry.json` under the same checks as in a call. A registry that cannot be used is settled here: replace it with a new one, or save the profile without a row.
 2. Ask the one question of "Before any write". It covers everything that will happen: the folder (and that it will be created), `<slug>.md`, the registry row, any sharing found (the yes then also covers writing to that shared place), any file that is overwritten, and any old version that goes to the trash. The save part asks no separate question about the folder or the row for a Drive save.
 3. Create the profile file, or replace the existing one as "Replacing a file" says, and check it.
-4. Skip this step when the registry is not on the list, and give the call by location. Otherwise read the registry again just before writing, change only this row, and write it. If it changed so that the approved question no longer covers the write, ask again.
+4. Skip this step when the registry is not on the list, and give the call by location. Otherwise read the registry again just before writing, change only this row, and write it. When the user agreed to replace a registry that cannot be used, check that it is still the same unusable file, then write a new registry with this row and the old file goes to the trash as "Replacing a file" says. If it changed so that the approved question no longer covers the write, ask again.
 5. Report each file that was written. If step 4 fails, say that the profile is saved but can be called by its location only.
 
 A backslash before punctuation or changed spaces in text the connector returns come from its reader. What is written therefore has a known source:

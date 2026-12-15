@@ -67,3 +67,14 @@ Codex reviewed `2ef9eca..0dd0401` and the whole change at `0dd0401`. It closed c
 
 C13 comes from the coordinator's own sentence added after the DV01 rerun; the contract no longer promises that another name needs no second question.
 
+## Round 5: pull request 109, review round 3
+
+Codex reviewed `13da800` and approved both kinds (code comment 7723550760, security comment 7723560958). It left four deferrable findings, and the coordinator's trial of saving under another name added one. The owner chose to fix all five before the merge (15/12/2026).
+
+| # | Source | Severity | Finding | Disposition |
+|---|---|---|---|---|
+| C15 | Code, deferrable | MEDIUM | "theo giọng của tôi" with no personal profile has two outcomes: edit and report, or ask for a location and stop | Fix now: the outcome of section 1 holds on every path |
+| C16 | Code, deferrable | MEDIUM | Replacing an unusable registry, once approved, has no write step | Fix now |
+| S13 | Security, deferrable | MEDIUM | An audience that was known and can no longer be read does not stop the write | Fix now: ask again |
+| S14 | Security, deferrable | LOW | docs/style-and-voice.md says the registry holds only four fields | Fix now, one sentence |
+| T1 | Coordinator's trial | MEDIUM | The trial trashed the old registry before reading the new one back, and checked the audience once for two writes | Fix now: the steps of each write stand in one ordered list |
