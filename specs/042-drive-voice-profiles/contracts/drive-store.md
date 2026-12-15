@@ -32,6 +32,8 @@ My Drive/
 
 ## Calling a profile
 
+The call part sends two things to the Drive part: a lookup that no earlier place matched, and any location in Drive the user names, whether it opens the conversation or follows a miss. All call forms take the same path: a name, `cá nhân`, `personal` and "theo giọng của tôi" reach Drive before any answer that no profile exists. The outcome for "theo giọng của tôi" without a profile (section 1) comes only after Drive has missed or cannot be read.
+
 1. On Chat, a compact copy with the called name comes first. If it names a Drive file, the existing rules for that line apply.
 2. Then the project registry, then the home registry, where the host has them.
 3. No match so far, and the Drive tools are visible: find the folder at the top of My Drive, then `registry.json` inside it, by exact name. Before reading the registry, look at the metadata and permissions of the folder and of that file: one file, not in the trash, not a shortcut. If someone else can edit the folder or the file, or the permissions cannot be seen, say so and ask before reading.
@@ -49,13 +51,24 @@ When the user names a Google account and another one is visibly connected, the a
 
 Two folders or two files of the same name: ask, showing the modification times. No registry or no match: say so and stop. A failed connection is reported as a failure, not as "no profile".
 
+## Before any write
+
+Every write uses this one preparation: saving, copying, updating, and adding a row for a file called by location. It runs before the user is asked, and the one question that follows covers all of it.
+
+1. List the files that will be written: the profile, the registry, or both. No usable registry and the user wants none, or a folder other than the standard one: the registry is not on the list, and stays off it until the end.
+2. For the folder and for each listed file that exists, look at who can see it, viewers included, not only editors.
+3. Choose the way each existing file is written: in place, or by replacement with the old one going to the trash.
+4. Put into the one question: the files, the sharing or unknown access of each, and each old version that goes to the trash. For an update, this is the same question that confirms the diff.
+
+A replacement is a new file. It takes the folder's access, and access given to the old file alone does not carry over; the question says so when the old file had any.
+
 ## Saving or copying a profile
 
 1. The folder comes first. Saving goes to the standard folder unless the user picks another one. In another folder, only that folder and the target file are looked at; the standard folder and its registry are not.
    Then look before asking: the metadata and sharing of the folder and of an existing `<slug>.md`, and, in the standard folder, the content of `registry.json` under the same checks as in a call. A registry that cannot be used is settled here: replace it with a new one, or save the profile without a row.
-2. Ask one question that covers everything that will happen: the folder (and that it will be created), `<slug>.md`, the registry row, any sharing found (the yes then also covers writing to that shared place), any file that is overwritten, and any old version that goes to the trash. The save part asks no separate question about the folder or the row for a Drive save.
+2. Ask the one question of "Before any write". It covers everything that will happen: the folder (and that it will be created), `<slug>.md`, the registry row, any sharing found (the yes then also covers writing to that shared place), any file that is overwritten, and any old version that goes to the trash. The save part asks no separate question about the folder or the row for a Drive save.
 3. Create the profile file, or replace the existing one as "Replacing a file" says, and check it.
-4. Read the registry again just before writing, change only this row, and write it. If it changed so that the approved question no longer covers the write, ask again.
+4. Skip this step when the registry is not on the list, and give the call by location. Otherwise read the registry again just before writing, change only this row, and write it. If it changed so that the approved question no longer covers the write, ask again.
 5. Report each file that was written. If step 4 fails, say that the profile is saved but can be called by its location only.
 
 A backslash before punctuation or changed spaces in text the connector returns come from its reader. What is written therefore has a known source:

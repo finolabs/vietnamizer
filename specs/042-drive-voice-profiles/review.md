@@ -33,3 +33,20 @@ Codex re-reviewed `ec18ca1..08a5530`. Closed: S1, S2, S3, C3, C4, C6. Both verdi
 | C7 | LOW | The baselines of the two new routes sit below their limits | Fix now, two numbers |
 
 The coordinator checked each round 2 fix against the contract: all seven are closed. The next independent review is the one on the pull request.
+
+## Round 3: pull request 109
+
+Codex reviewed the whole change at `2ef9eca` and posted both comments on the pull request. Both verdicts: rework, nothing above MEDIUM.
+
+| # | Comment id | Severity | Finding | Disposition |
+|---|---|---|---|---|
+| C8 | Code B1 | MEDIUM | "theo giọng của tôi" can end before the Drive lookup | Fix now |
+| C9 | Code B2 | MEDIUM | A Drive location that opens a conversation is not handed to the Drive part | Fix now |
+| C10 | Code B3 | MEDIUM | An update can ask about the trash after the diff was approved | Fix now |
+| C11 | Code B4 | MEDIUM | A profile-only save can come back to the registry | Fix now |
+| S7 | Security B1 | MEDIUM | The registry's own sharing, viewers included, is not named before a row is written | Fix now |
+| S8 | Security B2 | MEDIUM | An update does not name the sharing of the file in the diff confirmation | Fix now |
+| C12 | Code, deferrable | LOW | DV01 says metadata only, while an existing registry is read before the question | Fix now, one line |
+| S9 | Security, deferrable | LOW | PRIVACY does not say what happens to a file's own access when it is replaced | Fix now, one sentence |
+
+C10, C11, S7 and S8 share one cause: each flow described its own checks and question. The contract now has one preparation, "Before any write", that every flow uses.
