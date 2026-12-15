@@ -24,7 +24,7 @@ Chỉ nạp hướng dẫn phân tích khi xây dựng hồ sơ; dùng lại h�
 Hồ sơ ngắn dán thẳng trong yêu cầu biên tập vẫn đi tuyến “Theo mẫu” với `references/voice-from-samples.md`,
 không qua tuyến này và không cần câu xin đồng ý đọc. Tuyến này dành cho học, lưu, cập nhật hoặc áp
 dụng hồ sơ lấy từ nơi lưu. Lời gọi một hồ sơ đã lưu (`/vietnamizer <tên>` hay `/vietnamizer:vietnamizer <tên>`, `cá nhân`, “theo hồ sơ
-<tên>”, “theo giọng của tôi”; mục 5) mở tuyến này để tra sổ hồ sơ. “Theo giọng của tôi” mà sổ không có
+<tên>”, “theo giọng của tôi”; mục 5) mở tuyến này để tra sổ hồ sơ. “Theo giọng của tôi” mà sổ (kể cả Drive) không có
 hồ sơ cá nhân nào thì tiếp tục biên tập theo giọng hiện có, nói một dòng là sổ chưa có hồ sơ cá nhân, và
 không coi việc có hồ sơ là điều kiện để sửa.
 

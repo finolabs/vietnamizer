@@ -95,42 +95,54 @@ không tìm nơi khác. Dòng `Bản đầy đủ` trỏ tới nơi khác Google
 
 ### Vị trí trong Drive do người dùng nêu
 
-Phần gọi ở mục 5 giao vị trí trong Drive cho phần này, như câu gọi theo vị trí sau một lần lưu dở hay sau một lần tra
-không khớp. Agent tìm đúng thư mục và đúng file người dùng nêu (không tìm nơi khác), chỉ xem siêu dữ liệu và quyền như
-ở phần kiểm trước khi đọc, rồi đọc và kiểm đầu hồ sơ theo mục 5. Vị trí đưa ra sau một lần tra không khớp thuộc cùng lời
-gọi nên không cần câu đồng ý đọc mới; vị trí nêu riêng cần một câu hỏi nêu đúng vị trí. Không qua kiểm hoặc người dùng
-không đồng ý thì giữ giọng của chính bản nháp; chỉ hỏi thêm dòng sổ khi file nằm trong thư mục chuẩn và tên là
-`<slug>.md` với slug đúng dạng, vì dòng sổ chỉ trỏ tới file ở đó; việc ấy chỉ ghi sổ, theo bước 4 của phần lưu, còn file
-ở nơi khác thì không đề nghị.
+Phần gọi ở mục 5 giao vị trí trong Drive cho phần này, kể cả khi vị trí mở đầu cuộc trò chuyện, đến sau một lần lưu dở
+hay sau một lần tra không khớp. Phần này sở hữu cả câu hỏi và kết quả; mục 5 không hỏi hay trả lời thêm. Agent tìm đúng
+thư mục và đúng file người dùng nêu (không tìm nơi khác), chỉ xem siêu dữ liệu và quyền như ở phần kiểm trước khi đọc,
+rồi đọc và kiểm đầu hồ sơ theo mục 5. Vị trí đưa ra sau một lần tra không khớp thuộc cùng lời gọi nên không cần câu đồng
+ý đọc mới; vị trí nêu riêng cần một câu hỏi nêu đúng vị trí, và đó là câu duy nhất. Không qua kiểm hoặc người dùng không
+đồng ý thì giữ giọng của chính bản nháp. Chỉ hỏi thêm dòng sổ khi file nằm trong thư mục chuẩn và tên là `<slug>.md` với
+slug đúng dạng, vì dòng sổ chỉ trỏ tới file ở đó; file ở nơi khác thì không đề nghị. Dòng sổ ấy đi qua “Chuẩn bị trước
+mọi lần ghi” với sổ là file duy nhất trong danh sách, và chỉ ghi sổ.
+
+### Chuẩn bị trước mọi lần ghi
+
+Mọi lần ghi vào Drive dùng đúng một phần chuẩn bị này: lưu, chép, cập nhật hồ sơ và thêm dòng sổ cho file gọi theo vị
+trí. Nó chạy trước khi hỏi, và một câu hỏi duy nhất theo sau bao quát tất cả; không nơi nào hỏi thêm.
+
+1. Liệt kê file sẽ ghi: hồ sơ, sổ, hoặc cả hai. Thư mục do người dùng chọn khác thư mục chuẩn, hay chưa có sổ dùng được
+   mà người dùng không muốn dòng sổ, thì sổ không nằm trong danh sách và không bao giờ quay lại sổ về sau.
+2. Xem ai thấy thư mục và từng file đã có trong danh sách, kể cả người chỉ xem (siêu dữ liệu, không đọc nội dung); không
+   xem được thì coi là chưa biết. Ở thư mục chuẩn, đọc cả nội dung `registry.json` đã có, sau khi kiểm siêu dữ liệu và
+   trước câu hỏi. Sổ không dùng được thì quyết ngay ở đây, bằng câu đồng ý riêng: thay bằng sổ mới, hoặc lưu hồ sơ không
+   có dòng sổ.
+3. Chọn cho từng file đã có: ghi tại chỗ, hoặc thay bằng file mới với bản cũ vào thùng rác (“Thay một file trong Drive”).
+4. Đưa vào câu hỏi: thư mục (kèm việc sẽ tạo nó, nếu chưa có), từng file sẽ ghi, nơi chia sẻ hoặc quyền chưa biết của
+   từng cái (có thì nói rõ người khác có thể thấy hồ sơ, để người dùng chọn thư mục riêng tư khác hoặc đồng ý ghi vào
+   đó), file bị ghi đè và bản cũ nào vào thùng rác Drive. `<slug>.md` đã có thì thêm lựa chọn tên khác. Với bản cập
+   nhật, câu hỏi này cũng là câu xác nhận diff. Câu đồng ý bao quát việc ghi vào nơi chia sẻ đã nêu; hộp duyệt của host
+   vẫn áp dụng.
+
+Thư mục do agent vừa tạo ở gốc Drive của người dùng thì riêng tư. File thay bằng file mới lấy quyền của thư mục, và
+quyền riêng của file cũ không chuyển sang; câu hỏi nói rõ điều đó khi file cũ có quyền riêng.
 
 ### Lưu hoặc chép hồ sơ vào Drive
 
-Cả lần lưu chỉ có một câu hỏi; phần lưu ở mục 4 không hỏi thêm về thư mục hay dòng sổ.
+Cả lần lưu chỉ có một câu hỏi, của phần “Chuẩn bị trước mọi lần ghi”; phần lưu ở mục 4 không hỏi thêm.
 
 1. Thư mục được quyết trước: thư mục chuẩn, trừ khi người dùng chọn thư mục khác. Ở thư mục khác chỉ xem thư mục ấy
-   và file đích; thư mục chuẩn và sổ của nó không bị đụng tới, và không có dòng sổ nào được ghi. Xem siêu dữ liệu trước khi
-   hỏi: quyền của thư mục, file `<slug>.md` nếu đã có, và ở thư mục chuẩn thì cả nội dung
-   `registry.json` qua phần kiểm trước khi đọc; tìm theo tên chính xác, không tìm hay liệt kê gì khác trong Drive, kể cả trong thư mục ấy. Sổ không dùng được thì
-   quyết ngay ở đây, bằng câu đồng ý riêng: thay bằng sổ mới, hoặc lưu hồ sơ không có dòng sổ. Xác định luôn host có
-   công cụ ghi nội dung vào file đã có không, vì khi không có thì file cũ phải vào thùng rác.
-2. Hỏi một câu nêu đủ thư mục (kèm việc sẽ tạo nó, nếu chưa có), file `<slug>.md`, dòng sẽ ghi vào `registry.json`
-   (bỏ ở thư mục khác), nơi chia sẻ đã thấy mà hồ sơ sẽ được ghi vào, file nào bị ghi đè và bản cũ nào sẽ vào thùng rác
-   Drive. `<slug>.md` đã có thì câu ấy đưa thêm lựa chọn tên khác. Câu đồng ý ấy cũng bao quát việc ghi vào nơi chia sẻ
-   đã nêu; hộp duyệt của host vẫn áp dụng.
+   và file đích; thư mục chuẩn và sổ của nó không bị đụng tới. Tìm theo tên chính xác, không tìm hay liệt kê
+   gì khác trong Drive, kể cả trong thư mục ấy.
+2. Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó.
 3. Tạo file chứa toàn bộ hồ sơ, đúng nội dung đã trình, ở dạng Markdown, rồi kiểm tên, thư mục và kích thước theo
    id connector trả về. File đã có và việc ghi đè đã được đồng ý thì đi tiếp theo đoạn “Thay một file trong Drive”,
    không tạo lại.
-4. Đọc lại sổ ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này, giữ các dòng và trường khác, rồi ghi sổ theo
-   đoạn thay file dưới đây. Chưa có sổ thì tạo theo khung trên. Sổ đã đổi đến mức câu đã duyệt không còn bao quát việc
-   ghi thì hỏi lại. Ở thư mục khác bỏ bước này, không ghi sổ ở đó và nói host khác chỉ gọi được hồ sơ theo vị trí.
+4. Bỏ bước này khi sổ không nằm trong danh sách, và nói host khác chỉ gọi được hồ sơ theo vị trí. Nếu có: đọc lại sổ
+   ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này, giữ các dòng và trường khác, rồi ghi sổ theo đoạn thay file dưới
+   đây. Chưa có sổ thì tạo theo khung trên. Sổ đã đổi đến mức câu đã duyệt không còn bao quát việc ghi thì hỏi lại.
 5. Báo từng file đã ghi. Bước 4 lỗi thì nói hồ sơ đã lưu nhưng host mới chưa gọi được bằng tên, và đưa câu gọi theo
    vị trí.
 
-Thư mục hay file chia sẻ với người khác, nằm trong bộ nhớ dùng chung, hay không xem được quyền thì nói rõ người khác
-có thể thấy hồ sơ, và để người dùng chọn thư mục riêng tư khác hoặc đồng ý ghi vào đó ngay trong câu hỏi ở bước 2.
-Trước khi ghi vào một thư mục đã có, chỉ xem quyền truy cập của thư mục ấy, và khi ghi đè hay cập nhật một file đã có
-thì xem cả quyền của chính file đó (siêu dữ liệu, không đọc nội dung). Thư mục do agent vừa tạo ở gốc Drive của người
-dùng thì riêng tư. Người dùng từ chối ở hộp duyệt hay ghi lỗi thì nói chưa lưu vào Drive, nêu file nào đã ghi, file nào
+Người dùng từ chối ở hộp duyệt hay ghi lỗi thì nói chưa lưu vào Drive, nêu file nào đã ghi, file nào
 chưa, và không ghi nơi khác; bản gọn vẫn có thể lưu theo mục 4. Chỉ báo đã lưu khi connector trả về file đã tạo. Không
 chia sẻ file và không đổi quyền của file.
 
@@ -144,7 +156,7 @@ nguyên bản gốc. Chép xong, nói hai bản không tự cập nhật cho nha
 
 ### Thay một file trong Drive
 
-Đoạn này dùng cho bản cập nhật hồ sơ (mục 6), cho việc ghi đè hồ sơ đã được đồng ý khi lưu, và cho `registry.json`.
+Đoạn này dùng cho bản cập nhật hồ sơ (mục 6), cho việc ghi đè hồ sơ đã được đồng ý khi lưu, và cho `registry.json`. Cách ghi do phần chuẩn bị chọn, và câu hỏi của nó đã nêu bản cũ vào thùng rác.
 
 - Thấy công cụ ghi nội dung mới vào một file đã có thì dùng nó.
 - Không có công cụ ấy thì chỉ làm sau câu đồng ý nói rõ bản cũ sẽ vào thùng rác Drive:

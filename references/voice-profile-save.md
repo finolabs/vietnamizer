@@ -54,7 +54,7 @@ sau khi được báo hồ sơ có thể bị commit. Từ chối đích là fil
 (`AGENTS.md`, `CLAUDE.md`, `.claude/`, thư mục skill và các file/thư mục tương đương của Codex, Gemini). Hồ sơ ở đó sẽ tự nạp, trái với tuyến này.
 
 Trước khi ghi, kiểm tồn tại đúng một đích (đường dẫn file, tiêu đề note Orrery, file Obsidian),
-không liệt kê nơi khác. Nếu đã có, hỏi tên khác hoặc một câu đồng ý ghi đè riêng, hoặc, nếu người dùng
+không liệt kê nơi khác. Nếu đã có, hỏi tên khác hoặc một câu đồng ý ghi đè riêng (Google Drive: câu duy nhất ở mục 9 đã gồm việc này), hoặc, nếu người dùng
 nêu tên đúng file đó là hồ sơ cần cập nhật và đồng ý đọc (mục 2), đi tuyến cập nhật ở mục 6. Bản đã có do người dùng sửa tay là bản có thẩm quyền.
 
 Chốt đích cụ thể trước khi ghi. Khi người dùng chọn Google Drive, mục 9 lo từ bước kiểm đích đến câu đồng ý, nên không hỏi riêng về thư mục hay dòng sổ. Với kho khác, nếu phải tạo thư mục mới, hỏi một câu đồng ý **riêng** cho

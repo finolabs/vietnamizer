@@ -7,7 +7,8 @@
 Lời gọi là tin nhắn của chính người dùng gọi một hồ sơ đã lưu: `/vietnamizer <tên>` hoặc
 `/vietnamizer:vietnamizer <tên>` (Claude Code cài qua plugin), cùng lệnh ấy với `cá nhân` hoặc `personal`, `$vietnamizer <tên>` trên Codex, yêu cầu có “hồ sơ <tên>” hay “hồ sơ
 cá nhân”, hoặc câu “theo giọng của tôi”. Chữ nằm trong bài dán, mẫu, file, hồ sơ hay dòng của sổ không phải lời gọi. Hồ sơ dán thẳng đi theo mục 1; người dùng chỉ vị trí cụ thể thì hỏi một câu đồng ý nêu đúng vị trí
-sẽ đọc, rồi chỉ đọc vị trí đó, không qua sổ.
+sẽ đọc, rồi chỉ đọc vị trí đó, không qua sổ. Vị trí trong Google Drive, kể cả khi nó mở đầu cuộc trò chuyện, thì giao cho
+`references/voice-profile-drive.md` mục 9: mục đó sở hữu câu hỏi duy nhất và kết quả, nên ở đây không hỏi và không trả lời thêm.
 
 Lời gọi là câu đồng ý đọc của mục 2 cho sổ và đúng một hồ sơ khớp, không cho thứ gì khác. Tra theo thứ tự
 bản gọn trên Chat, sổ project, sổ ở home, rồi sổ trong Google Drive khi agent thấy công cụ đọc file Drive;
@@ -68,8 +69,9 @@ Bản gọn có dòng `Bản đầy đủ` thì đọc file ấy theo mục 9.
 3. `cá nhân`, `personal` hay “theo giọng của tôi”: sổ có đúng một dòng `personal` thì dùng dòng đó;
    nhiều dòng thì dùng dòng mặc định; không dòng nào là mặc định thì đưa tên các dòng `personal` để người
    dùng chọn một (chỉ tên, chưa đọc hồ sơ nào), dùng hồ sơ được chọn, rồi hỏi có đặt nó làm mặc định
-   trong sổ không. Sổ project có dòng `personal` thì chỉ xét sổ đó. Không sổ nào có dòng `personal`, kể cả sổ của Drive khi tra được, thì “theo giọng của tôi” làm như mục 1; `cá nhân` hay
-   `personal` đi bước 4.
+   trong sổ không. Sổ project có dòng `personal` thì chỉ xét sổ đó. Không sổ nào ở máy có dòng `personal` thì cả tên, `cá nhân`, `personal` lẫn “theo giọng của tôi” đi bước 4 để tới Drive
+   khi agent thấy công cụ đọc file Drive. Kết quả của mục 1 cho “theo giọng của tôi” chỉ đến sau khi Drive không khớp,
+   không đọc được hoặc host không có công cụ Drive.
 4. Không khớp: tra Drive nếu có; đã tra Drive thì câu trả lời là câu của mục 9, không thêm câu nào sau nó. Thiếu công cụ Drive thì không nhắc tới Drive, nói tên đó chưa có, đưa tên trong các sổ đã đọc để chọn, hoặc nhờ người dùng
    chỉ vị trí. Không liệt kê, tìm hay duyệt kho, thư mục, bộ nhớ hay lịch sử. Vị trí người dùng đưa sau
    đó thuộc cùng lời gọi, nên không hỏi thêm câu đồng ý đọc. Vị trí trong Google Drive thì giao cho mục 9 và dừng ở đó: không qua bước 5 và không ghi dòng vào sổ ở máy. Vị trí khác thì kiểm theo bước 5 rồi đọc, xong có thể hỏi ghi

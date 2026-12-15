@@ -124,7 +124,7 @@ quyền, không chuyển file sang định dạng Google và không xoá vĩnh v
 thư mục ấy có đang chia sẻ với người khác không, và khi ghi đè hay cập nhật một file đã có thì xem cả quyền của file đó;
 có chia sẻ, hoặc không xem được, thì báo người dùng trước, vì file thừa hưởng quyền của thư mục và giữ quyền riêng của
 nó. Cập nhật mà host không ghi đè được file thì skill tạo file mới, kiểm nó, rồi mới chuyển file cũ vào thùng rác
-Drive, sau khi người dùng đồng ý việc đó. File nằm trong Drive của người dùng, theo chính sách của Google.
+Drive, sau khi người dùng đồng ý việc đó; file mới lấy quyền của thư mục, và quyền riêng của file cũ không chuyển sang. File nằm trong Drive của người dùng, theo chính sách của Google.
 
 Skill chỉ liên hệ Drive khi người dùng gọi, lưu hay cập nhật hồ sơ ở đó; sửa bài thường và lời nhắc không liên hệ
 Drive. Khi gọi hồ sơ, skill tra bản gọn trên Chat, sổ project và sổ ở home trước, rồi mới tới Drive. Ở Drive, skill

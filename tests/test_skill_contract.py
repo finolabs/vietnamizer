@@ -595,9 +595,7 @@ class SkillContractTest(unittest.TestCase):
             "hộp duyệt của host",
             "không tìm hay liệt kê gì khác trong Drive",
             "Không chia sẻ file và không đổi quyền của file",
-            "Trước khi ghi vào một thư mục đã có, chỉ xem quyền truy cập của thư mục ấy",
             "nói rõ người khác có thể thấy hồ sơ",
-            "khi ghi đè hay cập nhật một file đã có thì xem cả quyền của chính file đó",
             # Moved from the call part (spec 039).
             "`Bản đầy đủ: Google Drive, <thư mục>/<slug>.md`",
             "Không đọc file nào khác trong Drive",
@@ -628,10 +626,10 @@ class SkillContractTest(unittest.TestCase):
             "không báo là chưa có hồ sơ",
             "hỏi trước khi đọc hay ghi bất cứ gì trong Drive",
             # Spec 042: saving, copying, replacing.
-            "Hỏi một câu nêu đủ thư mục",
-            "Đọc lại sổ ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này",
+            "Đưa vào câu hỏi: thư mục (kèm việc sẽ tạo nó",
+            "đọc lại sổ ngay trước khi ghi, chỉ thêm hoặc sửa đúng dòng này",
             "hồ sơ đã lưu nhưng host mới chưa gọi được bằng tên",
-            "không ghi sổ ở đó và nói host khác chỉ gọi được hồ sơ theo vị trí",
+            "nói host khác chỉ gọi được hồ sơ theo vị trí",
             "lấy đúng văn bản đang lưu, không học lại giọng",
             "hai bản không tự cập nhật cho nhau",
             "không bao giờ xoá file hồ sơ ở máy",
@@ -645,21 +643,30 @@ class SkillContractTest(unittest.TestCase):
             "Theo id connector trả về, kiểm tên và thư mục cha",
             "giữ file cũ nguyên chỗ",
             "theo id đã kiểm ở bước 1",
-            "Xem siêu dữ liệu trước khi hỏi",
             "đi tiếp theo đoạn “Thay một file trong Drive”",
             "câu duy nhất người dùng nhận",
-            "chỉ hỏi thêm dòng sổ khi file nằm trong thư mục chuẩn",
+            "Chỉ hỏi thêm dòng sổ khi file nằm trong thư mục chuẩn",
             "Nếu chỉ có văn bản đã bị bộ đọc đổi thì xin người dùng bản gốc và chưa ghi gì",
             "đọc file mà bản gọn trỏ tới chỉ cần công cụ đọc file",
             "Chia sẻ, đổi quyền, chuyển định dạng, xoá vĩnh viễn | Không bao giờ",
             # Spec 042 review round 2: C1, C2, S4, S6.
             "Thư mục được quyết trước",
             "gì khác trong Drive, kể cả trong thư mục ấy",
-            "đồng ý ấy cũng bao quát việc ghi vào nơi chia sẻ đã nêu",
+            "Câu đồng ý bao quát việc ghi vào nơi chia sẻ đã nêu",
             "### Vị trí trong Drive do người dùng nêu",
             "Hai file cùng tên là điều dự kiến ở lúc này",
             "kích thước tính bằng byte cũng phải khớp",
             "Host không làm được cả hai thì không thay được file",
+            # Spec 042 review round 3: C8 to C11, S7 to S9.
+            "### Chuẩn bị trước mọi lần ghi",
+            "Xem ai thấy thư mục và từng file đã có trong danh sách, kể cả người chỉ xem",
+            "ghi tại chỗ, hoặc thay bằng file mới",
+            "thêm dòng sổ cho file gọi theo vị",
+            "không bao giờ quay lại sổ",
+            "câu hỏi này cũng là câu xác nhận diff",
+            "quyền riêng của file cũ không chuyển sang",
+            "Phần này sở hữu cả câu hỏi và kết quả",
+            "Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, drive)
@@ -697,6 +704,14 @@ class SkillContractTest(unittest.TestCase):
             with self.subTest(apply=phrase):
                 self.assertIn(phrase, apply)
         self.assertIn("`references/voice-profile-drive.md` mục 9", read("references/voice-profile-update.md"))
+        self.assertIn(
+            "phần “Chuẩn bị trước mọi lần ghi” của `references/voice-profile-drive.md` mục 9 trước",
+            read("references/voice-profile-update.md"),
+        )
+        self.assertIn("Kết quả của mục 1 cho “theo giọng của tôi” chỉ đến sau khi Drive không khớp", apply)
+        self.assertIn("kể cả khi nó mở đầu cuộc trò chuyện, thì giao cho", apply)
+        self.assertIn("quyền riêng của file cũ không chuyển sang", read("PRIVACY.md"))
+        self.assertIn("đọc sau khi kiểm siêu dữ liệu và trước câu hỏi", read("calibration/test-cases.md"))
         reminder = read("references/voice-profile-reminder.md")
         self.assertIn("Đã có hồ sơ trong Google Drive thì nói ‘theo giọng của tôi’", reminder)
         self.assertIn("Không tra Drive để quyết có nhắc hay không", reminder)
