@@ -112,15 +112,18 @@ trí. Nó chạy trước khi hỏi, và một câu hỏi duy nhất theo sau ba
 1. Liệt kê file sẽ ghi: hồ sơ, sổ, hoặc cả hai. Thư mục do người dùng chọn khác thư mục chuẩn, hay chưa có sổ dùng được
    mà người dùng không muốn dòng sổ, thì sổ không nằm trong danh sách và không bao giờ quay lại sổ về sau.
 2. Xem ai thấy thư mục và từng file đã có trong danh sách, kể cả người chỉ xem (siêu dữ liệu, không đọc nội dung); không
-   xem được thì coi là chưa biết. Ở thư mục chuẩn, đọc cả nội dung `registry.json` đã có, sau khi kiểm siêu dữ liệu và
-   trước câu hỏi. Sổ không dùng được thì quyết ngay ở đây, bằng câu đồng ý riêng: thay bằng sổ mới, hoặc lưu hồ sơ không
+   xem được thì coi là chưa biết. Chỉ đọc nội dung `registry.json` khi sổ nằm trong danh sách, sau khi kiểm siêu dữ liệu
+   và trước câu hỏi; cập nhật một hồ sơ, hay lưu không có dòng sổ, thì không đọc sổ. Sổ không dùng được thì quyết ngay ở đây, bằng câu đồng ý riêng: thay bằng sổ mới, hoặc lưu hồ sơ không
    có dòng sổ.
 3. Chọn cho từng file đã có: ghi tại chỗ, hoặc thay bằng file mới với bản cũ vào thùng rác (“Thay một file trong Drive”).
 4. Đưa vào câu hỏi: thư mục (kèm việc sẽ tạo nó, nếu chưa có), từng file sẽ ghi, nơi chia sẻ hoặc quyền chưa biết của
    từng cái (có thì nói rõ người khác có thể thấy hồ sơ, để người dùng chọn thư mục riêng tư khác hoặc đồng ý ghi vào
-   đó), file bị ghi đè và bản cũ nào vào thùng rác Drive. `<slug>.md` đã có thì thêm lựa chọn tên khác, nêu luôn dòng sổ và việc thay sổ đi kèm. Với bản cập
-   nhật, câu hỏi này cũng là câu xác nhận diff. Câu đồng ý bao quát việc ghi vào nơi chia sẻ đã nêu; hộp duyệt của host
+   đó), file bị ghi đè và bản cũ nào vào thùng rác Drive. `<slug>.md` đã có thì thêm lựa chọn tên khác. Tên người dùng đưa ra là đích mới: chạy lại phần chuẩn bị cho nó
+   và hỏi lại trước khi ghi. Với bản cập nhật, câu hỏi này cũng là câu xác nhận diff. Câu đồng ý bao quát việc ghi vào nơi chia sẻ đã nêu; hộp duyệt của host
    vẫn áp dụng.
+
+Ngay trước mỗi lần ghi, tại chỗ hay bằng thay file, xem lại ai thấy thư mục và file đích; nếu nhóm người thấy rộng hơn
+nhóm mà câu hỏi đã nêu thì chưa ghi gì và hỏi lại.
 
 Thư mục do agent vừa tạo ở gốc Drive của người dùng thì riêng tư. File thay bằng file mới lấy quyền của thư mục, và
 quyền riêng của file cũ không chuyển sang; câu hỏi nói rõ điều đó khi file cũ có quyền riêng.
@@ -130,7 +133,7 @@ quyền riêng của file cũ không chuyển sang; câu hỏi nói rõ điều 
 Cả lần lưu chỉ có một câu hỏi, của phần “Chuẩn bị trước mọi lần ghi”; phần lưu ở mục 4 không hỏi thêm.
 
 1. Thư mục được quyết trước: thư mục chuẩn, trừ khi người dùng chọn thư mục khác. Ở thư mục khác chỉ xem thư mục ấy
-   và file đích; thư mục chuẩn và sổ của nó không bị đụng tới. Tìm theo tên chính xác, không tìm hay liệt kê
+   và file đích, không đụng tới thư mục chuẩn và sổ. Tìm theo tên chính xác, không tìm hay liệt kê
    gì khác trong Drive, kể cả trong thư mục ấy.
 2. Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó.
 3. Tạo file chứa toàn bộ hồ sơ, đúng nội dung đã trình, ở dạng Markdown, rồi kiểm tên, thư mục và kích thước theo

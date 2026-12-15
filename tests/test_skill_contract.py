@@ -664,7 +664,11 @@ class SkillContractTest(unittest.TestCase):
             "thêm dòng sổ cho file gọi theo vị",
             "không bao giờ quay lại sổ",
             "câu hỏi này cũng là câu xác nhận diff",
-            "thêm lựa chọn tên khác, nêu luôn dòng sổ và việc thay sổ đi kèm",
+            "thêm lựa chọn tên khác. Tên người dùng đưa ra là đích mới",
+            "chạy lại phần chuẩn bị cho nó và hỏi lại trước khi ghi",
+            "Chỉ đọc nội dung `registry.json` khi sổ nằm trong danh sách",
+            "Ngay trước mỗi lần ghi, tại chỗ hay bằng thay file, xem lại ai thấy thư mục và file đích",
+            "nhóm mà câu hỏi đã nêu thì chưa ghi gì và hỏi lại",
             "quyền riêng của file cũ không chuyển sang",
             "Phần này sở hữu cả câu hỏi và kết quả",
             "Chạy “Chuẩn bị trước mọi lần ghi” rồi hỏi câu duy nhất của nó",
@@ -711,6 +715,8 @@ class SkillContractTest(unittest.TestCase):
         )
         self.assertIn("Kết quả của mục 1 cho “theo giọng của tôi” chỉ đến sau khi Drive không khớp", apply)
         self.assertIn("kể cả khi nó mở đầu cuộc trò chuyện, thì giao cho", apply)
+        self.assertNotIn("nêu luôn dòng sổ và việc thay sổ đi kèm", drive)
+        self.assertIn("trường lạ đã có trong sổ thì giữ nguyên", read("AGENTS.md"))
         self.assertIn("quyền riêng của file cũ không chuyển sang", read("PRIVACY.md"))
         self.assertIn("đọc sau khi kiểm siêu dữ liệu và trước câu hỏi", read("calibration/test-cases.md"))
         reminder = read("references/voice-profile-reminder.md")

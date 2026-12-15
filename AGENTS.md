@@ -163,7 +163,7 @@ và sổ trong `.vietnamizer/` của thư mục đó, và sổ project được 
 (claude.ai, Desktop, Mobile, Cowork chạy trên cloud) lưu được bản gọn khoảng 1.200 ký tự trong bộ nhớ của
 Chat, có câu chặn phạm vi, sau khi người dùng xem đúng văn bản và đồng ý; host khác không ghi hồ sơ vào bộ
 nhớ của agent. Mọi host thấy công cụ của connector Google Drive đưa Drive thành một kho ngang các kho khác: hồ sơ
-là `<slug>.md` trong thư mục `Vietnamizer` ở My Drive, cùng sổ `registry.json` (chỉ slug, tên, loại, mặc định). Lời gọi
+là `<slug>.md` trong thư mục `Vietnamizer` ở My Drive, cùng sổ `registry.json` (Vietnamizer ghi slug, tên, loại, mặc định; trường lạ đã có trong sổ thì giữ nguyên). Lời gọi
 tra bản gọn, sổ project, sổ ở home rồi mới tới sổ của Drive, chỉ đọc sổ và đúng một hồ sơ trong thư mục đó; sửa bài
 thường và lời nhắc không liên hệ Drive. Tạo hồ sơ không bắt buộc: chưa có hồ sơ thì vẫn sửa bài ngay và chỉ nhắc một dòng mỗi phiên.
 
