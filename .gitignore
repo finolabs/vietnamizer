@@ -9,9 +9,6 @@
 # Generated maintainer agent tooling and local integration state
 /.agents/skills/
 /.superpowers/
-/.specify/init-options.json
-/.specify/integration.json
-/.specify/integrations/codex.manifest.json
 /.claude/settings.local.json
 
 # Environment variables; sanitized examples may be committed
