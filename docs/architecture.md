@@ -31,6 +31,7 @@ references/voice-profile-update.md              cập nhật hồ sơ, chấm đ
 references/voice-profile-reminder.md            nhắc tạo hồ sơ khi chưa có
 references/voice-profile-drive.md               kho Google Drive: thư mục `Vietnamizer`, sổ `registry.json`, gọi, lưu, chép, thay file
 references/voice-analysis.md            hướng dẫn phân tích giọng tiếng Việt và mẫu hồ sơ
+references/voice-chat-history.md        học từ lịch sử chat với agent: host dùng được, câu đồng ý, cách chạy script, mẫu mỏng
 references/voice-sources.md             nguồn mẫu: dán bài, file export, trang qua trình duyệt (tài khoản cá nhân; trang thương hiệu và Trang Facebook của chính người dùng từ URL họ đưa)
 references/brand-voice.md               dựng hồ sơ giọng thương hiệu từ tài liệu người dùng đưa
 references/help.md                      hướng dẫn một màn hình và bước thiết lập giọng
@@ -44,6 +45,7 @@ assets/                                       icon và wordmark SVG sáng/tối
 .claude-plugin/                              manifest Claude Code
 .antigravity-plugin/plugin.json               manifest Antigravity
 scripts/validate-package.py                   kiểm tra tính đồng bộ của gói
+scripts/read-prompt-history.py                đọc và lọc lịch sử prompt đã được đồng ý; script duy nhất có trong gói
 scripts/package-skill.sh                      tạo hai artifact cài đặt
 scripts/package-plugin.py                     kiểm metadata và tạo ZIP plugin ba nền tảng
 scripts/route_budget.py                       kiểm số byte mỗi tuyến đọc so với benchmarks/route-budget.json (ngoài gói)
@@ -62,7 +64,7 @@ benchmarks/                                   corpus, runner pilot giọng và p
 
 Ngoài các file từ `.specify/` trở xuống, `docs/`, manifest source và adapter discovery
 cũng phục vụ source hoặc phát triển, không nằm trong gói `vietnamizer.skill`.
-Thư mục `scripts/` chỉ có trong repo nguồn và phục vụ maintainer; gói không chứa thư mục này.
+Thư mục `scripts/` trong repo nguồn phục vụ maintainer; gói chỉ chứa `scripts/read-prompt-history.py`.
 
 Generated agent skills, Spec Kit integration state, raw run và scratch output được giữ local.
 Xem [hướng dẫn đóng góp](../CONTRIBUTING.md) để cài tooling maintainer và chạy kiểm tra offline.

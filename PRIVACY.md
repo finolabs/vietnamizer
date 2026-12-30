@@ -34,7 +34,16 @@ Tuyến hồ sơ giọng chỉ chạy khi người dùng yêu cầu tạo, cập
 Trước khi đọc mẫu, skill nêu rõ nguồn sẽ đọc và chờ người dùng đồng ý. Mẫu chỉ là văn bản người
 dùng dán, file người dùng chỉ định trong tác vụ (kể cả file export LinkedIn hoặc Facebook họ tự tải),
 trang của chính người dùng đọc qua công cụ trình duyệt host sẵn có khi họ đã đăng nhập, hoặc với hồ sơ
-thương hiệu, trang công khai của thương hiệu từ URL người dùng đưa; skill không tự tìm mẫu trong memory, lịch sử, email, connector khác hay kho lưu trữ.
+thương hiệu, trang công khai của thương hiệu từ URL người dùng đưa; ngoài lịch sử chat nói ở đoạn dưới, skill không tự tìm mẫu trong memory, lịch sử, email, connector khác hay kho lưu trữ.
+
+Người dùng có thể chọn học giọng cá nhân từ những gì họ đã gõ cho agent. Nguồn này chỉ dùng được với Claude Code và Codex
+chạy trên máy, không bao giờ tự bật. Skill hỏi đúng một câu nêu từng file (`~/.claude/history.jsonl`,
+`~/.codex/history.jsonl`) và khoảng ngày, tối đa 30 ngày gần nhất. Sau khi người dùng đồng ý, script
+`scripts/read-prompt-history.py` trong gói đọc các file ấy ngay trên máy; nó không gọi mạng và không ghi file. Script
+bỏ đoạn dán, lệnh và mục có dấu hiệu chứa secret, rồi che đường dẫn, URL, email, số điện thoại và mã số. Phần còn lại
+đi vào hội thoại nên được nền tảng của agent xử lý như mọi văn bản khác. Bộ lọc dựa trên dấu hiệu nên có thể sót: đoạn dán
+ngắn, tên người hay secret có dạng lạ vẫn có thể lọt qua. Skill không đọc transcript, không lưu các mục đã lọc và chỉ lưu
+hồ sơ khi người dùng yêu cầu.
 
 Với export và trang của tài khoản cá nhân, skill hỏi người dùng xác nhận đó là tài khoản của chính họ và không đọc trang của
 người khác. Skill đề nghị chỉ xuất mục bài viết, chỉ mở file bài viết trong bản export (không mở hay

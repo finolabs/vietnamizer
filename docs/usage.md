@@ -102,7 +102,8 @@ Vài điều nên biết trước khi bắt đầu:
 
 Plugin nạp hướng dẫn Markdown, profile và bảng tra đi kèm. Không có MCP server, hook, bước cài
 dependency hay chương trình chạy nền. Skill chỉ xử lý phần văn bản bạn giao để biên tập, và không tự
-tìm mẫu giọng trong memory hay lịch sử hội thoại. Agent có thể đọc hay sửa file bạn giao trong phạm
+tìm mẫu giọng trong memory hay lịch sử hội thoại. Lịch sử chat với agent chỉ được đọc khi bạn chọn nguồn đó và đồng ý
+([chi tiết](../PRIVACY.md)). Agent có thể đọc hay sửa file bạn giao trong phạm
 vi cụ thể, theo quyền và cơ chế xác nhận của host. Đó không phải quyền quét các file khác để thu
 thập dữ liệu.
 

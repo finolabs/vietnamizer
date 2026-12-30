@@ -64,7 +64,7 @@ Then write one file at a time, profile first, registry second, and finish these 
 
 1. Look again at who can see the folder and the target file. If the audience is wider than the one the question named, or it was known then and cannot be seen now, write nothing and ask again, saying what changed or is now unknown.
 2. Write the file.
-3. Read it back by the id the connector returned and compare it with what was meant to be written. The yes to the write covers this one read, also in a folder or file others can edit: no second question. Every other read there still asks first, a later read of the same file included.
+3. Read it back by the id the connector returned and compare it with what was meant to be written. The yes to the write covers this one read, also in a folder or file others can edit or whose access cannot be seen: no second question. Every other read in such a place still asks first, a later read of the same file included.
 4. Only after that comparison holds, move the old version to the trash, when there is one.
 
 A replacement is a new file. It takes the folder's access, and access given to the old file alone does not carry over; the question says so when the old file had any.

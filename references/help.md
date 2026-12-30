@@ -1,14 +1,13 @@
 # Hướng dẫn dùng và thiết lập giọng
 
 Đọc khi người dùng hỏi Vietnamizer làm được gì, hỏi cách dùng Vietnamizer, gõ `/vietnamizer:help` (Claude
-Code), hoặc nói “bắt đầu dùng Vietnamizer”, “thiết lập giọng”. Yêu cầu sửa hay viết có chữ “giúp” hoặc
-“hướng dẫn” (“sửa giúp email này”, “viết hướng dẫn cài đặt”) vẫn là việc biên tập hay viết, không vào
-file này. Phần hướng dẫn không đọc file của người dùng, không tìm hồ sơ và không lưu gì. Trả
+Code), hoặc nói “bắt đầu dùng Vietnamizer”, “thiết lập giọng”. “Sửa giúp email này” hay “viết hướng dẫn
+cài đặt” vẫn là việc biên tập hay viết, không vào file này. Phần hướng dẫn không đọc file của người dùng, không tìm hồ sơ và không lưu gì. Trả
 lời bằng tiếng Việt, gọn trong một màn hình.
 
 ## 1. Hướng dẫn một màn hình
 
-Trình bốn ý, mỗi ý kèm một câu yêu cầu mẫu, rồi mời bắt đầu:
+Trình bốn ý kèm câu mẫu, rồi mời bắt đầu:
 
 1. **Biên tập và viết.** Sửa bản nháp, bản dịch hay bài AI còn gượng; giữ nghĩa và giọng hiện có. Viết
    mới từ ý hoặc dàn ý. Ví dụ: “Sửa giúp email này cho tự nhiên hơn.”
@@ -38,7 +37,8 @@ bước 5 không có lựa chọn đề xuất; quy tắc chấm ở mục 7 th�
 
 1. **Loại giọng:** Cá nhân (đề xuất) hoặc Thương hiệu.
 2. **Nguồn mẫu:**
-   - Cá nhân: Dán bài (đề xuất), File export, hoặc Đọc trang qua trình duyệt. Chỉ đưa lựa chọn trình duyệt
+   - Cá nhân: Dán bài (đề xuất), File export, Đọc trang qua trình duyệt, hoặc Lịch sử chat với agent
+     (theo `references/voice-chat-history.md`, câu hỏi ở đó thay bước 3). Chỉ đưa lựa chọn trình duyệt
      khi agent thấy có công cụ trình duyệt theo `references/voice-sources.md` mục 1. Trong cùng câu hỏi nguồn,
      trình duyệt tách hai lựa chọn: tài khoản cá nhân (mục 4a) hay Trang Facebook mang tên chính người
      dùng (trang người nổi tiếng, mục 4c). Tài khoản thì chỗ “nền tảng khi cần” hỏi LinkedIn hay Facebook;

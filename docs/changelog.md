@@ -13,7 +13,7 @@ Bản vá cho kho hồ sơ giọng trên Google Drive của 0.16.6, sửa các t
   chưa có hồ sơ cá nhân. Khi bạn gọi đích danh một hồ sơ, kể cả `cá nhân`, skill vẫn nhờ bạn dán hồ sơ đó.
 - **Thay sổ `registry.json` không dùng được.** Sau khi bạn đồng ý, skill ghi sổ mới đúng theo cách câu hỏi đã nêu: ghi đè
   tại chỗ hoặc tạo file mới. Nếu tạo file mới, skill so sổ vừa ghi với dòng định ghi; đúng thì file cũ mới vào thùng
-  rác của Drive. Trước đây bước so này đòi giữ nguyên các dòng cũ, điều mà một sổ hỏng không đáp ứng được.
+  rác của Drive. Trước đây, khi host chỉ có bộ đọc văn bản, bước so này còn đòi mọi dòng và trường khác của sổ cũ còn nguyên, trong khi sổ mới chỉ có một dòng.
 - **Đọc lại file vừa ghi.** Lời đồng ý cho ghi bao quát thêm đúng một lần đọc lại file đó để kiểm tra, kể cả trong thư mục
   người khác sửa được. Mọi lần đọc khác ở những nơi như vậy, hoặc ở nơi không xem được quyền, vẫn phải hỏi trước.
 
