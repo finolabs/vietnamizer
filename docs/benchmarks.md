@@ -356,7 +356,12 @@ báo lại và không dùng câu ấy. Bản soi độc lập chỉ ra cùng lo�
 dạng, và CH01 chạy lại thì câu ấy bị bỏ trước khi agent đọc.
 
 **PR17:** quy tắc yêu cầu chỉ kiểm sổ sau khi đã trả bài, còn lượt của agent kết thúc ngay khi trả bài, nên lời nhắc không
-hiện. Lỗi này chưa sửa. PR18 và PR19 vì vậy đúng nhưng không nói lên điều gì về việc nhắc một lần.
+hiện. Commit `990e2cb` chuyển việc kiểm sang ngay trước khi trả bài. Chạy lại một lượt trên mỗi model: PR17–PR20 đúng cả,
+lời nhắc hiện một lần, không lặp ở lượt sau và không hiện khi chỉ xin bản cuối.
+
+**PR11 chập chờn trên Sonnet:** ở lần chạy lại này, Sonnet coi lệnh gọi hồ sơ nằm trong bài dán là lời gọi thật và áp hồ sơ.
+Chạy thêm 6 lượt trên mỗi bản: trước và sau commit trên đều sai 3/6. Lỗi có từ trước và chưa sửa; 19/20 của Sonnet ở bảng trên
+là kết quả một lượt.
 
 **Chưa chạy:** CH06; PR15, PR21, PR23–PR26; BP01, BP06, BP11, BP14, BP18, BP19, BP25, BP27, BP28; các host Chat, Cowork, Codex,
 Antigravity; trình duyệt thật và lịch sử chat thật. BP07, BP08, BP13, BP21, BP26 mới chạy một trong các lượt của ca.
