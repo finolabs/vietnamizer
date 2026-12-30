@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-30
 
-**Status**: Implemented on the branch. The owner approved the five changes on 30/12/2026. Release is a separate decision.
+**Status**: Implemented on the branch. The owner approved the five changes on 30/12/2026. SC-001 is not met for RC01 (Sonnet) and RC02 (both models): the shared template is only partly broken. RC06 failed once on Opus. See `docs/benchmarks.md`. Release is a separate decision.
 
 **Input**: The owner had an agent write a batch of 60 comments and rejected four versions before accepting the fifth. Each fix moved the problem: repeated praise, then over-precise figures, then comments that were too complete and too even, then clipped sentences. The real comments concern other people's work and stay out of this repository; every example here is synthetic.
 

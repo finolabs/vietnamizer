@@ -870,4 +870,4 @@ khuôn khen, chê, khuyên; rút ngắn thì câu mất chủ thể hoặc lý d
 **Quyết định:** mở rộng V19, V25; thêm card `review-comment`; thêm vào workflow bước đọc cạnh nhau các câu mở, câu kết và việc viết
 lại từ nguồn đầy đủ. Chỉ bớt ý hoặc làm tròn số khi người dùng cho phép, vì chốt 2 và 3 giữ mọi ý và lượng. Bản đầu của loạt
 bài có câu dài mà vẫn theo khuôn, nên không đặt ngưỡng độ dài. Bằng chứng chỉ có một thể loại và một người đọc. RC01–RC12 là
-ca phát triển, không chứng minh cải thiện.
+ca phát triển; lượt chạy ngày 30/12/2026 (`docs/benchmarks.md`) cho thấy khuôn lặp mới giảm một phần.
