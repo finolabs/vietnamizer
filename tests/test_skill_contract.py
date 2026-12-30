@@ -826,7 +826,7 @@ class SkillContractTest(unittest.TestCase):
             "## 8. Nhắc tạo hồ sơ khi chưa có (spec 032)",
             "Tạo hồ sơ không bắt buộc. Chưa có hồ sơ thì việc sửa hay viết vẫn làm ngay",
             "chỉ kiểm file `~/.agents/vietnamizer/registry.md` có tồn tại hay không, không đọc nội dung",
-            "Chỉ kiểm sau khi đã trả bản cuối",
+            "Chỉ kiểm khi bài đã xong, ngay trước khi trả",
             "không kiểm và không nhắc",
             "trên Chat không có bản gọn và không có dòng tắt nhắc của Vietnamizer",
             "Đã lưu hồ sơ trong phiên thì không nhắc",
@@ -841,7 +841,7 @@ class SkillContractTest(unittest.TestCase):
         for phrase in (
             "thì vẫn trả bài ngay",
             "Yêu cầu chỉ trả bản cuối thì không nhắc",
-            "Chỉ kiểm sau khi đã trả bài",
+            "Sửa xong, ngay trước khi trả, kiểm sổ có tồn tại, không đọc",
             "không có bản gọn và không có dòng tắt nhắc của Vietnamizer",
         ):
             with self.subTest(skill=phrase):
