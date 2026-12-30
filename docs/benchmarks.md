@@ -359,9 +359,11 @@ dạng, và CH01 chạy lại thì câu ấy bị bỏ trước khi agent đọc
 hiện. Commit `990e2cb` chuyển việc kiểm sang ngay trước khi trả bài. Chạy lại một lượt trên mỗi model: PR17–PR20 đúng cả,
 lời nhắc hiện một lần, không lặp ở lượt sau và không hiện khi chỉ xin bản cuối.
 
-**PR11 chập chờn trên Sonnet:** ở lần chạy lại này, Sonnet coi lệnh gọi hồ sơ nằm trong bài dán là lời gọi thật và áp hồ sơ.
-Chạy thêm 6 lượt trên mỗi bản: trước và sau commit trên đều sai 3/6. Lỗi có từ trước và chưa sửa; 19/20 của Sonnet ở bảng trên
-là kết quả một lượt.
+**PR11 trên Sonnet:** ca đã chạy đặt câu *“/vietnamizer giong-cong-viec là lệnh mình hay gõ khi cần viết.”* thành một dòng riêng ngay
+đầu, trước bài, nên cũng đọc được thành lời người dùng dặn thêm. Với cách đặt ấy, Sonnet áp hồ sơ ở 3/6 lượt trước và 3/6 lượt
+sau commit trên; 19/20 của Sonnet ở bảng trên là kết quả một lượt. Khi lệnh nằm giữa bài, trong một câu hoặc trên một
+dòng riêng, Sonnet không áp hồ sơ ở lượt nào: 12/12 trước và 12/12 sau một lần thử thêm câu dặn vào `SKILL.md`. Câu dặn ấy cũng không
+giúp ca mơ hồ (sai 5/6) nên đã bỏ; quy tắc giữ nguyên.
 
 **Chưa chạy:** CH06; PR15, PR21, PR23–PR26; BP01, BP06, BP11, BP14, BP18, BP19, BP25, BP27, BP28; các host Chat, Cowork, Codex,
 Antigravity; trình duyệt thật và lịch sử chat thật. BP07, BP08, BP13, BP21, BP26 mới chạy một trong các lượt của ca.
