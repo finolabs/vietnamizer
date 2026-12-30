@@ -48,8 +48,13 @@ Tham khảo phương pháp từ [write-like-me](https://github.com/ddutchie/writ
 
 ### Nguồn còn thiếu
 
-- V3 và V13 cần thêm nguồn gốc về lý thuyết đề–thuyết thay cho các bài trình bày lại.
-- V16 cần thêm nghiên cứu công bố trực tiếp về đối chiếu câu bị động Anh–Việt.
+- V3 và V13 cần thêm nguồn gốc về lý thuyết đề–thuyết thay cho các bài trình bày lại. Ứng viên: Cao Xuân Hạo,
+  *Tiếng Việt: Sơ thảo ngữ pháp chức năng* (1991), cùng các bài bàn về sách này trên tạp chí của ĐHQG Hà Nội và
+  ĐHSP TP.HCM.
+- V16 cần thêm nghiên cứu công bố trực tiếp về đối chiếu câu bị động Anh–Việt. Ứng viên: Phạm Thị Phương,
+  [Contrasting Vietnamese passive voice and English passive voice](https://vjol.info.vn/tctbgd/article/view/88629) (2023).
+
+Các ứng viên này mới thấy qua kết quả tìm kiếm ngày 30/12/2026, chưa đọc toàn văn, nên chưa phải căn cứ cho pattern nào.
 
 ## Tác giả và ghi nhận
 

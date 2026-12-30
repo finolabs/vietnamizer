@@ -2,7 +2,7 @@
 
 **Feature Branch**: `spec/033-chat-voice-profile`
 **Created**: 2026-11-14
-**Status**: Draft, spec only (no plan, tasks or implementation). Planned for the version after 0.16.0. Needs a constitution amendment before any implementation; its exact text was approved on 16/11/2026 (O1).
+**Status**: Implemented on 2026-12-30, see [plan.md](plan.md); not released, because the floor is not calibrated (O2). Original status: draft, spec only (no plan, tasks or implementation). Planned for the version after 0.16.0. Needs a constitution amendment before any implementation; its exact text was approved on 16/11/2026 (O1).
 **Input**: Fio, 14/11/2026: "nếu user không muốn mất thời gian build lại writing profile, thì họ có thể lựa chọn cho vietnamizer học hỏi từ chính cách họ viết qua các session chat. Lúc này vietnamizer có thể có một script hoặc agent nào đó thu thập lại các session chat trong vòng 30 ngày gần nhất của users để từ đó đóng gói thành writing profiles cho họ." Orrery memory `01M7CHWABQ4FDAQFJNHVE9R4E9` holds the idea and the open issues the coordinator raised. Router depth DEEP, trigger `privacy`: the skill would read the user's local agent history, which may hold secrets, file paths, client work and other people's text, and the shipped constitution forbids searching memory or history. Builds on spec 028 (voice-profile route), spec 030 (personal and brand voice, social sources) and the 14/11/2026 decision that building a profile is optional and the first use only reminds the user.
 
 ## Settled decisions (owner, 2026-11-14)
@@ -31,7 +31,7 @@
 | O1 | Exact text of the constitution amendment (section "Constitution amendment" below) | Fio | Resolved 16/11/2026: Fio approved both texts ("Duyệt"). They are applied when this spec is implemented, after spec 036 |
 | O2 | Calibration of the sample floor of decision 6 | Plan author, then Fio | A labelled development set and a separate holdout set of chat samples, consented and kept out of the repo |
 | O3 | Field name and lookup behaviour shared with spec 032 (source marker, how listing finds profiles) | Session of spec 032, then Fio | Spec 032 settled; this spec's FR-015 and FR-016 aligned with it |
-| O4 | Per-host format and retention: fields, timestamp units, whether history can be turned off or is pruned (Claude Code prunes local history after a retention period; Codex history persistence can be turned off) | Plan author | Checking each host's current version and docs in the plan's research; a host whose format is not confirmed is not supported |
+| O4 | Per-host format and retention: fields, timestamp units, whether history can be turned off or is pruned (Claude Code prunes local history after a retention period; Codex history persistence can be turned off) | Plan author | Claude Code and Codex confirmed on 2026-12-30, Antigravity CLI not confirmed and so not read ([research.md](research.md)). Was: checking each host's current version and docs in the plan's research; a host whose format is not confirmed is not supported |
 
 ## Clarifications
 

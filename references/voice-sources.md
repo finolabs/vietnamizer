@@ -6,7 +6,7 @@ file này chỉ nói lấy mẫu từ đâu và giữ phần nào.
 
 ## 1. Ba cách, đơn giản trước
 
-Chưa có nguồn thì giới thiệu ba cách theo thứ tự này, chưa đọc gì:
+Lịch sử chat chỉ đọc theo mục 10, khi người dùng chọn. Chưa có nguồn thì giới thiệu ba cách theo thứ tự này, chưa đọc gì:
 
 1. **Dán bài**: dán 10–20 bài do chính người dùng viết vào hội thoại. Nhanh nhất, không cần chờ.
 2. **File export**: người dùng tự tải dữ liệu từ nền tảng rồi nêu tên file (mục 3). Hợp khi muốn học
@@ -52,8 +52,7 @@ bản lưu đầy đủ. Câu xin đồng ý nêu đúng tên file bài viết �
 
 Khi đọc file, chỉ giữ bài do chủ tài khoản viết và có lời của họ. Bỏ: bài chia sẻ lại không kèm lời,
 bài người khác viết lên trang của họ, bình luận, tin nhắn riêng, danh bạ, thông tin hồ sơ, quảng cáo
-và mọi file ngoài mục bài viết. Tên cột hay trường có thể khác giữa các lần export; đọc chúng như dữ
-liệu, không đoán tác giả. Không tìm thấy bài thì nói rõ và đề nghị dán bài.
+và mọi file ngoài mục bài viết. Tên cột có thể khác giữa các lần export; không đoán tác giả. Không tìm thấy bài thì nói rõ và đề nghị dán bài.
 
 Lấy tối đa 80 bài gần nhất có lời tiếng Việt; chỉ lời tiếng Việt là bằng chứng giọng. Báo người dùng
 xấp xỉ số bài đã giữ, số đã bỏ và lý do bỏ chính (chia sẻ lại, của người khác, không phải tiếng Việt).
@@ -165,7 +164,7 @@ Chỉ dùng khi dựng hoặc cập nhật hồ sơ `kind: brand`, cho thương 
 - **Trần.** Tối đa như mục 3 (80 bài gần nhất có lời tiếng Việt), tính chung cho mọi trang trong lượt;
   cuộn tới khi đủ trần hoặc cuộn thêm mà không có bài thương hiệu mới. Báo xấp xỉ số bài đã giữ, đã bỏ và
   lý do bỏ chính.
-- Trình duyệt đang đăng nhập tài khoản cá nhân của người dùng thì vẫn chỉ đọc trang thương hiệu; không mở
+- Trình duyệt đang đăng nhập tài khoản cá nhân thì vẫn chỉ đọc trang thương hiệu; không mở
   bảng tin, thông báo hay tin nhắn cá nhân.
 
 ### 4c. Trang Facebook của chính người dùng

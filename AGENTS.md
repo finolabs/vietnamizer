@@ -31,6 +31,7 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `references/voice-profile.md` | Mục lục và mục 1 của tuyến opt-in tạo, lưu, áp dụng và cập nhật hồ sơ giọng có tên, cá nhân (mặc định) hoặc thương hiệu, mỗi lần một hồ sơ; trỏ tới đúng một phần cho mỗi việc |
 | `references/voice-profile-learn.md`, `references/voice-profile-save.md`, `references/voice-profile-apply.md`, `references/voice-profile-update.md`, `references/voice-profile-reminder.md`, `references/voice-profile-drive.md` | Các phần của tuyến hồ sơ giọng: đồng ý và soạn; lưu (file, kho project `.vietnamizer/`, Orrery, Obsidian, Google Drive, bộ nhớ của Chat); gọi và áp qua sổ project rồi sổ `~/.agents/vietnamizer/registry.md`, cuối cùng sổ `registry.json` trong Drive; cập nhật, chấm, A/B; lời nhắc; kho Google Drive (mục 9, chủ duy nhất của quy tắc Drive: thư mục `Vietnamizer`, sổ JSON, gọi, lưu, chép, thay file) |
 | `references/voice-sources.md` | Ba nguồn mẫu: dán bài, file export LinkedIn/Facebook, trang qua công cụ trình duyệt host sẵn có (mục 4a tài khoản của chính người dùng; mục 4b trang công khai của thương hiệu từ tối đa ba URL người dùng đưa, đường đọc cố định, từ chối trang đối thủ; mục 4c Trang Facebook mang tên chính người dùng cho hồ sơ cá nhân, sau cảnh báo và xác nhận); xác nhận chủ tài khoản, chỉ giữ bài tự viết, cảnh báo điều khoản LinkedIn và Facebook, không xử lý mật khẩu hay cookie |
+| `references/voice-chat-history.md` | Mục 10 của tuyến hồ sơ giọng (spec 033): học giọng cá nhân từ file lịch sử prompt của Claude Code và Codex trên máy, chỉ khi người dùng chọn; host dùng được, một câu đồng ý nêu file và ngày, cách chạy script, mẫu mỏng thì dừng, hồ sơ chỉ mô tả kênh “chat với agent” |
 | `references/brand-voice.md` | Dựng hồ sơ `kind: brand` từ bộ quy chuẩn, bài đã đăng (dán, export của trang, hoặc trang đọc qua trình duyệt theo `references/voice-sources.md` mục 4b) và tài liệu nội bộ người dùng đưa, sau lời xác nhận được nói thay thương hiệu; quy tắc thương hiệu tách khỏi nét quan sát, mâu thuẫn vào điểm chưa quyết, lược tên nhân viên và khách hàng |
 | `references/help.md` | Hướng dẫn một màn hình và bước thiết lập giọng (loại giọng, nguồn, đồng ý, học, chấm, lưu); không đọc file của người dùng, không lưu nếu người dùng dừng |
 | `references/voice-analysis.md` | Hướng dẫn phân tích giọng tiếng Việt và mẫu hồ sơ; đặc tính có phạm vi, căn cứ, mức độ chắc chắn và ranh giới tùy chọn; mục điểm chưa quyết (hồ sơ cũ có thể thiếu), quy tắc thương hiệu (chỉ hồ sơ thương hiệu) và lịch sử chấm do người dùng lưu; không chứa dữ liệu cá nhân |
@@ -51,6 +52,7 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `.antigravity-plugin/plugin.json` | Manifest của plugin Antigravity; cài từ URL repo, không có catalog |
 | `.claude-plugin/plugin.json` | Manifest của plugin Claude Code |
 | `scripts/validate-package.py` | Kiểm tra version, số hiệu pattern, danh mục trong docs, điều hướng README và giới hạn dòng |
+| `scripts/read-prompt-history.py`, `tests/test_read_prompt_history.py` | Script duy nhất đi cùng gói: chỉ mở hai file lịch sử prompt cố định, lọc và che trước khi agent đọc, không mạng, không ghi file |
 | `scripts/package-skill.sh` | Đóng gói `dist/vietnamizer.skill` và `dist/vietnamizer-claude-org.zip` |
 | `scripts/package-plugin.py` | Kiểm metadata/asset và tạo ZIP plugin ba nền tảng từ cùng public payload |
 | `scripts/route_budget.py`, `benchmarks/route-budget.json`, `tests/test_route_budget.py` | Công cụ của maintainer, ngoài gói (spec 038): cộng số byte mỗi tuyến trong bảng tuyến của `SKILL.md` phải đọc và báo lỗi khi một tuyến vượt ngân sách đã ghi; `--write` không cho vượt mức 0.16.2 |
@@ -84,8 +86,8 @@ template, scripts, workflows, specs và evidence đã duyệt vẫn là source p
 
 Từ 0.14.0 Vietnamizer không chứa runner, registry hay đường gọi dịch vụ ngoài (Jev/TypeSafe đã gỡ,
 spec `specs/029-remove-jev/`); không đọc `TYPESAFE_API_KEY`. Gói gồm Markdown, profile, asset và
-manifest, không có script nào, và `scripts/validate-package.py` từ chối mọi `scripts/` cùng mọi file mã trong payload. Principle V của constitution
-2.9.0 vẫn cho gói kèm script chạy tại chỗ theo đúng các điều kiện của nó; đưa một script vào gói cần spec riêng
+manifest và đúng một script, `scripts/read-prompt-history.py` (spec 033); `scripts/validate-package.py` từ chối mọi file mã khác trong payload. Principle V của constitution
+2.13.0 có điều khoản riêng cho script này và cho gói kèm script chạy tại chỗ theo đúng các điều kiện của nó; đưa thêm script vào gói cần spec riêng
 và cập nhật kiểm trong `scripts/validate-package.py`.
 
 Các feature nghiên cứu 001, 002, 005, 007–014 và `calibration/` là hồ sơ lịch sử đã ngừng triển khai.
@@ -147,7 +149,8 @@ Trước khi sửa skill, phải xếp quan sát vào đúng nhóm:
 ### Hồ sơ văn phong cá nhân
 
 Không ghi sở thích của một người vào `calibration/LOG.md`. Skill dùng mẫu hoặc hồ sơ phong cách
-người dùng dán hoặc chỉ định trong tác vụ; không tự tìm mẫu hay hồ sơ trong memory hoặc lịch sử.
+người dùng dán hoặc chỉ định trong tác vụ; không tự tìm mẫu hay hồ sơ trong memory hoặc lịch sử;
+ngoại lệ duy nhất là lịch sử prompt trên máy khi người dùng chọn nguồn đó và đồng ý (`references/voice-chat-history.md`).
 Tuyến opt-in trong `references/voice-profile.md` cho phép tạo và lưu nhiều hồ sơ có tên: đọc mẫu
 sau khi người dùng đồng ý, hiển thị hồ sơ trước khi lưu và chỉ lưu/cập nhật khi người dùng yêu
 cầu rõ. Người dùng chọn Orrery, Obsidian hoặc đường dẫn Markdown; chỉ đề nghị Orrery/Obsidian

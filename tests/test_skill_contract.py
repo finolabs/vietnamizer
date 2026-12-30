@@ -47,6 +47,35 @@ class SkillContractTest(unittest.TestCase):
             self.assertIn(kept, b13.split("**Không flag:**", 1)[1])
         self.assertIn("B13", read("references/writing-workflow.md"))
 
+    def test_b4_covers_a_closing_sentence_that_repeats(self) -> None:
+        b4 = read("profiles/personal-blog/rules.md").split("### B4.", 1)[1].split("### B5.", 1)[0]
+        self.assertIn("ở cuối đoạn hoặc cuối tin", b4)
+        self.assertIn("có thông tin riêng thì không bỏ", b4)
+        for kept in ("có ý mới", "thái độ", "giọng mẫu", "để nhấn mạnh"):
+            self.assertIn(kept, b4.split("**Không flag:**", 1)[1])
+
+    def test_chat_history_source_is_opt_in_and_scripted(self) -> None:
+        text = read("references/voice-chat-history.md")
+        for phrase in (
+            "Không đề xuất nó làm mặc định", "Hỏi đúng một câu", "không nới quá 30 ngày",
+            "chưa có câu đó thì chưa chạy bước 3", "Không tự mở file lịch sử bằng công cụ khác",
+            "không chuyển vào file", "Không nhờ người dùng tải lên hay gắn thư mục lịch sử",
+            "chỉ mô tả kênh “chat với agent”", "`source: agent-chat`", "chưa hiệu chuẩn", "“cứ dựng đi”",
+            "không ghi các mục đã lọc vào file",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+        script = (ROOT / "scripts/read-prompt-history.py").read_text(encoding="utf-8")
+        for path in (".claude/history.jsonl", ".codex/history.jsonl"):
+            self.assertIn(f"`~/{path}`", text)
+            self.assertIn(f'"{path}"', script)
+        self.assertNotIn("antigravity", script.casefold())
+        for relative in ("references/voice-profile.md", "references/voice-profile-learn.md", "references/help.md"):
+            self.assertIn("`references/voice-chat-history.md`", read(relative))
+        self.assertIn("học từ lịch sử chat chỉ theo mục 10", read("SKILL.md"))
+        for relative in ("references/voice-profile-reminder.md", "references/voice-profile-apply.md"):
+            self.assertNotIn("voice-chat-history", read(relative))
+
     def test_five_chot_headings_in_order(self) -> None:
         text = read("SKILL.md")
         section = text.split("## Năm chốt giữ mọi lúc", 1)[1].split("## Làm và kiểm lại", 1)[0]

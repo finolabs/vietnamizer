@@ -1,6 +1,6 @@
 # Xây dựng và dùng hồ sơ giọng
 
-Tuyến này chia theo việc. Đọc file này trước, rồi chỉ đọc phần của việc đang làm:
+Tuyến chia theo việc. Đọc file này trước, rồi chỉ đọc phần của việc đang làm:
 
 | Việc | Phần cần đọc | Mục |
 |---|---|---|
@@ -10,11 +10,12 @@ Tuyến này chia theo việc. Đọc file này trước, rồi chỉ đọc ph�
 | Cập nhật hồ sơ, chấm đoạn mẫu, kiểm A/B | `references/voice-profile-update.md` | 6, 7 |
 | Nhắc tạo hồ sơ khi chưa có, tắt lời nhắc | `references/voice-profile-reminder.md` | 8 |
 | Lưu, gọi, chép, thay hồ sơ ở Google Drive | `references/voice-profile-drive.md` | 9 |
+| Học từ lịch sử chat (cả phần học) | `references/voice-chat-history.md` | 10 |
 
-Số mục dùng chung cho cả tuyến: “mục 5” là mục 5 ở file ghi trong bảng. Việc này dẫn sang việc khác (học
-xong thì lưu, gọi xong thì cập nhật) thì đọc phần kia khi tới bước ấy, không đọc trước.
+Số mục dùng chung cho cả tuyến: “mục 5” là mục 5 ở file ghi trong bảng. Việc này dẫn sang việc khác
+thì tới bước ấy mới đọc, không đọc trước.
 
-## 1. Chọn đúng tuyến (FR-001, FR-020)
+## 1. Chọn đúng tuyến
 
 Chỉ mở tuyến này khi người dùng yêu cầu học, xây dựng, lưu, cập nhật hoặc áp dụng hồ sơ giọng
 viết cá nhân, hoặc dựng, cập nhật hay áp dụng một hồ sơ thương hiệu họ gọi bằng tên. Không tự mở tuyến vì một
@@ -28,7 +29,7 @@ dụng hồ sơ lấy từ nơi lưu. Lời gọi một hồ sơ đã lưu (`/vi
 hồ sơ cá nhân nào thì tiếp tục biên tập theo giọng hiện có, nói một dòng là sổ chưa có hồ sơ cá nhân, và
 không coi việc có hồ sơ là điều kiện để sửa.
 
-### Giọng cá nhân và giọng thương hiệu (spec 030)
+### Giọng cá nhân và giọng thương hiệu
 
 Hồ sơ có hai loại, ghi ở trường `kind` của đầu hồ sơ: `personal` (giọng của chính người dùng) và
 `brand` (giọng một thương hiệu người dùng được nói thay). Hồ sơ không có `kind` là hồ sơ cá nhân.

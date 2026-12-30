@@ -1,5 +1,15 @@
 <!--
 Sync Impact Report
+- Version change: 2.12.0 -> 2.13.0 (MINOR: the voice-profile constraint gains one source, the user's own
+  prompt history on a local host; Principle V gains the clause for the script that reads it; no
+  principle's obligation is removed).
+- Owner approval: 2026-11-16, Fio approved both exact texts in specs/033-chat-voice-profile/spec.md
+  ("Duyệt"); on 2026-12-30 Fio asked for the whole backlog, this spec included, to be finished.
+- First user: `scripts/read-prompt-history.py`. The text names Antigravity CLI; its file format is not
+  confirmed, so the script does not read it.
+- No meaning-preservation chốt, protected span or pattern changed.
+- Previous amendment: 2.11.0 -> 2.12.0 (below).
+
 - Version change: 2.11.0 -> 2.12.0 (MINOR: the voice-profile constraint lets every host with the Google
   Drive connector save a full profile there and find it through a JSON registry in the `Vietnamizer`
   folder; no principle's obligation is removed).
@@ -213,6 +223,10 @@ file. Script chỉ đọc văn bản người dùng giao trong tác vụ cùng c
 các ứng viên để agent xét. Sửa hay giữ vẫn do agent quyết định theo pattern và mục Không flag. Script
 nào cần đọc file khác trên máy người dùng phải có điều khoản riêng trong constitution này.
 
+Riêng script đọc lịch sử prompt của tuyến hồ sơ giọng được đọc file trên máy người dùng. Script chỉ
+đọc sau khi người dùng đồng ý, và chỉ đọc đúng những file đã nêu khi hỏi ý họ. Script chỉ dùng thư
+viện chuẩn của Python, không gọi mạng, không đọc biến môi trường chứa secret và không ghi file.
+
 Evaluator ngoài (Jev/TypeSafe) đã bị gỡ theo quyết định owner ngày 13/11/2026; thêm lại cần amendment.
 
 ## Ràng buộc về gói và dữ liệu
@@ -254,8 +268,15 @@ Evaluator ngoài (Jev/TypeSafe) đã bị gỡ theo quyết định owner ngày 
   liệu của nhiều người viết sau khi người dùng khẳng định được nói thay thương hiệu; dữ liệu
   riêng vẫn phải được lược. Hồ sơ MAY lưu số lượt người dùng tự chấm, ghi rõ là đánh giá của
   người dùng; skill MUST NOT tự tính điểm giống giọng. Hồ sơ MUST chỉ được lưu khi người dùng
-  yêu cầu rõ, tại kho hoặc đường dẫn do họ chọn. Skill không được tự tìm hồ sơ hay mẫu trong bộ nhớ
-  của agent, lịch sử hội thoại hoặc kho lưu; chỉ đọc hồ sơ người dùng dán hoặc chỉ định. Người dùng
+  yêu cầu rõ, tại kho hoặc đường dẫn do họ chọn. Với hồ sơ cá nhân, skill được đọc file lịch sử prompt của chính người dùng trên host chạy tại máy
+  (Claude Code, Codex CLI hoặc app Codex trên máy, Antigravity CLI), trong tối đa 30 ngày gần nhất.
+  Trước khi đọc, skill hỏi ý người dùng và nêu rõ từng file cùng khoảng ngày. Việc đọc và lọc do
+  script trong gói làm, agent không tự mở file lịch sử. Trước khi agent đọc, script chỉ giữ lời
+  người dùng gõ, bỏ các đoạn dán, các lệnh và mục có dấu hiệu chứa secret, rồi che đường dẫn, URL,
+  email, số điện thoại và mã định danh. Script không đọc toàn bộ transcript, câu trả lời của agent
+  hay kết quả của tool, và không ghi mẫu đã lọc ra bất kỳ đâu. Ngoài nguồn này, skill không được tự
+  tìm hồ sơ hay mẫu trong bộ nhớ của agent, lịch sử hội thoại hoặc kho lưu; chỉ đọc hồ sơ người dùng
+  dán hoặc chỉ định. Người dùng
   có thể chỉ định một hồ sơ đã lưu bằng tên, bằng chữ `cá nhân` hoặc bằng câu “theo giọng của tôi”
   ngay trong tin nhắn của mình. Khi đó skill được đọc sổ hồ sơ của project đang mở, tức file `.vietnamizer/registry.md` trong thư mục
   project người dùng đã gắn vào phiên và agent ghi được; không có sổ ấy thì đọc sổ
@@ -330,4 +351,4 @@ không tương thích một principle, MINOR khi thêm hoặc mở rộng govern
 Mọi spec và review MUST kiểm tra các principle này. Complexity không truy ngược được tới outcome
 hoặc acceptance criterion MUST bị bỏ.
 
-**Version**: 2.12.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-15
+**Version**: 2.13.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-30

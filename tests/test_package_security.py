@@ -580,7 +580,7 @@ class PackageSecurityTest(unittest.TestCase):
 
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_payload_holds_no_scripts(self) -> None:
+    def test_payload_holds_only_the_prompt_history_script(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             repo = self.copy_package_fixture(Path(temporary_directory))
 
@@ -593,11 +593,12 @@ class PackageSecurityTest(unittest.TestCase):
             ):
                 with zipfile.ZipFile(repo / "dist" / archive_name) as package:
                     names = set(package.namelist())
-                self.assertFalse({name for name in names if name.startswith(prefix + "scripts/")})
+                scripts = {name for name in names if name.startswith(prefix + "scripts/")}
+                self.assertEqual(scripts, {prefix + "scripts/", prefix + "scripts/read-prompt-history.py"})
                 code = {name for name in names if name.endswith((".py", ".sh", ".js", ".mjs", ".ts"))}
-                self.assertEqual(code, set())
+                self.assertEqual(code, {prefix + "scripts/read-prompt-history.py"})
 
-    def test_validator_rejects_staged_scripts_folder(self) -> None:
+    def test_validator_rejects_other_script_in_staged_scripts_folder(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             repo = self.copy_package_fixture(Path(temporary_directory))
             result = self.run_packager(repo)
@@ -615,7 +616,7 @@ class PackageSecurityTest(unittest.TestCase):
             self.assertIn("scripts", result.stderr)
 
     def test_validator_rejects_nested_scripts_in_staged_payload(self) -> None:
-        for nested in ("extra/scripts/helper.py", "references/__pycache__/scripts/helper.py", "profiles/helper.py"):
+        for nested in ("extra/scripts/helper.py", "scripts/helper.txt", "scripts/sub/helper.py", "references/__pycache__/scripts/helper.py", "profiles/helper.py"):
             with self.subTest(nested=nested), tempfile.TemporaryDirectory() as temporary_directory:
                 repo = self.copy_package_fixture(Path(temporary_directory))
                 result = self.run_packager(repo)
@@ -631,6 +632,20 @@ class PackageSecurityTest(unittest.TestCase):
 
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(nested, result.stderr)
+
+    def test_validator_rejects_payload_without_the_prompt_history_script(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            repo = self.copy_package_fixture(Path(temporary_directory))
+            self.assertEqual(self.run_packager(repo).returncode, 0)
+            payload = Path(temporary_directory) / "payload"
+            with zipfile.ZipFile(repo / "dist" / "vietnamizer.skill") as package:
+                package.extractall(payload)
+            (payload / "vietnamizer" / "scripts" / "read-prompt-history.py").unlink()
+
+            result = self.run_payload_validator(repo, payload / "vietnamizer")
+
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("scripts/read-prompt-history.py", result.stderr)
 
     def test_validator_rejects_script_copy_in_packager(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

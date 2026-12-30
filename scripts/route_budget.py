@@ -37,6 +37,9 @@ TASKS = (
      ("references/voice-profile-save.md", "references/voice-profile-apply.md", "references/voice-profile-drive.md")),
     ("voice-profile-apply-drive", "voice-profile",
      ("references/voice-profile-apply.md", "references/voice-from-samples.md", "references/voice-profile-drive.md")),
+    # Spec 033: học từ lịch sử chat với agent đọc phần học cộng phần của nguồn này.
+    ("voice-profile-chat-history", "voice-profile",
+     ("references/voice-profile-learn.md", "references/voice-analysis.md", "references/voice-chat-history.md")),
 )
 PATH = re.compile(r"`((?:references|profiles)/[^`\s]+\.md)`")
 

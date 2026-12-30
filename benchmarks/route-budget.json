@@ -60,6 +60,10 @@
   "voice-profile-apply-drive": {
    "baseline_bytes": 83352,
    "max_bytes": 83352
+  },
+  "voice-profile-chat-history": {
+   "baseline_bytes": 74218,
+   "max_bytes": 74218
   }
  }
 }

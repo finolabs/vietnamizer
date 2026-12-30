@@ -26,21 +26,21 @@ Widen B13 with the choppy form, replace its fix, and lead to it from the paragra
 | IV. Labelled evidence | A calibration entry comes with the change; no threshold | Pass |
 | V. Self-standing Markdown skill | No script or service | Pass |
 | Gate 1: a red case first | The contract test is written first and fails on the old text | Pass |
-| Gate 3: behavioral report | Needs a model run, which awaits Fio's go | Open |
+| Gate 3: behavioral report | Model run approved on 2026-12-30; result in `docs/benchmarks.md` | See the result |
 
 ## Files
 
 ```text
-profiles/personal-blog/rules.md        # B13
+profiles/personal-blog/rules.md        # B13, B4
 profiles/enterprise-technical/rules.md # rhythm note
 references/writing-workflow.md         # pointer in the paragraph check
-docs/patterns.md                       # B13 title
+docs/patterns.md                       # B13 and B4 titles
 calibration/LOG.md                     # evidence and decision
-calibration/test-cases.md              # CS01–CS12
+calibration/test-cases.md              # CS01–CS12, CK01–CK08
 tests/test_skill_contract.py           # B13 contract
 ```
 
 ## Verification
 
 1. `python3 scripts/validate-package.py`, `python3 scripts/route_budget.py`, `python3 scripts/package-plugin.py` and the test suite.
-2. Before release: each case CS01–CS12 once per model, every output read. This is a quick check, not a measured rate. It waits for Fio's go.
+2. Before release: each case CS01–CS12 and CK01–CK08 once per model, every output read. This is a quick check, not a measured rate. Fio gave the go on 2026-12-30.

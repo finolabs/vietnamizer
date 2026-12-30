@@ -88,9 +88,9 @@ EXPECTED_PROFILE_DIRECTORIES = {
     if PurePosixPath(relative).parent.name == "styles"
 }
 PACKAGE_PAYLOAD = {"LICENSE", "SKILL.md", "profiles", "references", "agents", "assets"}
-# Script là công cụ của maintainer trong repo nguồn; payload đã stage và archive không được có scripts/.
-STAGED_FORBIDDEN_DIRECTORIES = {"scripts"}
-# Payload đã stage không được chứa mã ở bất kỳ đâu, kể cả trong thư mục bị bỏ qua như __pycache__.
+# Script duy nhất đi cùng gói (spec 033, Principle V). Mọi script khác trong repo là công cụ của maintainer.
+PACKAGED_SCRIPTS = {"scripts/read-prompt-history.py"}
+# Ngoài PACKAGED_SCRIPTS, payload đã stage không được chứa mã ở bất kỳ đâu, kể cả trong thư mục bị bỏ qua như __pycache__.
 STAGED_FORBIDDEN_SUFFIXES = (".py", ".sh", ".js", ".mjs", ".ts")
 # Nguồn của maintainer: được kiểm inventory và quét bí mật trong repo nhưng không vào gói phát hành.
 SOURCE_ONLY_DIRECTORIES = {"calibration"}
@@ -112,6 +112,7 @@ REFERENCE_FILES = {
     "references/sino-vietnamese.md",
     "references/terminology-consistency.md",
     "references/voice-sources.md",
+    "references/voice-chat-history.md",
     "references/brand-voice.md",
     "references/help.md",
 }
@@ -148,8 +149,8 @@ FORBIDDEN_PAYLOAD_PATTERNS = (
         re.compile(rb"\b[A-Za-z]:\\Users\\[^\\\s]+\\", re.IGNORECASE),
     ),
 )
-# package-skill.sh chỉ chép đúng các payload root; chép thêm scripts/ hay một file trong đó sẽ không khớp tập này.
-PACKAGE_COPY_SOURCES = set(PACKAGE_PAYLOAD)
+# package-skill.sh chỉ chép đúng các payload root và PACKAGED_SCRIPTS; chép thêm scripts/ hay file khác sẽ không khớp.
+PACKAGE_COPY_SOURCES = PACKAGE_PAYLOAD | PACKAGED_SCRIPTS
 
 errors: list[str] = []
 
@@ -173,10 +174,13 @@ def validate_payload_tree(root: Path, source_checkout: bool = False) -> None:
         for current, directories, files in os.walk(root, followlinks=False):
             base = Path(current)
             for name in sorted(directories):
-                if name in STAGED_FORBIDDEN_DIRECTORIES:
+                if name == "scripts" and base != root:
                     fail(f"Payload phát hành không được chứa script: {(base / name).relative_to(root).as_posix()}/")
             for name in sorted(files):
-                if name in STAGED_FORBIDDEN_DIRECTORIES or name.endswith(STAGED_FORBIDDEN_SUFFIXES):
+                relative = (base / name).relative_to(root).as_posix()
+                if relative in PACKAGED_SCRIPTS:
+                    continue
+                if name == "scripts" or base == root / "scripts" or name.endswith(STAGED_FORBIDDEN_SUFFIXES):
                     fail(f"Payload phát hành không được chứa script: {(base / name).relative_to(root).as_posix()}")
         for name in sorted(SOURCE_ONLY_DIRECTORIES):
             if (root / name).exists() or (root / name).is_symlink():
@@ -224,12 +228,15 @@ def validate_payload_tree(root: Path, source_checkout: bool = False) -> None:
             for child in children:
                 validate_entry(child)
 
+    checked_names |= PACKAGED_SCRIPTS
+    if (root / "scripts").is_symlink():
+        fail("Payload không được chứa liên kết tượng trưng: scripts")
     for relative in sorted(checked_names):
         path = root / relative
         if not path.exists() and not path.is_symlink():
             fail(f"Thiếu payload bắt buộc: {relative}")
             continue
-        expected_kind = "file" if relative in {"LICENSE", "SKILL.md"} else "directory"
+        expected_kind = "file" if relative in {"LICENSE", "SKILL.md"} | PACKAGED_SCRIPTS else "directory"
         validate_entry(path, expected_kind)
 
     for directory_name, expected_files in EXACT_DIRECTORY_FILES.items():
@@ -332,7 +339,7 @@ def payload_inventory(root: Path, archive_root: str | None = "vietnamizer") -> d
     inventory: dict[str, Path | None] = {}
     if archive_root:
         inventory[f"{archive_root}/"] = None
-    for relative in sorted(PACKAGE_PAYLOAD):
+    for relative in sorted(PACKAGE_PAYLOAD | {"scripts"}):
         path = root / relative
         entries = [path]
         if path.is_dir():

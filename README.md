@@ -190,9 +190,10 @@ Xong khi host liệt kê `vietnamizer` và người dùng biết phải mở ses
 
 ## Nền tảng hỗ trợ
 
-Gói chỉ gồm Markdown, profile, asset và manifest, không có script nào, nên skill chạy trên mọi hệ điều
-hành mà host chạy (macOS, Linux, Windows). Các script
-đóng gói và kiểm tra trong repo cần Bash và Python 3; chúng không nằm trong gói.
+Gói gồm Markdown, profile, asset, manifest và một script Python tùy chọn, nên skill chạy trên mọi hệ điều
+hành mà host chạy (macOS, Linux, Windows). Script này chỉ dùng khi bạn chọn học giọng từ lịch sử chat với agent trên
+máy và cần Python 3; mọi việc khác không cần nó. Các script đóng gói và kiểm tra trong repo cần Bash và Python 3;
+chúng không nằm trong gói.
 
 | Host | Cách cài | Ghi chú |
 | --- | --- | --- |
@@ -243,6 +244,7 @@ Mở session mới sau khi cài. [Claude web/Desktop, Claude Org, cài thủ cô
 Gói không có mã gọi mạng và không đọc API key. Văn bản bạn giao đi qua host bạn đang dùng, theo chính
 sách của host đó. Hồ sơ giọng chỉ được lưu khi bạn yêu cầu, tại nơi bạn chọn. Đọc trang qua trình duyệt chỉ
 chạy khi host có công cụ trình duyệt và sau khi bạn đồng ý; khi đó công cụ của host mở trang bên ngoài.
+Học từ lịch sử chat chỉ chạy khi bạn chọn và đồng ý, trên Claude Code hay Codex cài ở máy.
 Skill không kiểm được tài khoản hay quyền nói thay thương hiệu nên tin lời bạn; không muốn thì chọn dán bài.
 [Chi tiết trong PRIVACY.md](PRIVACY.md).
 

@@ -40,7 +40,7 @@ Không biến một cách viết hợp lệ thành lỗi ngôn ngữ hoặc mộ
 
 ## Số đếm và mẫu mỏng theo kênh
 
-V1 chỉ có hướng dẫn Markdown, không có script thống kê. Số lượng do agent ước lượng hoặc đếm bằng
+Số lượng do agent ước lượng hoặc đếm bằng
 cách đọc phải ghi “khoảng”, “xấp xỉ” hoặc `~`, kể cả tổng số mẫu và số mẫu theo kênh. Chỉ bỏ nhãn
 xấp xỉ khi số đó thực sự được tính bằng mã; khi ấy nêu rõ phạm vi và cách tính. Không tự dựng tỷ lệ,
 điểm khớp hoặc ngưỡng tần suất từ việc đọc mẫu. Số đếm chỉ giúp tìm chỗ cần đối chiếu.
