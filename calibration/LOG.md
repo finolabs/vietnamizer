@@ -843,7 +843,7 @@ giảm số câu nếu nội dung vẫn trọn vẹn. Không kèm mẫu thật; 
 **Phân loại:** pattern bỏ sót. B13 chỉ mô tả nhịp đều, và mục Sửa còn khuyên “tách một ý ra thành câu cụt”, dễ tạo ra chính lỗi này.
 **Quyết định:** mở rộng B13, bỏ lời khuyên ấy, không thêm pattern. Điều kiện gộp là các câu cùng một ý hoặc quan hệ đã có trong
 bản gốc. Tỉ lệ 125% ban đầu không thành ngưỡng vì chưa được kiểm trên holdout và dễ dẫn tới thêm từ đệm.
-CS01–CS12 là ca phát triển, chưa chạy bằng model, không chứng minh cải thiện.
+CS01–CS12 là ca phát triển, chạy một lượt ngày 30/12/2026 (`docs/benchmarks.md`), không chứng minh cải thiện.
 
 ## 2026-12-30 · câu cuối đoạn nhắc lại hoặc chêm ý phụ (spec 043, B4)
 

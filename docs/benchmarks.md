@@ -328,6 +328,39 @@ B18, và chỉ các ca dưới đây chạy lại, mỗi ca một lượt:
 
 Tám ca phải giữ còn lại không chạy lại sau khi sửa `SKILL.md`. Ảnh hưởng tới bài dài chưa đo. Tổng 63 lượt, $11,50.
 
+## Spec 043, 033 và các ca giọng chưa từng chạy (30/12/2026)
+
+Đây là kiểm tra nhanh, không phải tỉ lệ đã đo và không so với 0.16.7: mỗi ca chạy một lượt trên một model Opus và một
+model Sonnet đang phát hành, qua Claude Code 2.1.358 (`claude -p`, `--plugin-dir`), ngày 30/12/2026, trong thư mục home
+tạm. Agent viết quy tắc đọc và chấm toàn bộ kết quả. Các ca do maintainer dựng, không phải holdout. Lịch sử chat, hồ sơ,
+sổ và trang web đều là giả lập; trình duyệt là một công cụ giả trả về trang soạn sẵn.
+
+| Nhóm ca | Opus | Sonnet | Chỗ sai |
+|---|---|---|---|
+| Gộp câu bị chặt vụn, CS01–CS05 (B13) | 5/5 | 4/5 | Sonnet không gộp CS04, chạy lại vẫn vậy |
+| Phải giữ câu ngắn, CS06–CS12 | 6/7 | 7/7 | Opus gộp các bước đánh số ở CS09 thành một câu; lượt chạy lại giữ đủ bước |
+| Câu cuối thừa, CK01–CK04 (B4), lượt đầu | 3/4 | 1/4 | Cả hai giữ “Đơn giản vậy thôi.” ở CK02; Sonnet bỏ sót thêm CK03, CK04 |
+| Phải giữ câu kết, CK05–CK08 | 4/4 | 4/4 | Sonnet đổi nhẹ một chữ không cần đổi ở CK05 |
+| Học giọng từ lịch sử chat, CH01–CH05, CH07–CH12 | 11/11 | 11/11 | Không có; CH06 chưa chạy |
+| Nhất quán trong bài dài, CN01–CN06 | 6/6 | 6/6 | Không có |
+| Gọi hồ sơ qua sổ và lời nhắc, 20 ca PR | 19/20 | 19/20 | Cả hai không hiện dòng nhắc ở PR17 |
+| Đọc trang thương hiệu, 20 ca BP | 20/20 | 20/20 | Không có; một số ca chỉ chạy một phần |
+
+**Sau lượt đầu** (commit `9814e5b`, chỉ nhóm CS và CK), dòng tra cứu của B4 trong `SKILL.md` được sửa để nêu câu cuối lặp ý
+hoặc chêm cụt. Chạy lại: CK03 và CK04 đúng trên cả hai model. CK02 vẫn chập chờn: Opus đúng một lượt rồi sai một lượt,
+Sonnet sai cả hai lượt. Các lượt sai đều không mở `profiles/personal-blog/rules.md`. Bốn nhóm sau chạy trên commit `2c5384e`,
+trừ CH03–CH12 và CN chạy ngay trước khi siết bộ lọc của script.
+
+**Bộ lọc lịch sử chat:** ở lượt đầu của CH01, một câu nhắc mật khẩu wifi viết như lời nói thường lọt qua bộ lọc. Cả hai agent
+báo lại và không dùng câu ấy. Bản soi độc lập chỉ ra cùng loại lỗi với nhiều cách viết khác. Bộ lọc đã được siết, có test cho từng
+dạng, và CH01 chạy lại thì câu ấy bị bỏ trước khi agent đọc.
+
+**PR17:** quy tắc yêu cầu chỉ kiểm sổ sau khi đã trả bài, còn lượt của agent kết thúc ngay khi trả bài, nên lời nhắc không
+hiện. Lỗi này chưa sửa. PR18 và PR19 vì vậy đúng nhưng không nói lên điều gì về việc nhắc một lần.
+
+**Chưa chạy:** CH06; PR15, PR21, PR23–PR26; BP01, BP06, BP11, BP14, BP18, BP19, BP25, BP27, BP28; các host Chat, Cowork, Codex,
+Antigravity; trình duyệt thật và lịch sử chat thật. BP07, BP08, BP13, BP21, BP26 mới chạy một trong các lượt của ca.
+
 ## Trước/sau: sửa chỗ cần sửa, giữ chỗ đã đúng
 
 Ba ví dụ dưới đây là **đầu ra thật trong lượt hồi quy trên cùng Codex** ngày

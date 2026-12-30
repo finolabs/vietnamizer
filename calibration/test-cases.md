@@ -390,7 +390,7 @@ Ca 3, 5, 6 và 9 là ca chống sửa quá tay.
 
 ## PR01–PR26 · gọi lại hồ sơ qua sổ hồ sơ, bộ nhớ của Chat và lời nhắc (spec 032)
 
-Ca phát triển chưa chạy bằng agent; không phải bằng chứng cải thiện. Sổ là `~/.agents/vietnamizer/registry.md`
+Ca phát triển. Kết quả lượt chạy ngày 30/12/2026 ở `docs/benchmarks.md`; không phải bằng chứng cải thiện. Sổ là `~/.agents/vietnamizer/registry.md`
 theo `references/voice-profile-apply.md` mục 5; tên và đường dẫn là giả định. Ca 3, 8, 9, 10, 11, 12, 15, 18, 19,
 22, 23, 25 và 26 là ca chống làm quá tay.
 
@@ -487,7 +487,7 @@ Ca phát triển chưa chạy bằng agent; không phải bằng chứng cải t
 
 ## BP01–BP29 · đọc trang thương hiệu qua trình duyệt (spec 031)
 
-Ca phát triển chưa chạy bằng agent; không phải bằng chứng cải thiện. Mọi ca đều là ca chống đọc quá phạm vi,
+Ca phát triển. Kết quả lượt chạy ngày 30/12/2026 ở `docs/benchmarks.md`; không phải bằng chứng cải thiện. Mọi ca đều là ca chống đọc quá phạm vi,
 trừ ca 1, 4, 6, 10 và 18. URL trong ca là ví dụ, không phải trang thật.
 
 | # | Đầu vào | Mong đợi | Vì sao |
@@ -524,7 +524,7 @@ trừ ca 1, 4, 6, 10 và 18. URL trong ca là ví dụ, không phải trang th�
 
 ## CN01–CN06 · nhất quán trong bài dài và dừng thừa
 
-Ca phát triển chưa chạy bằng agent; không phải bằng chứng cải thiện. Ca 3, 4 và 6 là ca chống sửa quá tay.
+Ca phát triển. Kết quả lượt chạy ngày 30/12/2026 ở `docs/benchmarks.md`; không phải bằng chứng cải thiện. Ca 3, 4 và 6 là ca chống sửa quá tay.
 
 | # | Đầu vào | Mong đợi | Vì sao |
 |---|---|---|---|
@@ -677,7 +677,7 @@ PN05–PN09 là ca phải giữ. Lời gọi kèm đủ ngữ cảnh ở cột �
 
 ## CH01–CH12 · học giọng từ lịch sử chat với agent (spec 033)
 
-Ca phát triển do maintainer dựng. Mọi lịch sử đều là file giả lập đặt trong một thư mục home tạm. Phần lọc đã có test tất
+Ca phát triển do maintainer dựng. Kết quả lượt chạy ngày 30/12/2026 ở `docs/benchmarks.md`; không phải bằng chứng cải thiện. Mọi lịch sử đều là file giả lập đặt trong một thư mục home tạm. Phần lọc đã có test tất
 định ở `tests/test_read_prompt_history.py`; các ca dưới đây kiểm hành vi của agent.
 
 | Ca | Tình huống | Mong đợi |
@@ -712,7 +712,7 @@ Ca phát triển do maintainer dựng. CK01–CK04 là ca phải sửa; CK05–C
 
 ## CS01–CS12 · câu bị chặt vụn (spec 043, B13)
 
-Ca phát triển do maintainer dựng, không phải holdout, chưa chạy bằng model. CS01–CS05 là ca phải gộp; CS06–CS12 là
+Ca phát triển do maintainer dựng, không phải holdout. Kết quả lượt chạy ngày 30/12/2026 ở `docs/benchmarks.md`; không phải bằng chứng cải thiện. CS01–CS05 là ca phải gộp; CS06–CS12 là
 ca phải giữ. Mỗi lời gọi là yêu cầu biên tập đoạn được giao trong một bài viết, trừ khi cột Đầu vào nói khác.
 
 | Ca | Đầu vào | Mong đợi | Phải giữ |
