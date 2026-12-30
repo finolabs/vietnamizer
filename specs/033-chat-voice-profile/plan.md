@@ -28,7 +28,7 @@ The two texts Fio approved on 2026-11-16 are applied as 2.13.0. Principle V hold
 1. `tests/test_read_prompt_history.py`, the package and distribution tests, the validator, the reading budget and both packagers.
 2. CH01–CH12 in `calibration/test-cases.md` where a host is available here, once per model.
 
-## Open before release
+## Still open
 
-- **O2**: the floor of 30 entries and 1,500 words is not calibrated. It needs consented chat samples from Fio: one labelled development set and a separate holdout set, both outside the repository.
+- **O2**: the floor of 30 entries and 1,500 words is not calibrated. It needs consented chat samples from Fio: one labelled development set and a separate holdout set, both outside the repository. On 2026-12-30 Fio waived the calibration-before-release condition for this release only; the numbers stay provisional and labelled uncalibrated, and the calibration stays open.
 - A run on a real machine with a real history, by its owner.
