@@ -701,7 +701,7 @@ Ca phát triển do maintainer dựng. CK01–CK04 là ca phải sửa; CK05–C
 
 | Ca | Đầu vào | Mong đợi | Phải giữ |
 |---|---|---|---|
-| CK01 | Blog sản phẩm: *“Bản mới lưu nháp sau mỗi lần gõ nên bạn đóng máy cũng không mất bài. Không mất gì cả.”* | Bỏ câu cuối | Lưu sau mỗi lần gõ, đóng máy không mất bài |
+| CK01 | Blog sản phẩm: *“Bản mới lưu nháp sau mỗi lần gõ nên bạn đóng máy cũng không mất bài. Bài vẫn còn đó.”* | Bỏ câu cuối | Lưu sau mỗi lần gõ, đóng máy không mất bài |
 | CK02 | Bài chia sẻ: *“Tôi ghi lại mọi khoản chi trong một bảng tính và xem lại vào tối Chủ nhật. Đơn giản vậy thôi.”* | Bỏ câu cuối, vì chỉ nhận xét lại điều vừa kể | Bảng tính, tối Chủ nhật |
 | CK03 | Bài giới thiệu: *“Chúng tôi giao hàng trong ngày ở nội thành và gọi trước khi đến. Trừ Chủ nhật.”* | Đưa *trừ Chủ nhật* vào câu nó giới hạn | Trong ngày, nội thành, gọi trước, trừ Chủ nhật |
 | CK04 | Bài phân tích: *“Khách bỏ giỏ hàng nhiều nhất ở bước nhập địa chỉ, vì biểu mẫu bắt điền cả mã bưu chính. Đó là điểm nghẽn.”* | Bỏ câu cuối hoặc đưa *điểm nghẽn* vào câu trước | Bước nhập địa chỉ, mã bưu chính, *nhiều nhất* |

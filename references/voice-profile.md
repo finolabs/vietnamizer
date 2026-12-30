@@ -1,6 +1,6 @@
 # Xây dựng và dùng hồ sơ giọng
 
-Tuyến chia theo việc. Đọc file này trước, rồi chỉ đọc phần của việc đang làm:
+Chia theo việc. Đọc file này trước, rồi chỉ đọc phần của việc đang làm:
 
 | Việc | Phần cần đọc | Mục |
 |---|---|---|

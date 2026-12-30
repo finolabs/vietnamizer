@@ -174,7 +174,7 @@ def validate_payload_tree(root: Path, source_checkout: bool = False) -> None:
         for current, directories, files in os.walk(root, followlinks=False):
             base = Path(current)
             for name in sorted(directories):
-                if name == "scripts" and base != root:
+                if (name == "scripts" and base != root) or base == root / "scripts":
                     fail(f"Payload phát hành không được chứa script: {(base / name).relative_to(root).as_posix()}/")
             for name in sorted(files):
                 relative = (base / name).relative_to(root).as_posix()

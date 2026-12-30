@@ -849,7 +849,7 @@ CS01–CS12 là ca phát triển, chưa chạy bằng model, không chứng minh
 
 **Nguồn:** Fio nêu ngày 15/11/2026 khi đọc văn bản do agent viết: đoạn hay kết bằng một câu cụt chỉ nhắc lại điều vừa nói
 hoặc chêm một ý phụ. Không kèm mẫu thật; cặp dưới đây là ví dụ giả lập, thể loại blog sản phẩm.
-**Trước:** *“Bản mới lưu nháp sau mỗi lần gõ nên bạn đóng máy cũng không mất bài. Không mất gì cả.”*
+**Trước:** *“Bản mới lưu nháp sau mỗi lần gõ nên bạn đóng máy cũng không mất bài. Bài vẫn còn đó.”*
 **Đối chiếu:** *“Bản mới lưu nháp sau mỗi lần gõ nên bạn đóng máy cũng không mất bài.”*
 **Khác biệt:** câu cuối đứng riêng như một ý mới nhưng không thêm dữ kiện, lý do hay thái độ.
 **Phân loại:** pattern bỏ sót. B4 đã xét câu cuối nhắc lại, nhưng chỉ trong lời nhận xét.

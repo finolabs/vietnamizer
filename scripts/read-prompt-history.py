@@ -33,42 +33,56 @@ MIN_TOTAL_WORDS = 1500
 MAX_SHOWN = 150
 PASTE_LINES = 6
 PASTE_CHARS = 2000
+# Mục dài hơn mức này chắc chắn có đoạn dán; bỏ ngay để các biểu thức dưới không phải chạy trên chuỗi quá dài.
+MAX_ENTRY_CHARS = 20000
 
 COMMAND = re.compile(r"\s*[/!$][^\s\d]")
 TRUNCATED = re.compile(r"\[\.\.\.Truncated text #\d+[^\]]*\]")
 PLACEHOLDER = re.compile(r"\[(?:Pasted text|Image|Pasted Content)\b[^\]]*\]", re.IGNORECASE)
 FENCE = re.compile(r"(?P<mark>```+|~~~+).*?(?:(?P=mark)|\Z)", re.DOTALL)
-QUOTED_LINE = re.compile(r"(?m)^\s*>.*$")
+QUOTED_LINE = re.compile(r"(?m)^[^\S\n]*>.*$")
 SECRETS = (
     re.compile(r"-----BEGIN [A-Z ]+-----"),
     re.compile(r"\b(?:sk|pk|rk)[-_][\w-]{8,}|\bgh[a-z]_\w{10,}|\bgithub_pat_\w+|\bglpat-[\w-]+|\bxox[a-z]-[\w-]+"
                r"|\b(?:AKIA|ASIA)[A-Z0-9]{8,}|\bAIza[\w-]{10,}|\bnpm_\w{10,}|\bhf_\w{10,}|\beyJ[\w-]{8,}\.[\w-]+"),
     re.compile(r"\b[A-Z][A-Z0-9_]{2,}\s*=\s*\S+"),
-    re.compile(r"(?i)\bbearer\s+\S{8,}"),
-    re.compile(r"(?i)(?:\bpass(?:word|wd|code|phrase)?|\bpwd|\bmật khẩu|\bmat khau|\bmã (?:otp|pin|mfa)|\botp|\bpin"
-               r"|\b(?:\w+_)?(?:token|secret|api[ _-]?key))\s*(?:[:=]|\blà\b|\bla\b|\bis\b)\s*\S+"),
+    # Nhắc tới các thứ này là bỏ cả mục, vì người ta viết giá trị kèm theo bằng đủ mọi cách nói.
+    re.compile(r"(?i)mật khẩu|mat khau|password|passwd|passcode|passphrase|\bpwd|secret|credential|private[ _-]?key"
+               r"|api[ _-]?key|kh(?:óa|oá|oa) (?:api|bí mật|bi mat|riêng)|seed phrase|cụm từ khôi phục|\botp\b|\bcvv|\bcvc\b"
+               r"|mã (?:số )?(?:pin|otp|mfa|2fa|xác nhận|xác thực|bảo mật)"),
+    # Từ dùng được cho nghĩa khác: chỉ bỏ khi có dấu gán hoặc "là" theo sau.
+    re.compile(r"(?i)(?:(?:pass|pwd|token|key)|\b(?:mk|pin|bearer))[\"']?\s*(?:[:=]|là\b|la\b|is\b)"),
+    re.compile(r"(?i)\bbearer\s+\S{8,}|\bmysql\b.*\s-p\S"),
     re.compile(r"://[^/\s:@]+:[^/\s@]+@"),
 )
+# Cùng các từ ấy đứng gần một chuỗi giống giá trị: chữ lẫn số, hoặc từ bốn chữ số trở lên.
+NEAR_VALUE = re.compile(r"(?i)(?:\b|_)(?:pass|token|key|mk|pin|bearer)\b[^\n]{0,40}?"
+                        r"(?<![\w/-])(?=[^\s\d]*\d)(?:(?=\S*[A-Za-z])[\w@#$%^&*!+/=.-]{6,}|\d{4,})")
+# Chuỗi có đủ chữ thường, chữ hoa, số và ký hiệu, như một mật khẩu đứng một mình.
+STRONG = re.compile(r"(?a:(?=\S*[a-z])(?=\S*[A-Z])(?=\S*\d)(?=\S*[#$%^&*!]|\S*\w@\d)\S{8,})")
 TOKEN = re.compile(r"[A-Za-z0-9+_=-]{20,}")
 FILE_EXT = (r"(?:md|txt|docx?|xlsx?|pptx?|pdf|csv|tsv|json|jsonl|ya?ml|toml|xml|html?|css|py|js|mjs|ts|tsx|jsx|sh|sql"
             r"|go|rs|rb|java|kt|swift|php|c|h|cpp|png|jpe?g|gif|svg|webp|mp[34]|mov|zip|gz|log|env|ini|lock|ipynb)")
+# Phần sau của đường dẫn tuyệt đối, kể cả tên thư mục có dấu cách khi sau đó còn dấu phân cách hoặc đuôi file.
+PATH_PART = r"(?:\\ |[^\s,;:)\]\"'”’])+"
+PATH_TAIL = (PATH_PART + r"(?:(?: [^\s,;/\\]+){1,4}[/\\](?:" + PATH_PART + r")?)*(?:(?: [^\s,;/\\]+){0,4}\." + FILE_EXT + r"\b)?")
 MASKS = (
     ("url", "[URL]", re.compile(r"\b[a-z][a-z0-9+.-]*://\S+|\bwww\.\S+", re.IGNORECASE)),
     ("email", "[EMAIL]", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
-    ("path", "[ĐƯỜNG DẪN]", re.compile(r"([\"'`])(?:~|\.{0,2}/|[A-Za-z]:\\|\\\\)[^\"'`\n]*\1")),
+    ("path", "[ĐƯỜNG DẪN]", re.compile(r"([\"'`])(?:~|\.{0,2}/|[A-Za-z]:\\|\\\\)[^\"'`\n]*\1|[“‘](?:~|\.{0,2}/|[A-Za-z]:\\|\\\\)[^”’\n]*[”’]")),
     ("mention", "[NHẮC TÊN]", re.compile(r"(?<!\w)@\S+")),
-    ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?<![\w/])(?:~|\.{1,2})?/(?:\\ |[^\s,;:)\]\"'])+")),
-    ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?<!\w)(?:[A-Za-z]:|\\)\\(?:\\ |[^\s,;)\]\"'])+")),
+    ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?:(?<![\w/])(?:~|\.{1,2})?/|(?<!\w)(?:[A-Za-z]:|\\|%\w+%)\\)" + PATH_TAIL, re.IGNORECASE)),
     # Đường dẫn tương đối: có đuôi file, có dấu kỹ thuật trong một phần, hoặc từ hai dấu / trở lên (chỉ ASCII).
     ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?<![\w/.-])(?:[\w.-]+/)+[\w.-]+\." + FILE_EXT + r"\b", re.IGNORECASE)),
-    ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?a:(?<![\w/.-])(?![\d/]+(?!\w))(?=[\w./-]*(?:[._-]|/[\w.-]+/))[\w.-]+(?:/[\w.-]+)+/?)(?!\w)")),
+    ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?<![\w/.-])(?a:(?![\d/]+(?!\w))(?=[\w./-]*(?:[._-]|/[\w.-]+/))[\w.-]+(?:/[\w.-]+)+/?)(?!\w)")),
     ("path", "[ĐƯỜNG DẪN]", re.compile(r"(?<![\w.-])[\w-][\w.-]*\." + FILE_EXT + r"\b", re.IGNORECASE)),
-    ("url", "[URL]", re.compile(r"(?a:(?<![\w.-])(?:[a-z0-9-]+\.)+(?:com|vn|io|net|org|dev|app|ai|co|me|edu|gov)\b)(?:/\S*)?",
+    ("url", "[URL]", re.compile(r"(?<![\w.-])(?a:(?:[a-z0-9-]+\.)+(?:com|vn|io|net|org|dev|app|ai|co|me|edu|gov|shop|store|info|online|site"
+                                r"|xyz|asia|biz|cloud|tech|blog)|localhost:\d+)(?!\w)(?:/\S*)?",
                                 re.IGNORECASE)),
     ("id", "[MÃ SỐ]", re.compile(r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.IGNORECASE)),
-    ("phone", "[SỐ ĐIỆN THOẠI]", re.compile(r"(?<![\w.])(?:\(?\+?84\)?|\(?0)(?:[ .()-]{0,2}\d){8,10}(?!\d)")),
+    ("phone", "[SỐ ĐIỆN THOẠI]", re.compile(r"(?<![\w.])(?:\(?\+?84\)?|\(?0)(?:[ .()–_-]{0,2}\d){8,10}(?!\d)|(?<!\d)0\d{2,3}/\d{3}/\d{3,4}(?!\d)")),
     ("phone", "[SỐ ĐIỆN THOẠI]", re.compile(r"(?<!\w)\+\d(?:[ .()-]{0,2}\d){7,14}(?!\d)")),
-    ("id", "[MÃ SỐ]", re.compile(r"(?<!\d)\d(?:[ .-]?\d){8,}(?!\d)|(?<!\d)\d{7,}(?!\d)")),
+    ("id", "[MÃ SỐ]", re.compile(r"(?<!\d)(?:\d(?:[ .-]?\d){8,}|\d{7,})(?![ .-]?\d)(?!\s*(?:đồng|đ|vnđ|vnd|usd)\b)", re.IGNORECASE)),
 )
 MASK_LABEL = re.compile("|".join(sorted({re.escape(label) for _, label, _ in MASKS})))
 VIETNAMESE = re.compile("[ăâđêôơưàảãạằẳẵặắầẩẫậấèẻẽẹềểễệếìỉĩịòỏõọồổỗộốờởỡợớùủũụừửữựứỳỷỹỵý]", re.IGNORECASE)
@@ -84,7 +98,9 @@ def entropy(token: str) -> float:
 
 
 def looks_secret(text: str) -> bool:
-    if any(pattern.search(text) for pattern in SECRETS):
+    if any(pattern.search(text) for pattern in (*SECRETS, NEAR_VALUE)):
+        return True
+    if any(STRONG.fullmatch(word) for word in text.split() if len(word) <= 200 and "://" not in word):
         return True
     for token in TOKEN.findall(text):
         digits = sum(c.isdigit() for c in token)
@@ -148,18 +164,26 @@ def parse(host: str, line: str) -> tuple[date, str]:
 def clean(text: str, dropped: Counter, masked: Counter) -> str:
     """Trả lời người dùng gõ đã che, hoặc chuỗi rỗng khi cả mục bị bỏ."""
     text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\r", "\n")
-    text = "".join(c for c in text if c in "\n\t" or unicodedata.category(c) not in ("Cc", "Cf"))
+    text = "".join(c for c in text if c in "\n\t" or unicodedata.category(c) not in ("Cc", "Cf", "Cs"))
     if COMMAND.match(text):
         dropped["command"] += 1
+        return ""
+    if len(text) > MAX_ENTRY_CHARS:
+        dropped["pasted"] += 1
         return ""
     if looks_secret(text):
         dropped["secret"] += 1
         return ""
-    typed = QUOTED_LINE.sub("", FENCE.sub(" ", PLACEHOLDER.sub(" ", text))).strip()
+    typed, parts = text, 0
+    for pattern in (PLACEHOLDER, FENCE, QUOTED_LINE):
+        typed, count = pattern.subn(" ", typed)
+        parts += count
+    typed = typed.strip()
     lines = [line for line in typed.split("\n") if line.strip()]
     if not typed or TRUNCATED.search(text) or len(lines) >= PASTE_LINES or len(typed) > PASTE_CHARS:
         dropped["pasted" if text.strip() else "empty"] += 1
         return ""
+    masked["pasted_parts"] += parts
     for reason, label, pattern in MASKS:
         typed, count = pattern.subn(label, typed)
         masked[reason] += count
@@ -192,7 +216,7 @@ def collect(host: str, first: date, last: date) -> tuple[dict, list[tuple[date, 
     report = {
         "file": "~/" + HOSTS[host], "status": "đã đọc", "entries_in_window": len(days),
         "first_day": min(days).isoformat() if days else None, "last_day": max(days).isoformat() if days else None,
-        "qualifying": len(kept), "dropped": dict(dropped), "masked": {k: v for k, v in masked.items() if v},
+        "pasted_parts_removed": masked.pop("pasted_parts", 0), "qualifying": len(kept), "dropped": dict(dropped), "masked": {k: v for k, v in masked.items() if v},
     }
     return report, kept
 

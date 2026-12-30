@@ -90,6 +90,42 @@ class PromptHistoryTest(unittest.TestCase):
         self.write("claude", self.enough() + extra)
         return self.read("claude-code")
 
+    def test_secrets_in_everyday_wording_are_dropped(self) -> None:
+        leaks = ["mật khẩu wifi là hunter2abc", "password của admin là Abc@12345", '{"password": "hunter2"}', "db_password=hunter2",
+                 "accessToken=abcdef", "OTP 482913", "mật khẩu mới là hoamai", "mk: hoamai99", "pass Abc@12345", "mk là hoamai",
+                 "mã xác nhận là 482913", "mã PIN thẻ 1234", "cvv 123", "khóa API là hoamai", "khoá API là hoamai",
+                 "API_KEY abcd1234efgh", "api key của openai: abcd", "clientSecret: abcd", "seed phrase: hoa mai cam",
+                 "mysql -phunter2", "đăng nhập bằng admin/Abc@12345", "key aB3dEfGhIjK/mNoPqRs7tUvWx+y9", "token mới abc123xyz"]
+        for leak in leaks:
+            with self.subTest(leak=leak):
+                code, report, raw = self.read_after([claude("LODAU " + leak + " " + PROSE.format("u"))])
+                self.assertEqual((code, report["hosts"]["claude-code"]["dropped"]), (0, {"secret": 1}))
+                self.assertNotIn("LODAU", raw)
+
+    def test_everyday_words_near_secrets_are_kept(self) -> None:
+        for text in ("test pass hết rồi", "từ khóa của bài này", "token đắt quá nên viết gọn lại", "giá 1.500.000.000 đồng",
+                     "ai cũng nói vậy.Ai cũng biết", "rồi.Me nói vậy"):
+            with self.subTest(text=text):
+                _, report, raw = self.read_after([claude(text + " " + PROSE.format("v"))])
+                self.assertIn(text, raw)
+
+    def test_paths_with_spaces_and_odd_forms_are_masked(self) -> None:
+        for path, tail in (("C:\\Users\\Fio Nguyen\\Desktop\\a.docx", "Nguyen"), ("/home/user/dự án/khách hàng A/hợp đồng.docx", "khách hàng"),
+                           ("“/Users/fio/My Docs/khách A”", "Docs"), ("%USERPROFILE%\\Desktop\\a", "Desktop"), ("0912–345–678", "345"),
+                           ("0912_345_678", "345"), ("0912/345/678", "345"), ("khachhang.shop", "khachhang"), ("localhost:3000/abc", "3000")):
+            with self.subTest(path=path):
+                _, _, raw = self.read_after([claude("xem " + path + " " + PROSE.format("w"))])
+                self.assertNotIn(tail, raw)
+
+    def test_lone_surrogate_and_newline_flood_are_harmless(self) -> None:
+        path = self.write("claude", self.enough() + [claude("\n" * 200000)])
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(claude("LE \ud83d " + PROSE.format("x"))) + "\n")
+        start = time.monotonic()
+        code, report, raw = self.read("claude-code")
+        self.assertEqual((code, report["qualifying_entries"]), (0, 36))
+        self.assertLess(time.monotonic() - start, 5)
+
     def test_codex_inline_pastes_are_dropped_or_cut(self) -> None:
         fenced = "```\nMAUCODE x\n```\n" + PROSE.format("m")
         lines = "\n".join(["DONGDAN một hai ba"] * 6) + "\n" + PROSE.format("n")
@@ -100,6 +136,7 @@ class PromptHistoryTest(unittest.TestCase):
         for marker in ("MAUCODE", "DONGDAN", "LOITRICH", "DAIQUA"):
             self.assertNotIn(marker, raw)
         self.assertEqual(report["hosts"]["codex"]["dropped"]["pasted"], 2)
+        self.assertEqual(report["hosts"]["codex"]["pasted_parts_removed"], 2)
         self.assertEqual(report["qualifying_entries"], 37)
 
     def test_masks_paths_urls_emails_phones_and_ids(self) -> None:

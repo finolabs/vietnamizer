@@ -53,7 +53,7 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 Rà soát bằng nghĩa, cách kết hợp từ và chức năng câu/đoạn, rồi tra nhóm có nghi vấn; luôn rà soát
 V20 (từ ghép bị viết thành từ đơn) trên văn xuôi ngoài nhánh chỉ rà soát T1–T6;
 không đọc đủ 57 pattern. Trước khi giữ một sửa lỗi phải đọc pattern
-liên quan và Không flag. Lỗi có thể thuộc nhiều nhóm thì đọc phần cần phân biệt;
+liên quan và Không flag. Lỗi thuộc nhiều nhóm thì đọc phần cần phân biệt;
 chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi nghĩa/quan hệ.
 
 | Nghi vấn | Catalog canonical |
@@ -62,7 +62,7 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V26 |
 | Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
 | Dấu câu, viết hoa, nhãn trang trí, emoji | `references/typography.md` — T1–T6, theo cổng trên |
-| Sáo ngữ, nhịp, xưng hô hoặc ngữ vực ở blog/chat/marketing; nhận xét kết lặp ý | `profiles/personal-blog/rules.md` — B1–B18 |
+| Sáo ngữ, nhịp, câu chặt vụn, câu cuối lặp ý hoặc chêm cụt, xưng hô, ngữ vực ở blog/chat/marketing | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
 V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
@@ -125,7 +125,7 @@ Chỉ nhận xét/đối chiếu khi được yêu cầu. Chỉ khi người dù
 ngắn phần đổi, không dán cả file. Không âm thầm đổi dữ kiện. Quy tắc có thể dựa trên tài liệu, quan sát
 có đối chiếu hoặc suy luận; không gọi suy luận hay ca phát triển là kiểm định chất lượng. Đánh giá xuất xứ
 chỉ khi được giao, dùng tài liệu nguồn được cung cấp, không tự nạp hồ sơ bảo trì cho mỗi bài.
-Chưa có hồ sơ giọng thì vẫn trả bài ngay. Chỉ kiểm sau khi đã trả bài. Kiểm sổ hồ sơ có tồn tại, không đọc,
+Chưa có hồ sơ giọng thì vẫn trả bài ngay. Chỉ kiểm sau khi đã trả bài. Kiểm sổ có tồn tại, không đọc,
 theo `references/voice-profile-reminder.md` mục 8; trên Chat xem bộ nhớ trong ngữ cảnh không có bản gọn và không có dòng tắt nhắc của Vietnamizer;
 host không kiểm được mà không đọc hay không bật hộp hỏi quyền thì bỏ qua. Không có thì có thể thêm đúng một dòng
 riêng, tối đa một lần mỗi phiên, kể cả với bài dán thường: “Muốn Vietnamizer viết theo giọng của bạn, hãy nói ‘học
