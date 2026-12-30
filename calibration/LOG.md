@@ -832,3 +832,15 @@ cho quy tắc chung, không cần thêm mẫu. Không đặt ngưỡng số lầ
 xưng hô, V18 xét chủ thể không rõ.
 **Quyết định:** thêm V26, chỉ sửa khi ngữ cảnh cho biết ai làm. Nguồn về từ xưng hô ở `docs/sources.md`; nguồn ấy
 không nghiên cứu lỗi của AI. PN01–PN09 là ca phát triển, không chứng minh cải thiện.
+
+## 2026-12-30 · câu bị chặt vụn (spec 043, B13)
+
+**Nguồn:** Fio nêu quan sát ngày 30/12/2026: văn bản do AI viết thường có câu quá ngắn, cụt lủn; khi biên tập có thể
+giảm số câu nếu nội dung vẫn trọn vẹn. Không kèm mẫu thật; cặp dưới đây là ví dụ giả lập, thể loại blog công việc.
+**Trước:** *“Nhóm đã thử quy trình mới. Quy trình chạy trong hai tuần. Kết quả khá tốt. Thời gian xử lý giảm. Lỗi nhập liệu vẫn còn.”*
+**Đối chiếu:** *“Nhóm đã thử quy trình mới trong hai tuần, kết quả khá tốt. Thời gian xử lý giảm nhưng lỗi nhập liệu vẫn còn.”*
+**Khác biệt:** từng câu đều đủ thành phần, nhưng một ý bị chia thành nhiều câu nên quan hệ giữa các câu bị mất.
+**Phân loại:** pattern bỏ sót. B13 chỉ mô tả nhịp đều, và mục Sửa còn khuyên “tách một ý ra thành câu cụt”, dễ tạo ra chính lỗi này.
+**Quyết định:** mở rộng B13, bỏ lời khuyên ấy, không thêm pattern. Điều kiện gộp là các câu cùng một ý hoặc quan hệ đã có trong
+bản gốc. Tỉ lệ 125% ban đầu không thành ngưỡng vì chưa được kiểm trên holdout và dễ dẫn tới thêm từ đệm.
+CS01–CS12 là ca phát triển, chưa chạy bằng model, không chứng minh cải thiện.

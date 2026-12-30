@@ -99,12 +99,12 @@ B5 chỉ xử lý khuôn song hành nâng giọng hoặc lặp ý. Nếu câu đ
 **Sửa:** thay bằng câu nói thẳng việc gì xảy ra.
 **Không flag:** **đây là false positive nguy hiểm nhất trong nhóm.** Rất nhiều cụm bốn âm tiết Hán-Việt là thuật ngữ chính sách có định nghĩa chính thức: *phát triển bền vững, an sinh xã hội, chuyển đổi số, cải cách hành chính, tăng trưởng xanh*. Không đụng vào chúng.
 
-### B13. Nhịp câu đều đặn bất thường
+### B13. Câu bị chặt vụn hoặc nhịp câu đều bất thường
 
-**Dấu hiệu:** nhiều câu liên tiếp có độ dài và cấu trúc gần như nhau, khiến đoạn văn đều nhịp dù nội dung đã chuyển ý. Đo theo âm tiết nếu cần so sánh, nhưng không dùng một con số cố định làm ngưỡng.
-**Vì sao:** một đoạn văn thường thay đổi nhịp theo độ nặng của từng ý. Khi câu nào cũng dài ngang nhau và cùng một kiểu, người đọc khó nhận ra chỗ cần dừng hoặc nhấn.
-**Sửa:** gộp hai câu ngắn thành một câu dài, tách một ý ra thành câu cụt. Sửa V12 và V13 thường tự phá nhịp đều, nên **làm cấu trúc trước, chỉnh nhịp sau**.
-**Không flag:** tác giả có nhịp câu đều ổn định trong mẫu văn; danh mục, hướng dẫn theo bước hoặc nội dung cần các mục song song để người đọc so sánh. Dấu hiệu này chỉ gợi chỗ cần đọc lại, không đủ để kết luận hay sửa riêng lẻ.
+**Dấu hiệu:** có hai dạng. *Câu bị chặt vụn:* nhiều câu ngắn liền nhau cùng nói về một đối tượng, hoặc có quan hệ nguyên nhân, đối lập, điều kiện hay trình tự đã rõ, nhưng mỗi câu chỉ mang một mẩu của cùng một ý và chủ ngữ cứ bị nhắc lại. *Nhịp đều:* nhiều câu liên tiếp có độ dài và cấu trúc gần như nhau dù nội dung đã chuyển ý. Không dùng một con số cố định làm ngưỡng cho cả hai dạng.
+**Vì sao:** khi một ý bị chặt thành nhiều câu, người đọc phải tự nối lại những quan hệ mà một câu đã nói được. Khi câu nào cũng dài ngang nhau và cùng một kiểu, người đọc khó nhận ra chỗ cần dừng hoặc nhấn. Theo quan sát của người duy trì (chưa đo), dạng chặt vụn hay gặp ở văn bản do AI viết.
+**Sửa:** với câu bị chặt vụn, gộp các câu cùng một ý, bỏ chủ ngữ lặp và chỉ dùng từ nối thể hiện quan hệ đã có trong bản gốc. *"Nhóm đã thử quy trình mới. Quy trình chạy trong hai tuần. Kết quả khá tốt. Thời gian xử lý giảm. Lỗi nhập liệu vẫn còn."* → *"Nhóm đã thử quy trình mới trong hai tuần, kết quả khá tốt. Thời gian xử lý giảm nhưng lỗi nhập liệu vẫn còn."* Câu dài ra là do gộp: giữ đủ mọi ý, con số, điều kiện và mức chắc chắn, không thêm ý, tính từ hay câu dẫn để kéo dài câu. Dừng gộp ở chỗ chuyển ý; không nối cả đoạn thành một chuỗi dấu phẩy hoặc *và, mà, nên*. Với nhịp đều, gộp hoặc tách ở chỗ chuyển ý, không cắt vụn một ý chỉ để tạo nhịp. Sửa V12 và V13 thường tự phá nhịp đều, nên **làm cấu trúc trước, chỉnh nhịp sau**.
+**Không flag:** câu chốt, câu nhấn hoặc câu chuyển ý được viết ngắn có chủ ý (*"Rất khó. Rất lâu. Nhưng vẫn muốn làm."*); tin nhắn, hoặc phần dùng card ưu tiên câu ngắn như `work-coordination`, `customer-reply`; tác giả có nhịp ngắn hoặc nhịp đều ổn định trong giọng mẫu; danh mục, hướng dẫn theo bước hoặc nội dung cần các mục song song để người đọc so sánh. Nếu gộp buộc phải đoán quan hệ, chẳng hạn tự thêm *vì* hay *nên*, thì để nguyên các câu. Bản nháp bị chặt vụn từ đầu đến cuối không tự là bằng chứng của giọng riêng. Câu ngắn hay nhịp đều chỉ gợi chỗ cần đọc lại; chỉ sửa khi chỉ ra được các câu cùng một ý hoặc chỗ chuyển ý bị che mất. Danh ngữ đứng riêng như một câu thuộc V14.
 
 ## Giọng và quan hệ
 

@@ -36,9 +36,10 @@ Kiến thức đúng nhưng ngoài nguồn không tự thuộc nhiệm vụ biê
 ## Rà câu, đoạn và toàn bài
 
 Đọc câu trong đoạn: từ lặp có đúng đối tượng/nghĩa không, điểm ngắt làm việc gì? Đọc đoạn trong bài:
-ý có nối tiếp, phần riêng nào mất khi gộp, đề mục có bao quát nội dung? Đọc toàn bài: mở/kết đúng mục đích,
+ý có nối tiếp, phần riêng nào mất khi gộp, đề mục có bao quát nội dung?
+Câu bị chặt vụn: đọc B13 `profiles/personal-blog/rules.md` rồi gộp. Đọc toàn bài: mở/kết đúng mục đích,
 giọng/quan hệ nhất quán, nhấn đúng chỗ, không san mọi câu cùng nhịp. Chỉ nêu ứng viên gộp cần tác giả quyết
 khi được giao rà soát/nhận xét, không chèn ghi chú vào bản chỉ yêu cầu trả bài cuối.
 
 Cuối cùng khôi phục/so byte và kiểm phần sửa sau review theo core. Chưa chứng minh tương đương nghĩa thì
-thu hẹp/hoàn nguyên, không chọn vì trôi chảy hơn. EW01–EW16 là ca phát triển chưa chạy pilot, không chứng minh cải thiện.
+thu hẹp/hoàn nguyên, không chọn vì trôi chảy hơn.

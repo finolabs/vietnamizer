@@ -35,6 +35,18 @@ def profile_route() -> str:
 
 
 class SkillContractTest(unittest.TestCase):
+    def test_b13_joins_choppy_sentences_without_a_numeric_target(self) -> None:
+        # Spec 043: join on a relation found in the source, never on a length ratio.
+        rules = read("profiles/personal-blog/rules.md")
+        b13 = rules.split("### B13.", 1)[1].split("## Giọng và quan hệ", 1)[0]
+        self.assertIn("quan hệ đã có trong bản gốc", b13)
+        self.assertIn("không thêm ý, tính từ hay câu dẫn", b13)
+        self.assertNotIn("tách một ý ra thành câu cụt", b13)
+        self.assertNotIn("%", b13)
+        for kept in ("câu chốt", "tin nhắn", "giọng mẫu", "`customer-reply`", "theo bước"):
+            self.assertIn(kept, b13.split("**Không flag:**", 1)[1])
+        self.assertIn("B13", read("references/writing-workflow.md"))
+
     def test_five_chot_headings_in_order(self) -> None:
         text = read("SKILL.md")
         section = text.split("## Năm chốt giữ mọi lúc", 1)[1].split("## Làm và kiểm lại", 1)[0]

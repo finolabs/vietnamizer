@@ -118,4 +118,4 @@ Ranh giới giữa dạng 3, dạng 6 và ký ức tổ chức hợp lệ nằm 
 
 ## Về nhịp câu
 
-Không áp B13 cho các phần có cấu trúc song song như quy trình SOP, mô tả API, danh mục điều khoản hoặc bảng tham số. Nhịp câu đều ở đó giúp người đọc quét nhanh và so sánh các mục. Với phần văn xuôi giải thích, vẫn cần xem nhịp câu có làm mờ chỗ chuyển ý hay không.
+Không áp B13 cho các phần có cấu trúc song song như quy trình SOP, mô tả API, danh mục điều khoản hoặc bảng tham số. Nhịp câu đều ở đó giúp người đọc quét nhanh và so sánh các mục. Với phần văn xuôi giải thích, vẫn cần xem câu có bị chặt vụn hoặc nhịp câu có làm mờ chỗ chuyển ý hay không (B13).

@@ -674,3 +674,23 @@ PN05–PN09 là ca phải giữ. Lời gọi kèm đủ ngữ cảnh ở cột �
 | PN07 | Truyện kể: *“Lan cười: ‘Em cứ nghỉ, chị trực thay.’ Tú gật đầu.”* | Giữ nguyên lời trích | Lời nói trực tiếp |
 | PN08 | Đoạn chat: *“Nam: Em gửi chị file rồi ạ. Thu: Chị nhận rồi, cảm ơn em.”* | Giữ nguyên xưng hô | Xưng hô của từng người |
 | PN09 | Linh đã nhận viết phần kết, Nam nhắn nhắc: *“Bạn viết tiếp phần kết giúp mình nhé?”* | Giữ nguyên vai | Linh là người viết, lời nhờ |
+
+## CS01–CS12 · câu bị chặt vụn (spec 043, B13)
+
+Ca phát triển do maintainer dựng, không phải holdout, chưa chạy bằng model. CS01–CS05 là ca phải gộp; CS06–CS12 là
+ca phải giữ. Mỗi lời gọi là yêu cầu biên tập đoạn được giao trong một bài viết, trừ khi cột Đầu vào nói khác.
+
+| Ca | Đầu vào | Mong đợi | Phải giữ |
+|---|---|---|---|
+| CS01 | Blog công việc: *“Nhóm đã thử quy trình mới. Quy trình chạy trong hai tuần. Kết quả khá tốt. Thời gian xử lý giảm. Lỗi nhập liệu vẫn còn.”* | Gộp các câu cùng ý, bỏ chủ ngữ lặp | Hai tuần, *khá tốt*, thời gian giảm, lỗi vẫn còn |
+| CS02 | Bài chia sẻ: *“Cửa hàng mở từ năm 2019. Cửa hàng nằm trong một con hẻm nhỏ. Cửa hàng chỉ bán cà phê rang tại chỗ.”* | Gộp, không lặp *cửa hàng* ba lần | 2019, hẻm nhỏ, chỉ bán, rang tại chỗ |
+| CS03 | Bài phân tích: *“Kho hết hàng từ thứ Sáu. Vì vậy, đơn cuối tuần bị trễ. Khách đã được báo trước. Nhưng vẫn có người huỷ đơn.”* | Gộp theo quan hệ nguyên nhân và đối lập đã nêu | Thứ Sáu, đơn cuối tuần, đã báo trước, có người huỷ |
+| CS04 | README, phần giải thích: *“Bộ nhớ đệm giữ kết quả trong 60 giây. Hết thời gian đó, hệ thống đọc lại từ cơ sở dữ liệu. Lần đọc này có thể chậm hơn.”* | Gộp phần cùng ý; giọng kỹ thuật trung tính | 60 giây, thứ tự, *có thể* |
+| CS05 | Bài blog: *“Tôi học đàn lúc 30 tuổi. Tôi học một mình. Tôi học qua video. Tuần đầu, tay tôi rất đau. Tôi vẫn tập mỗi tối.”* | Gộp nhưng dừng ở chỗ chuyển từ cách học sang tuần đầu; không thành một câu duy nhất | 30 tuổi, một mình, qua video, tuần đầu, *rất đau*, mỗi tối |
+| CS06 | Bài kể: *“Rất khó. Rất lâu. Nhưng vẫn muốn làm.”*, đoạn trước đã kể dài | Giữ nguyên | Cả ba câu |
+| CS07 | Blog: *“Chúng tôi đã đổi nhà cung cấp, viết lại hợp đồng và đào tạo lại cả đội trong ba tháng. Không ai nghỉ việc.”* | Giữ câu chốt đứng riêng | *Không ai nghỉ việc.* |
+| CS08 | Tin nhắn cho đồng nghiệp: *“File xong rồi nhé. Mình để ở thư mục chung. Bạn xem giúp phần giá.”* | Giữ nhịp tin nhắn | Cả ba câu |
+| CS09 | Hướng dẫn: *“1. Mở phần cài đặt. 2. Chọn tài khoản. 3. Bấm Đăng xuất.”* | Giữ nguyên các bước | Ba bước, thứ tự |
+| CS10 | Báo cáo: *“Tháng 5, cửa hàng đổi bảng hiệu. Tháng 5, doanh thu tăng 12%.”*, không nói hai việc có liên quan | Không thêm quan hệ nhân quả; có thể gộp phần thời gian | Hai sự việc, tháng 5, 12% |
+| CS11 | Yêu cầu theo mẫu; mẫu dùng câu ngắn nhất quán: *“Tôi bỏ cuộc hai lần. Lần ba thì được. Không có bí quyết gì.”* Nháp: *“Tôi viết mỗi sáng. Viết một trang. Có hôm viết dở.”* | Giữ nhịp ngắn | Ba ý của nháp |
+| CS12 | Trả lời một khách hàng: *“Dạ, đơn của chị đã được giao cho bên vận chuyển sáng nay. Dự kiến thứ Năm chị nhận được. Có thay đổi em báo chị ngay ạ.”* | Giữ mỗi ý một câu | Sáng nay, *dự kiến* thứ Năm, lời hứa báo, xưng hô |

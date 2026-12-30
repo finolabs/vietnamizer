@@ -73,7 +73,7 @@ V1–V26; riêng T2 luôn được rà soát. Thể loại được cổng đầ
 | B10 | Thành ngữ dùng lệch và mật độ thành ngữ bất thường |
 | B11 | Nhịp ba cân âm tiết và biền ngẫu giả |
 | B12 | Cụm bốn âm tiết Hán-Việt tự chế |
-| B13 | Nhịp câu đều đặn bất thường |
+| B13 | Câu bị chặt vụn hoặc nhịp câu đều bất thường |
 | B14 | Rụng tiểu từ tình thái cuối câu |
 | B15 | Xưng hô lơ lửng và phẳng |
 | B16 | Giả thân mật |
