@@ -4,6 +4,29 @@
 
 ## Lịch sử phiên bản
 
+### 0.16.8 (30/12/2026)
+
+- **Câu bị chặt vụn (B13).** Khi một ý bị cắt thành nhiều câu ngắn, skill gộp lại dựa trên quan hệ đã có trong bản gốc và
+  không thêm nội dung. Câu ngắn dùng để chốt hay nhấn mạnh, tin chat, danh sách bước và giọng mẫu vẫn được giữ. Không có
+  tỉ lệ độ dài nào phải đạt.
+- **Câu cuối thừa (B4).** Skill bắt thêm câu cụt cuối đoạn hoặc cuối tin chỉ nhắc lại điều vừa nói hay chêm một ý phụ. Câu chêm
+  có thông tin riêng được đưa về câu nó nói tới, không bị bỏ.
+- **Học giọng từ lịch sử chat với agent (spec 033).** Chỉ dùng được với Claude Code và Codex chạy trên máy, chỉ khi bạn
+  chọn và đồng ý. Skill đọc tối đa 30 ngày gần nhất và không lưu gì khi bạn chưa yêu cầu. Gói lần đầu có một script,
+  `scripts/read-prompt-history.py`, chạy trên máy bạn bằng Python 3: nó bỏ đoạn dán, lệnh và mục có dấu hiệu chứa mật khẩu
+  hay khóa, che đường dẫn, URL, email, số điện thoại và mã số, không gọi mạng và không ghi file. Bộ lọc dựa trên dấu hiệu nên
+  vẫn có thể sót; xem `PRIVACY.md`. Hồ sơ học từ nguồn này chỉ mô tả cách bạn chat với agent.
+- **Lời nhắc tạo hồ sơ giọng.** Trên Claude Code, lời nhắc một dòng trước đây không hiện vì được kiểm sau khi đã trả
+  bài. Nay skill kiểm ngay trước khi trả bài.
+
+Constitution lên 2.13.0 cho script đi cùng gói. Tổng số pattern vẫn là 57.
+
+Kiểm tra nhanh trên Claude Code, mỗi ca một lượt trên một model Opus và một model Sonnet, với dữ liệu giả lập
+(`docs/benchmarks.md`). Câu “Đơn giản vậy thôi.” ở cuối đoạn ngắn vẫn bị bỏ sót ở phần lớn lượt. Mức tối thiểu để học
+giọng từ lịch sử chat (30 tin và 1.500 chữ) là ngưỡng tạm, chưa hiệu chuẩn; chủ repo chấp nhận phát hành với ngưỡng này.
+Script chưa chạy trên lịch sử chat thật, và bản này chưa chạy thử trên Chat, Cowork, Codex hay Antigravity. Khi nâng cấp, bạn
+không cần làm gì với hồ sơ và sổ đang có.
+
 ### 0.16.7 (15/12/2026)
 
 Bản vá cho kho hồ sơ giọng trên Google Drive của 0.16.6, sửa các trường hợp biên mà quy tắc cũ xử lý chưa đúng:
@@ -235,6 +258,7 @@ cách chuyển nằm trong [hướng dẫn cài](installation.md#codex-plugin). 
 
 Mô tả hiển thị của plugin dùng chung một câu tiếng Việt ở cả ba manifest và catalog, kèm bộ từ khóa thống nhất.
 
+- **0.16.8** — B13 gộp câu cùng ý bị chặt vụn; B4 bắt câu cuối đoạn chỉ lặp ý hoặc chêm cụt; học giọng cá nhân từ lịch sử chat của Claude Code và Codex trên máy khi người dùng đồng ý, với một script lọc đi cùng gói; lời nhắc tạo hồ sơ giọng hiện đúng trên Claude Code. Ngưỡng mẫu chưa hiệu chuẩn, chưa chạy trên lịch sử chat thật. Constitution lên 2.13.0. Giữ 57 pattern.
 - **0.16.7** — Sửa các trường hợp biên của kho Google Drive: “theo giọng của tôi” trên Chat khi không có bản gọn lẫn công cụ đọc Drive, thay sổ `registry.json` không dùng được, và đọc lại file vừa ghi ở nơi người khác sửa được. Chưa chạy thử trên host thật. Giữ 57 pattern.
 - **0.16.6** — Google Drive thành một kho ngang các kho khác trên host có công cụ tạo và đọc file của Drive. Hồ sơ nằm trong thư mục chuẩn và đã có dòng trong sổ `registry.json` thì host khác đọc được Drive của cùng tài khoản tìm được theo tên. Chưa chạy thử trên Chat, Claude Science và Cowork. Constitution lên 2.12.0. Giữ 57 pattern.
 - **0.16.5** — B18 mới bắt nhận xét nêu số mục, số trang mà người đọc không cần; B4 bắt câu kết chỉ nhắc lại nhận định; V26 mới sửa lỗi gán nhầm vai khi ngữ cảnh cho biết ai nói với ai và ai làm. Lên 57 pattern.
