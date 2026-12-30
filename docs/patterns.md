@@ -34,13 +34,13 @@ Core chỉ điều phối, không chứa lại 57 định nghĩa. V1–V8,V20 �
 | V16 | Câu bị động dịch sát "được / bị ... bởi" | *được hoàn thành bởi phòng kế toán* → *phòng kế toán hoàn thành* khi tác nhân là trọng tâm |
 | V17 | Dùng cụm dài thay cho "là" hoặc "có" | *đóng vai trò là trung tâm* → *là trung tâm* nếu không cần nhấn chức năng |
 | V18 | Câu lồng nhiều tầng, "mà" và "điều này" không rõ | Tách câu nhưng giữ nguyên chủ thể và quan hệ nhân quả |
-| V19 | Chêm tiếng Anh hoặc từ nghề không hợp người đọc hoặc lĩnh vực | Giữ thuật ngữ theo cách dùng thật của cộng đồng, không tự thêm hoặc xoá đồng loạt |
+| V19 | Chêm tiếng Anh hoặc từ nghề không hợp người đọc hoặc lĩnh vực | Giữ thuật ngữ theo cách dùng thật của cộng đồng, không tự thêm hoặc xoá đồng loạt; thay tên tắt tự đặt bằng cách gọi trong nguồn |
 | V20 | Từ hoặc cụm từ bị thiếu một tiếng | *đọc lên thấy hụt* → *đọc lên thấy **hụt hẫng*** khi đúng với ý câu |
 | V21 | Tàn dư lượt hội thoại của trợ lý | *Chắc chắn rồi! Dưới đây là ba bước...* → *Ba bước triển khai...* |
 | V22 | Rào trước về nguồn rồi đưa phỏng đoán | *Không có thông tin công bố. Nhiều khả năng công ty bắt đầu từ đầu những năm 2000.* → giữ điều nguồn nói, bỏ phần đoán |
 | V23 | Phản biện một ý không có đối tượng | Bỏ vỏ *không ai phủ nhận...* khi mạch văn không có ý nào cần phản biện |
 | V24 | Chồng từ chỉ khả năng cùng chức năng | *có khả năng có thể* → giữ một mức khả năng; không đụng các từ có phạm vi nghĩa khác nhau |
-| V25 | Làm mơ hồ quan hệ đã có trong nguồn | Khôi phục *phụ thuộc ở runtime* thay vì *có quan hệ* khi nguồn trong phạm vi đã nêu rõ |
+| V25 | Làm mơ hồ quan hệ đã có trong nguồn | Khôi phục *phụ thuộc ở runtime* thay vì *có quan hệ* khi nguồn trong phạm vi đã nêu rõ; lấy lại chủ thể, lý do bị rút mất |
 | V26 | Đảo vai người nói và người nghe | Ngỏ ý tự làm mà viết *Bạn đặt phòng họp luôn nhé?* → *Mình đặt phòng họp luôn nhé?* khi ngữ cảnh cho biết ai làm |
 
 ### Typography (T1–T6)

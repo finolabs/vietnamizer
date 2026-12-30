@@ -37,6 +37,7 @@ năng được chia theo phần, không ép chung một giọng.
 | [`public-expertise`](../profiles/personal-blog/styles/public-expertise.md) | LinkedIn, bài quan điểm hoặc chia sẻ chuyên môn | `personal-blog` |
 | [`persuasive-marketing`](../profiles/personal-blog/styles/persuasive-marketing.md) | Nội dung giới thiệu có mục tiêu và CTA thật | `personal-blog` |
 | [`customer-reply`](../profiles/personal-blog/styles/customer-reply.md) | Thư, tin nhắn trả lời đúng một khách hàng: khiếu nại, báo giá, giao trễ | `personal-blog` |
+| [`review-comment`](../profiles/personal-blog/styles/review-comment.md) | Lời nhận xét, góp ý về bài dự thi, báo cáo, đề án | `personal-blog` |
 | [`technical-guide`](../profiles/enterprise-technical/styles/technical-guide.md) | README, văn xuôi API và hướng dẫn xử lý lỗi | `enterprise-technical` |
 | [`business-operations`](../profiles/enterprise-technical/styles/business-operations.md) | SOP, báo cáo, biên bản và bàn giao | `enterprise-technical` |
 | [`academic-analysis`](../profiles/enterprise-technical/styles/academic-analysis.md) | Giáo trình, đề án và nghiên cứu | `enterprise-technical` |

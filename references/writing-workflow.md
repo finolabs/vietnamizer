@@ -2,7 +2,6 @@
 
 Chỉ đọc cho toàn bài/phần có tổ chức nội dung hoặc viết từ brief/outline. Sửa một câu đã rõ phạm vi
 đi tuyến sửa nhỏ của core. Core sở hữu năm chốt, vùng bảo toàn và quyền đổi giọng; workflow không thêm quyền.
-Không cần tạo file outline hoặc gọi thêm model.
 
 ## Tách ý và chọn cách viết
 
@@ -25,20 +24,20 @@ thành đoạn đều nhau hoặc tự thêm hook, đối lập, ví dụ, CTA. 
 
 ## Khai triển và đối chiếu
 
-Viết từ ý theo cách triển khai đã chọn. Rà soát kết hợp từ, nghĩa câu, liên kết đoạn và giọng; có nghi vấn mới
+Viết từ ý theo cách triển khai đã chọn. Bản rút gọn bị chê thì viết lại từ nguồn đầy đủ nhất, giữ chỗ người dùng đã sửa hoặc chốt. Rà soát kết hợp từ, nghĩa câu, liên kết đoạn và giọng; có nghi vấn mới
 tra catalog core chỉ đúng nhóm. Sửa lỗi cần pattern và Không flag; theo mẫu cần căn cứ mẫu đúng phạm vi,
-không bịa lỗi để hợp thức hóa chuyển giọng. Lượng sửa/tỉ lệ dài ngắn không chứng minh chất lượng.
+không bịa lỗi để hợp thức hóa chuyển giọng.
 
 Đối chiếu hai chiều theo core với nguồn đầy đủ, cả ý rơi từ bước tách ý. Kiểm hàm ý của đề mục/danh sách.
 Không biến khuyến nghị thành lệnh, tập hợp thành quy trình, điều kiện thành nguyên nhân đã xác nhận.
-Kiến thức đúng nhưng ngoài nguồn không tự thuộc nhiệm vụ biên tập hoặc khai triển brief.
 
 ## Rà câu, đoạn và toàn bài
 
 Đọc câu trong đoạn: từ lặp có đúng đối tượng/nghĩa không, điểm ngắt làm việc gì? Đọc đoạn trong bài:
 ý có nối tiếp, phần riêng nào mất khi gộp, đề mục có bao quát nội dung?
 Câu bị chặt vụn: đọc B13 `profiles/personal-blog/rules.md` rồi gộp. Đọc toàn bài: mở/kết đúng mục đích,
-giọng/quan hệ nhất quán, nhấn đúng chỗ, không san mọi câu cùng nhịp. Chỉ nêu ứng viên gộp cần tác giả quyết
+giọng/quan hệ nhất quán, nhấn đúng chỗ, không san mọi câu cùng nhịp.
+Nhiều mục cùng loại: đọc các câu mở, rồi các câu kết cạnh nhau; lặp khuôn (trừ mẫu bắt buộc, mục cần so sánh) thì đổi điểm vào, giữ đủ ý. Chỉ nêu ứng viên gộp cần tác giả quyết
 khi được giao rà soát/nhận xét, không chèn ghi chú vào bản chỉ yêu cầu trả bài cuối.
 
 Cuối cùng khôi phục/so byte và kiểm phần sửa sau review theo core. Chưa chứng minh tương đương nghĩa thì

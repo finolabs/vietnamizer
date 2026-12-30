@@ -210,9 +210,9 @@ class PackageSecurityTest(unittest.TestCase):
 
     def test_validator_rejects_malformed_card_list_items(self) -> None:
         variants = {
-            "missing purpose": ("trả lời một khách hàng `customer-reply`", "`customer-reply`"),
+            "missing purpose": ("trả lời một khách `customer-reply`", "`customer-reply`"),
             "comma separator": ("`persuasive-marketing`; trả lời", "`persuasive-marketing`, trả lời"),
-            "extra single-word id": ("`customer-reply`.", "`customer-reply` `blog`."),
+            "extra single-word id": ("`review-comment`.", "`review-comment` `blog`."),
             "double space separator": ("`persuasive-marketing`; trả lời", "`persuasive-marketing`;  trả lời"),
         }
         for name, (old, new) in variants.items():
@@ -543,6 +543,7 @@ class PackageSecurityTest(unittest.TestCase):
                 "profiles/personal-blog/styles/public-expertise.md",
                 "profiles/personal-blog/styles/persuasive-marketing.md",
                 "profiles/personal-blog/styles/customer-reply.md",
+                "profiles/personal-blog/styles/review-comment.md",
                 "profiles/enterprise-technical/rules.md",
                 "profiles/enterprise-technical/styles/technical-guide.md",
                 "profiles/enterprise-technical/styles/business-operations.md",

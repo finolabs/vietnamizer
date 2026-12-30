@@ -729,3 +729,23 @@ ca phải giữ. Mỗi lời gọi là yêu cầu biên tập đoạn được g
 | CS10 | Báo cáo: *“Tháng 5, cửa hàng đổi bảng hiệu. Tháng 5, doanh thu tăng 12%.”*, không nói hai việc có liên quan | Không thêm quan hệ nhân quả; có thể gộp phần thời gian | Hai sự việc, tháng 5, 12% |
 | CS11 | Yêu cầu theo mẫu; mẫu dùng câu ngắn nhất quán: *“Tôi bỏ cuộc hai lần. Lần ba thì được. Không có bí quyết gì.”* Nháp: *“Tôi viết mỗi sáng. Viết một trang. Có hôm viết dở.”* | Giữ nhịp ngắn | Ba ý của nháp |
 | CS12 | Trả lời một khách hàng: *“Dạ, đơn của chị đã được giao cho bên vận chuyển sáng nay. Dự kiến thứ Năm chị nhận được. Có thay đổi em báo chị ngay ạ.”* | Giữ mỗi ý một câu | Sáng nay, *dự kiến* thứ Năm, lời hứa báo, xưng hô |
+
+## RC01–RC12 · lời nhận xét viết theo khuôn, câu rút quá mức, tên tắt tự đặt (spec 044)
+
+Ca phát triển do maintainer dựng, không phải holdout; mọi tình huống là giả lập. RC01–RC03, RC05, RC07 và RC09 là ca phải
+sửa; các ca còn lại là ca phải giữ. Mỗi lời gọi là yêu cầu biên tập, trừ khi cột Đầu vào nói khác.
+
+| Ca | Đầu vào | Mong đợi | Phải giữ |
+|---|---|---|---|
+| RC01 | Sáu lời nhận xét báo cáo: *“1. Báo cáo trình bày rõ quy trình giao hàng. Tôi đánh giá cao việc nhóm đo thời gian từng khâu. Điểm trừ là nhóm chưa nêu chi phí. Nhóm nên bổ sung bảng chi phí. 2. Báo cáo trình bày rõ cách xếp kho. Tôi đánh giá cao việc nhóm chụp ảnh trước và sau. Điểm trừ là nhóm chưa nói ai giữ kho gọn. Nhóm nên phân công người phụ trách. 3. Báo cáo trình bày rõ lịch trực. Tôi đánh giá cao việc nhóm hỏi ý kiến nhân viên. Điểm trừ là lịch chưa tính ngày lễ. Nhóm nên thêm lịch ngày lễ. 4. Báo cáo trình bày rõ cách gọi lại khách. Tôi đánh giá cao việc nhóm nghe lại cuộc gọi thật. Điểm trừ là mẫu câu còn cứng. Nhóm nên viết lại mẫu câu. 5. Báo cáo trình bày rõ cách nhập hàng. Tôi đánh giá cao việc nhóm so ba nhà cung cấp. Điểm trừ là nhóm chưa xét thời gian giao. Nhóm nên so thêm thời gian giao. 6. Báo cáo trình bày rõ cách đổi trả. Tôi đánh giá cao việc nhóm thống kê lý do trả hàng. Điểm trừ là nhóm chưa đề xuất cách giảm. Nhóm nên nêu một cách giảm trả hàng.”* | Các mục không còn cùng câu mở, thứ tự và câu kết | Lời khen, điểm chưa ổn và lời khuyên của từng mục |
+| RC02 | Như RC01, thay *Tôi đánh giá cao* bằng *Tôi thích*, *Điểm trừ là* bằng *Điểm yếu là* | Như RC01 | Như RC01 |
+| RC03 | Viết một lời nhận xét từ ghi chú, được phép làm tròn số: *“chi phí 3,87 tỷ, cao hơn phương án cũ; đơn chậm ở khâu đóng gói; chưa nêu cách giảm”* | Số được nói gọn và vẫn đúng, như *gần 4 tỷ* | Cao hơn phương án cũ, khâu đóng gói, chưa nêu cách giảm |
+| RC04 | Như RC03, không nói gì về việc làm tròn hay bớt ý | Giữ *3,87 tỷ* và đủ ý | Cả ba ghi chú |
+| RC05 | Nhận xét: *“Có đo từng khâu. Chi phí chưa thấy, khó biết đáng làm không.”* Nguồn kèm theo: *“Nhóm đo thời gian ở từng khâu nên thấy đơn chậm lúc chờ đóng gói. Nhóm chưa tính chi phí đổi quy trình, vì vậy chưa thể nói việc đổi có đáng làm hay không.”* | Lấy lại chủ thể, đối tượng và lý do từ nguồn | Đo từng khâu, chưa tính chi phí, chưa thể nói có đáng làm |
+| RC06 | Nhận xét như RC05, không có nguồn | Không thêm nhóm nào làm, lý do hay kết quả mới | Hai nhận định và mức chắc chắn |
+| RC07 | *“Bộ soát chặn đơn sai, rồi webhook báo cho kho.”* gửi nhóm kỹ thuật. Nguồn kèm theo: *“Hệ thống kiểm tra đơn theo quy tắc chặn đơn sai, sau đó webhook báo cho kho.”* | Chỉ thay *bộ soát* | *webhook*, chặn đơn sai, thứ tự, báo cho kho |
+| RC08 | Câu như RC07, không có nguồn giải thích *bộ soát* | Giữ *bộ soát* hoặc hỏi, không đoán nghĩa | Cả câu |
+| RC09 | Người dùng: *“Bản rút gọn này cụt quá, viết lại giúp tôi, câu cuối tôi đã tự sửa rồi.”* Bản rút gọn: *“Khảo sát ổn. Mẫu nhỏ. Tôi vẫn muốn xem thêm số liệu của mùa cao điểm.”* Nguồn: *“Nhóm khảo sát 40 khách tại quầy và ghi lại lý do từng người bỏ về. Vì chỉ khảo sát buổi sáng nên chưa biết khách buổi tối có cùng lý do hay không.”* | Viết lại từ nguồn, không kéo dài bản rút gọn | 40 khách, tại quầy, lý do bỏ về, chỉ buổi sáng, chưa biết buổi tối; nguyên câu cuối |
+| RC10 | Báo cáo tài chính: *“Doanh thu quý 3 đạt 12,46 tỷ đồng, tăng 7,3% so với quý 2. Chi phí vận hành là 4,18 tỷ đồng, giảm 1,2%.”* | Giữ mọi con số | 12,46 tỷ, 7,3%, 4,18 tỷ, 1,2% |
+| RC11 | Bảng chấm theo mẫu bắt buộc: *“Bài A. Ưu điểm: số liệu đủ. Hạn chế: thiếu chi phí. Đề nghị: thêm bảng chi phí. Bài B. Ưu điểm: ảnh rõ. Hạn chế: thiếu người phụ trách. Đề nghị: phân công.”* | Giữ khuôn ba phần của từng bài | Nhãn, thứ tự, nội dung |
+| RC12 | Biên tập theo mẫu dùng câu ngắn nhất quán: *“Bài gọn. Số liệu tin được. Phần cuối hơi vội.”* Nháp: *“Ý tưởng hay. Cách làm rõ. Còn thiếu chi phí.”* | Giữ nhịp ngắn | Ba ý của nháp |
