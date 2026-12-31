@@ -4,6 +4,26 @@
 
 ## Lịch sử phiên bản
 
+### 0.16.9 (31/12/2026)
+
+- **Card cho lời nhận xét, góp ý bài làm (spec 044).** `review-comment` dùng cho nhận xét viết thành văn về bài dự thi, báo
+  cáo hay đề án: vào bằng điều đáng để ý nhất, đặt lời khuyên cạnh vấn đề. Skill chỉ bớt ý hoặc làm tròn số khi bạn cho phép.
+- **Khuôn lặp giữa nhiều mục.** Khi giao nhiều mục cùng loại, skill đọc các câu mở, rồi các câu kết cạnh nhau để tìm khuôn
+  lặp. Mẫu bắt buộc và các mục cần so sánh vẫn giữ nguyên.
+- **Viết lại từ nguồn đầy đủ.** Khi bạn chê bản rút gọn, skill quay về nguồn đầy đủ nhất và giữ chỗ bạn đã sửa hoặc chốt.
+- **Câu bị rút quá mức (V25).** Skill lấy lại chủ thể, đối tượng, lý do hoặc hệ quả mà nguồn có nêu. Không có nguồn thì không
+  tự điền.
+- **Tên tắt tự đặt (V19).** Tên gọi nảy ra khi rút gọn, không có trong nguồn và ngành cũng không dùng, được thay bằng cách
+  gọi trong nguồn. Nguồn không cho biết nghĩa thì giữ nguyên và hỏi.
+
+Không có danh sách từ cấm hay ngưỡng độ dài câu. Tổng số pattern vẫn là 57, số style card lên mười hai.
+
+Kiểm tra nhanh trên Claude Code với một model Opus và một model Sonnet, dữ liệu giả lập (`docs/benchmarks.md`). Khi sửa một
+loạt nhận xét có sẵn, khuôn lặp mới giảm một phần: ở lượt chạy cuối, Opus đạt một trong hai ca, Sonnet không đạt ca nào. Một
+lượt Opus tự thêm chủ ngữ “Bài” khi không có nguồn. Khi viết từ ghi chú, số mục và số trang không còn lọt vào lời nhận xét ở
+cả bốn lượt chạy lại. Bản này chưa chạy thử trên loạt dài, thể loại khác, Chat, Cowork, Codex hay Antigravity. Khi nâng cấp,
+bạn không cần làm gì với hồ sơ và sổ đang có.
+
 ### 0.16.8 (30/12/2026)
 
 - **Câu bị chặt vụn (B13).** Khi một ý bị cắt thành nhiều câu ngắn, skill gộp lại dựa trên quan hệ đã có trong bản gốc và
@@ -258,6 +278,7 @@ cách chuyển nằm trong [hướng dẫn cài](installation.md#codex-plugin). 
 
 Mô tả hiển thị của plugin dùng chung một câu tiếng Việt ở cả ba manifest và catalog, kèm bộ từ khóa thống nhất.
 
+- **0.16.9** — Card `review-comment` cho lời nhận xét, góp ý bài làm; đọc cả loạt mục cạnh nhau để tìm khuôn lặp; viết lại từ nguồn đầy đủ khi bản rút gọn bị chê; V25 lấy lại ý bị rút mất, V19 thay tên tắt tự đặt. Khuôn lặp trong loạt có sẵn mới giảm một phần. Giữ 57 pattern.
 - **0.16.8** — B13 gộp câu cùng ý bị chặt vụn; B4 bắt câu cuối đoạn chỉ lặp ý hoặc chêm cụt; học giọng cá nhân từ lịch sử chat của Claude Code và Codex trên máy khi người dùng đồng ý, với một script lọc đi cùng gói; lời nhắc tạo hồ sơ giọng hiện đúng trên Claude Code. Ngưỡng mẫu chưa hiệu chuẩn, chưa chạy trên lịch sử chat thật. Constitution lên 2.13.0. Giữ 57 pattern.
 - **0.16.7** — Sửa các trường hợp biên của kho Google Drive: “theo giọng của tôi” trên Chat khi không có bản gọn lẫn công cụ đọc Drive, thay sổ `registry.json` không dùng được, và đọc lại file vừa ghi ở nơi người khác sửa được. Chưa chạy thử trên host thật. Giữ 57 pattern.
 - **0.16.6** — Google Drive thành một kho ngang các kho khác trên host có công cụ tạo và đọc file của Drive. Hồ sơ nằm trong thư mục chuẩn và đã có dòng trong sổ `registry.json` thì host khác đọc được Drive của cùng tài khoản tìm được theo tên. Chưa chạy thử trên Chat, Claude Science và Cowork. Constitution lên 2.12.0. Giữ 57 pattern.
