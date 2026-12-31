@@ -12,8 +12,7 @@ metadata:
 
 # Vietnamizer
 
-Viết từ ý được giao hoặc biên tập phần được giao, giữ nghĩa và đúng giọng. Core này sở hữu
-phạm vi, thứ tự đọc và các chốt; catalog được trỏ bên dưới sở hữu duy nhất nội dung pattern.
+Core này sở hữu phạm vi, thứ tự đọc và các chốt; catalog được trỏ bên dưới sở hữu duy nhất nội dung pattern.
 Không suy tác giả AI từ văn phong hoặc kết quả rà lỗi.
 
 ## Trước khi làm
@@ -59,8 +58,8 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Nghi vấn | Catalog canonical |
 |---|---|
 | Thiếu hư từ, bổ ngữ, loại từ, tiếng trong từ; dấu thời gian, câu hỏi | `references/missing-words.md` — V1–V8,V20 |
-| Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái hoặc quan hệ mờ | `references/sentence-structure.md` — V9–V18,V24–V26 |
-| Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
+| Câu hoặc cụm động từ dịch sát, trạng ngữ/quy chiếu, đảo vai xưng hô, lặp khuôn, danh hóa/bị động, lượng tình thái, quan hệ mờ/mất | `references/sentence-structure.md` — V9–V18,V24–V26 |
+| Chêm tiếng Anh hoặc từ nghề dễ hiểu sai, tên tắt tự đặt, lời trợ lý, phỏng đoán thiếu nguồn, phản biện không có đối tượng | `references/terms-and-lead-ins.md` — V19,V21–V23 |
 | Dấu câu, viết hoa, nhãn trang trí, emoji | `references/typography.md` — T1–T6, theo cổng trên |
 | Sáo ngữ, nhịp, câu chặt vụn, câu cuối lặp ý hoặc chêm cụt, xưng hô, ngữ vực ở blog/chat/marketing | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
@@ -74,7 +73,7 @@ nói đã gỡ context. Không có công cụ thì dùng phần được cấp, 
 ## Chọn card khi làm bài
 
 Mục đích/người đọc đã rõ → card, đọc `profiles/<họ>/styles/<card>.md`:
-- `personal-blog`: kể trải nghiệm/blog cá nhân `personal-narrative`; chat/phối hợp công việc `work-coordination`; bài chuyên môn, LinkedIn cá nhân `public-expertise`; marketing thuyết phục `persuasive-marketing`; trả lời một khách hàng `customer-reply`.
+- `personal-blog`: kể trải nghiệm/blog cá nhân `personal-narrative`; chat/phối hợp công việc `work-coordination`; bài chuyên môn, LinkedIn cá nhân `public-expertise`; marketing `persuasive-marketing`; trả lời một khách `customer-reply`; góp ý bài làm `review-comment`.
 - `enterprise-technical`: README/API/hướng dẫn tra cứu `technical-guide`; SOP/báo cáo/biên bản/vận hành `business-operations`; giáo trình/đề án/nghiên cứu `academic-analysis`; thông báo/thư gửi nhân viên `internal-announcement`; PRD/spec/ADR/tiêu chí nghiệm thu `product-requirements`; tin/thông cáo báo chí `news-report`.
 
 Chọn tối đa một card tương thích mỗi phần. Chỉ đọc `references/style-resolution.md` khi

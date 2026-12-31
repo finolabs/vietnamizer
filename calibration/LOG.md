@@ -855,3 +855,19 @@ hoặc chêm một ý phụ. Không kèm mẫu thật; cặp dưới đây là v
 **Phân loại:** pattern bỏ sót. B4 đã xét câu cuối nhắc lại, nhưng chỉ trong lời nhận xét.
 **Quyết định:** mở rộng B4 sang cuối đoạn và cuối tin, không thêm pattern. Câu chêm có thông tin riêng thì đưa về câu nó nói
 tới, không bỏ. Câu chốt có ý mới, thái độ hoặc nhấn mạnh thì giữ. CK01–CK08 là ca phát triển, không chứng minh cải thiện.
+
+## 2026-12-30 · lời nhận xét viết theo một khuôn, câu rút quá mức và tên tắt tự đặt (spec 044)
+
+**Nguồn:** một loạt 60 lời nhận xét bài làm do agent viết, chủ repo bác bốn bản và nhận bản thứ năm. Lời nhận xét thật nói về
+bài của người khác nên không đưa vào repo; các cặp dưới đây là ví dụ giả lập cùng dạng.
+**Trước (V25):** *“Tiền xe chưa thấy, khó nói.”*
+**Đối chiếu:** *“Nhóm chưa tính tiền thuê xe nên chưa biết giao buổi tối có lãi hay không.”*
+**Trước (V19):** *“Bộ soát chặn đơn sai.”*
+**Đối chiếu:** *“Hệ thống kiểm tra đơn theo quy tắc chặn các đơn sai.”*
+**Khác biệt:** sửa một dấu hiệu thì lỗi hiện ra ở dạng khác. Từng mục đọc riêng không có lỗi, nhưng đặt cạnh nhau thì cùng một
+khuôn khen, chê, khuyên; rút ngắn thì câu mất chủ thể hoặc lý do; tên tắt mới được dùng như thể người đọc đã biết.
+**Phân loại:** V19 và V25 bỏ sót. Khuôn lặp giữa các mục là hiện tượng mới, mới thấy ở một loạt bài nên chưa thành pattern.
+**Quyết định:** mở rộng V19, V25; thêm card `review-comment`; thêm vào workflow bước đọc cạnh nhau các câu mở, câu kết và việc viết
+lại từ nguồn đầy đủ. Chỉ bớt ý hoặc làm tròn số khi người dùng cho phép, vì chốt 2 và 3 giữ mọi ý và lượng. Bản đầu của loạt
+bài có câu dài mà vẫn theo khuôn, nên không đặt ngưỡng độ dài. Bằng chứng chỉ có một thể loại và một người đọc. RC01–RC12 là
+ca phát triển; lượt chạy ngày 30/12/2026 (`docs/benchmarks.md`) cho thấy khuôn lặp mới giảm một phần.

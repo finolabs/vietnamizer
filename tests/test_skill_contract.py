@@ -47,6 +47,30 @@ class SkillContractTest(unittest.TestCase):
             self.assertIn(kept, b13.split("**Không flag:**", 1)[1])
         self.assertIn("B13", read("references/writing-workflow.md"))
 
+    def test_spec_044_reviews_batches_and_lost_relations(self) -> None:
+        # Spec 044: no banned words, no length target, nothing dropped or invented without a say-so.
+        workflow = read("references/writing-workflow.md")
+        self.assertIn("đọc các câu mở, rồi các câu kết cạnh nhau", workflow)
+        self.assertIn("trừ mẫu bắt buộc, mục cần so sánh", workflow)
+        self.assertIn("viết lại từ nguồn đầy đủ nhất, giữ chỗ người dùng đã sửa hoặc chốt", workflow)
+        v25 = read("references/sentence-structure.md").split("### V25.", 1)[1].split("### V26.", 1)[0]
+        self.assertIn("bỏ hẳn chủ thể, đối tượng, lý do hoặc hệ quả mà nguồn có nêu", v25)
+        for kept in ("không có nguồn trong phạm vi để đối chiếu", "Bản tóm tắt", "tự xác định được"):
+            self.assertIn(kept, v25.split("**Không flag:**", 1)[1])
+        v19 = read("references/terms-and-lead-ins.md").split("### V19.", 1)[1].split("### V21.", 1)[0]
+        self.assertIn("tên tắt đặt ra khi rút gọn", v19)
+        self.assertIn("giữ nguyên và hỏi", v19)
+        card = raw("profiles/personal-blog/styles/review-comment.md")
+        self.assertLessEqual(len(card.encode("utf-8")), 1500)
+        self.assertIn("chỉ bớt ý hoặc làm tròn số khi người dùng cho phép", card)
+        for item in ("lời khen", "lời khuyên", "cảm xúc", "trải nghiệm"):
+            self.assertIn(item, card_field(card, "Không tự thêm"))
+        cases = raw("calibration/test-cases.md")
+        for number in range(1, 13):
+            self.assertRegex(cases, rf"(?m)^\| RC{number:02d} \|")
+        for text in (v25, v19, card):
+            self.assertNotRegex(text, r"\d+ ?(%|tiếng mỗi câu)")
+
     def test_b4_covers_a_closing_sentence_that_repeats(self) -> None:
         b4 = read("profiles/personal-blog/rules.md").split("### B4.", 1)[1].split("### B5.", 1)[0]
         self.assertIn("ở cuối đoạn hoặc cuối tin", b4)
@@ -867,11 +891,11 @@ class SkillContractTest(unittest.TestCase):
         self.assertIn("PR01–PR26", cases)
 
 
-# Spec 040: eleven style cards, listed in SKILL.md as one item per family.
+# Spec 040 and 044: twelve style cards, listed in SKILL.md as one item per family.
 CARD_FAMILIES = {
     "personal-blog": [
         "personal-narrative", "work-coordination", "public-expertise",
-        "persuasive-marketing", "customer-reply",
+        "persuasive-marketing", "customer-reply", "review-comment",
     ],
     "enterprise-technical": [
         "technical-guide", "business-operations", "academic-analysis",

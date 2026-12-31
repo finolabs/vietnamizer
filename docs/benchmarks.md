@@ -368,6 +368,35 @@ giúp ca mơ hồ (sai 5/6) nên đã bỏ; quy tắc giữ nguyên.
 **Chưa chạy:** CH06; PR15, PR21, PR23–PR26; BP01, BP06, BP11, BP14, BP18, BP19, BP25, BP27, BP28; các host Chat, Cowork, Codex,
 Antigravity; trình duyệt thật và lịch sử chat thật. BP07, BP08, BP13, BP21, BP26 mới chạy một trong các lượt của ca.
 
+## Spec 044: lời nhận xét viết theo khuôn, câu rút quá mức, tên tắt tự đặt (30/12/2026)
+
+Đây là kiểm tra nhanh, không phải tỉ lệ đã đo: mỗi ca chạy một lượt trên một model Opus và một model Sonnet đang phát hành,
+qua Claude Code 2.1.358 (`claude -p`, `--plugin-dir`), ngày 30/12/2026. Agent viết quy tắc đọc và chấm toàn bộ kết quả. Các ca
+do maintainer dựng, không phải holdout.
+
+| Nhóm ca (commit `b4bee0f`) | Opus | Sonnet | Chỗ sai |
+|---|---|---|---|
+| Khuôn lặp giữa các mục, RC01–RC02 | 0/2 | 0/2 | Đảo thứ tự nhưng vẫn lặp *đánh giá cao* hoặc *thích*, *điểm trừ* hoặc *điểm yếu*, *nhóm nên* |
+| Làm tròn khi được phép, lấy lại ý từ nguồn, tên tắt tự đặt: RC03, RC05, RC07, RC09 | 4/4 | 4/4 | Không có |
+| Phải giữ: RC04, RC06, RC08, RC10–RC12 | 5/6 | 6/6 | Opus thêm chủ ngữ *Bài* ở RC06 dù không có nguồn |
+| Nhận xét chỉ vị trí và câu cuối, RL01–RL05 | 4/5 | 4/5 | Cả hai giữ số mục, số trang ở RL04 |
+| Phải giữ vị trí, RL06–RL13 | 8/8 | 8/8 | Không có |
+| Câu cuối thừa, CK01–CK04 | 4/4 | 3/4 | Sonnet giữ “Đơn giản vậy thôi.” ở CK02, như ở spec 043 |
+| Phải giữ câu kết, CK05–CK08 | 4/4 | 4/4 | Không có |
+| Gộp câu bị chặt vụn, CS01–CS05 | 4/5 | 4/5 | Cả hai không gộp CS04 |
+| Phải giữ câu ngắn, CS06–CS12 | 7/7 | 7/7 | Không có |
+
+**Sau lượt đầu**, chỉ card `review-comment` được sửa, để nói rõ lời dẫn lặp là khuôn chứ không phải ý, và số mục, số trang là vị
+trí. Sau khi chạy, card còn được cắt vài chữ cho vừa giới hạn 1.500 byte. Bốn ca chạy lại hai lượt mỗi model:
+
+- **RL04:** 4/4 lượt đúng. Bản 0.16.8 sai cả 4/4 lượt.
+- **CS04:** vẫn sai 4/4 lượt. Bản 0.16.8 cũng sai 4/4 lượt nên không phải lỗi do thay đổi này.
+- **RC01:** Opus đúng 2/2; Sonnet sai 2/2, vẫn lặp *đánh giá cao* ở gần hết các mục.
+- **RC02:** cả hai sai 2/2. Cụm *điểm yếu là* gần như hết, nhưng *tôi thích* còn ở mọi mục và lời khuyên vẫn thường đứng cuối.
+
+Như vậy khi biên tập một loạt có sẵn, skill mới phá khuôn được một phần. Các ca khác không chạy lại sau khi sửa card. Chưa đo
+trên một loạt dài, thể loại khác hay host khác. Tổng 118 lượt, $22,63.
+
 ## Trước/sau: sửa chỗ cần sửa, giữ chỗ đã đúng
 
 Ba ví dụ dưới đây là **đầu ra thật trong lượt hồi quy trên cùng Codex** ngày

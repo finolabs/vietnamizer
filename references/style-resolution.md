@@ -49,6 +49,7 @@ Mẫu khác kênh không được trộn thành giọng trung bình; hồ sơ kh
 | `public-expertise` | `personal-blog` | `profiles/personal-blog/styles/public-expertise.md` |
 | `persuasive-marketing` | `personal-blog` | `profiles/personal-blog/styles/persuasive-marketing.md` |
 | `customer-reply` | `personal-blog` | `profiles/personal-blog/styles/customer-reply.md` |
+| `review-comment` | `personal-blog` | `profiles/personal-blog/styles/review-comment.md` |
 | `technical-guide` | `enterprise-technical` | `profiles/enterprise-technical/styles/technical-guide.md` |
 | `business-operations` | `enterprise-technical` | `profiles/enterprise-technical/styles/business-operations.md` |
 | `academic-analysis` | `enterprise-technical` | `profiles/enterprise-technical/styles/academic-analysis.md` |

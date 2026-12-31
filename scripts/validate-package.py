@@ -41,6 +41,7 @@ STYLE_FAMILIES = {
         "public-expertise",
         "persuasive-marketing",
         "customer-reply",
+        "review-comment",
     ],
     "enterprise-technical": [
         "technical-guide",

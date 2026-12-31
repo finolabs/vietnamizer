@@ -83,10 +83,10 @@ Các chốt và quyền sửa do core sở hữu; không đọc tiếp nhóm kh�
 
 ### V25. Làm mơ hồ quan hệ đã có trong nguồn
 
-**Dấu hiệu:** nguồn nằm trong phạm vi người dùng giao đã nêu một quan hệ cụ thể như *là tác giả, phụ thuộc ở runtime, sửa đổi Điều 5*, nhưng bản viết đổi thành *có liên hệ, có quan hệ, liên quan đến* hoặc một cụm chung hơn làm mất loại, chiều hay mức chắc chắn của quan hệ.
+**Dấu hiệu:** nguồn nằm trong phạm vi người dùng giao đã nêu một quan hệ cụ thể như *là tác giả, phụ thuộc ở runtime, sửa đổi Điều 5*, nhưng bản viết đổi thành *có liên hệ, có quan hệ, liên quan đến* hoặc một cụm chung hơn làm mất loại, chiều hay mức chắc chắn của quan hệ. Cùng nhóm là câu bị rút gọn tới mức bỏ hẳn chủ thể, đối tượng, lý do hoặc hệ quả mà nguồn có nêu: câu vẫn đúng ngữ pháp, nhưng người đọc phải tự đoán phần thiếu.
 **Vì sao:** câu mới có thể không sai ngữ pháp nhưng làm mất thông tin đã có. Người đọc không còn biết ai làm gì, thành phần nào phụ thuộc thành phần nào hoặc văn bản tạo ra hiệu lực gì.
-**Sửa:** khôi phục đúng quan hệ từ nguồn trong phạm vi tài liệu. *"Plugin có quan hệ với thư viện A."* → *"Plugin phụ thuộc thư viện A ở runtime."* chỉ khi câu nguồn đã nêu đúng quan hệ đó; không tìm hoặc đoán thêm từ bên ngoài.
-**Không flag:** nguồn chỉ nêu quan hệ chung, quan hệ còn chưa chắc chắn, người dùng yêu cầu ẩn danh/khái quát hóa, hoặc không có nguồn trong phạm vi để đối chiếu. Không dùng pattern này như công cụ kiểm chứng dữ kiện; nếu bản gốc và nguồn mâu thuẫn mà không rõ bên nào đúng thì nêu chỗ lệch thay vì tự sửa.
+**Sửa:** khôi phục đúng quan hệ từ nguồn trong phạm vi tài liệu. *"Plugin có quan hệ với thư viện A."* → *"Plugin phụ thuộc thư viện A ở runtime."* chỉ khi câu nguồn đã nêu đúng quan hệ đó; không tìm hoặc đoán thêm từ bên ngoài. Với câu bị rút quá mức, lấy lại phần thiếu từ nguồn rồi nối bằng đúng quan hệ nguồn có. Nguồn ghi *nhóm chưa tính tiền thuê xe nên chưa biết giao buổi tối có lãi không*: *"Tiền xe chưa thấy, khó nói."* → *"Nhóm chưa tính tiền thuê xe nên chưa biết giao buổi tối có lãi hay không."* Câu dài ra vì đủ ý, không vì thêm từ đệm.
+**Không flag:** nguồn chỉ nêu quan hệ chung, quan hệ còn chưa chắc chắn, người dùng yêu cầu ẩn danh/khái quát hóa, hoặc không có nguồn trong phạm vi để đối chiếu; khi đó để nguyên câu hoặc hỏi, không tự điền chủ thể hay lý do. Bản tóm tắt được yêu cầu, ghi chú, tin nhắn, giọng mẫu dùng câu ngắn và phần lược mà người đọc tự xác định được từ câu trước. Nhiều câu ngắn cùng một ý nhưng không thiếu gì thuộc B13. Không dùng pattern này như công cụ kiểm chứng dữ kiện; nếu bản gốc và nguồn mâu thuẫn mà không rõ bên nào đúng thì nêu chỗ lệch thay vì tự sửa.
 
 ### V26. Đảo vai người nói và người nghe
 
