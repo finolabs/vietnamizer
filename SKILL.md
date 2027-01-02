@@ -1,13 +1,13 @@
 ---
 name: vietnamizer
 description: |
-  Viết tiếng Việt từ ý được giao hoặc biên tập văn bản có sẵn: tách ý, chọn cách
-  triển khai theo thể loại và giọng, rồi đối chiếu nghĩa. Dùng cho bài viết, bản nháp AI,
-  bản dịch còn gượng và yêu cầu sửa câu chữ; giữ nội dung, mặc định giữ giọng khi
-  biên tập và theo mẫu khi được yêu cầu rõ; học/lưu/áp dụng hồ sơ giọng khi được yêu cầu.
+  Dùng TRƯỚC KHI viết hoặc sửa văn bản tiếng Việt mà người dùng sẽ gửi, đăng, nộp hay ký tên: email,
+  tin nhắn, trả lời khách, bài đăng, báo cáo, lời nhận xét, thông báo; kể cả khi họ chỉ nói “viết giúp”.
+  Cũng dùng để biên tập bản nháp AI, bản dịch còn gượng; học/lưu/áp dụng hồ sơ giọng khi được yêu cầu.
+  Không dùng khi bạn trả lời chính người dùng: giải thích, tư vấn, tóm tắt cho họ đọc, báo kết quả, viết code.
 license: MIT
 metadata:
-  version: "0.16.9"
+  version: "0.17.0"
 ---
 
 # Vietnamizer
@@ -39,7 +39,8 @@ nhập liệu chỉ xử lý nếu yêu cầu gồm trình bày/chính tả. Kh�
 | Việc được giao | Đọc thêm trước khi làm | Không đọc mặc định |
 |---|---|---|
 | Sửa một cụm/câu, rà soát cục bộ | Chỉ catalog đúng nghi vấn ở bảng dưới; đọc ngữ cảnh cần hiểu | Workflow bài, resolver, profile/card, guide mẫu |
-| Biên tập toàn bài hoặc viết từ brief/outline | `references/writing-workflow.md` và một card theo mục đích | Các catalog chưa có nghi vấn, resolver nếu lựa chọn đã rõ |
+| Viết mới từ ý, ghi chú, brief/outline | `references/write-first.md` và một card theo mục đích | Workflow biên tập, catalog chưa có nghi vấn |
+| Biên tập toàn bài | `references/writing-workflow.md` và một card theo mục đích | Các catalog chưa có nghi vấn, resolver nếu lựa chọn đã rõ |
 | Bài dài hoặc sửa nhiều vòng, thuật ngữ/xưng hô/cách viết số có thể trôi giữa các phần | Thêm `references/terminology-consistency.md` trên tuyến bài | Bài ngắn, sửa một cụm |
 | Theo mẫu được giao | Thêm `references/voice-from-samples.md` trên tuyến bài; với đoạn nhỏ chỉ guide và phạm vi ấy | Danh mục nguồn tham khảo khi mẫu đã đủ |
 | Học, lưu hoặc áp dụng hồ sơ giọng cá nhân theo yêu cầu rõ (hồ sơ dán trong yêu cầu sửa bài: “Theo mẫu”), gọi lại hồ sơ đã lưu (`/vietnamizer <tên>` hay `/vietnamizer:vietnamizer <tên>`, `cá nhân`, “theo giọng của tôi”), học từ bài LinkedIn/Facebook hay lịch sử chat của mình; dựng, cập nhật hoặc áp dụng hồ sơ thương hiệu người dùng gọi bằng tên; chấm đoạn mẫu của một hồ sơ | `references/voice-profile.md`; học từ export, trang mạng xã hội hay trang thương hiệu qua trình duyệt thì thêm `references/voice-sources.md`; dựng giọng thương hiệu thì thêm `references/brand-voice.md`; áp dụng thì thêm guide mẫu | Biên tập thông thường |
@@ -64,8 +65,8 @@ chưa có căn cứ thì giữ nguyên hoặc hỏi đúng điểm làm đổi n
 | Sáo ngữ, nhịp, câu chặt vụn, câu cuối lặp ý hoặc chêm cụt, xưng hô, ngữ vực ở blog/chat/marketing | `profiles/personal-blog/rules.md` — B1–B18 |
 | Diễn đạt/đề mục/viện dẫn hoặc siêu dữ liệu ở tài liệu kỹ thuật/doanh nghiệp/học thuật | `profiles/enterprise-technical/rules.md` — K1–K7 |
 
-V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại. Không đem một lỗi của blog sang hợp đồng.
-Catalog là bảng tra, không phải lệnh đọc mọi nhóm/mẫu để cài vào bài. Tra từng mục hoặc
+V/T là lỗi ngôn ngữ/typography; B/K phụ thuộc thể loại.
+Tra từng mục hoặc
 khoảng heading khi công cụ hỗ trợ; nếu chỉ đọc được cả file, dừng ở file cần dùng. File đã nạp
 và còn nguyên trong context không đọc lại. Được cấp inline hết thì chỉ áp đúng phần, không
 nói đã gỡ context. Không có công cụ thì dùng phần được cấp, nêu giới hạn.
@@ -78,8 +79,7 @@ Mục đích/người đọc đã rõ → card, đọc `profiles/<họ>/styles/<
 
 Chọn tối đa một card tương thích mỗi phần. Chỉ đọc `references/style-resolution.md` khi
 mục đích/người đọc/quan hệ chưa rõ, có xung đột hoặc pha chức năng; không suy giọng chỉ từ tên kênh.
-Mẫu/hồ sơ/bộ tham chiếu được giao cần đúng phạm vi. Blog công nghệ vẫn có thể là blog;
-README/SOP không thành blog chỉ vì mẫu thân mật. Card không cấp quyền chuyển giọng hoặc thêm ý.
+Mẫu/hồ sơ/bộ tham chiếu được giao cần đúng phạm vi. Card không cấp quyền chuyển giọng hoặc thêm ý.
 
 ## Năm chốt giữ mọi lúc
 
@@ -109,7 +109,7 @@ README/SOP không thành blog chỉ vì mẫu thân mật. Card không cấp quy
 ## Làm và kiểm lại
 
 Sửa nhỏ: hiểu ý/phạm vi → tra nghi vấn → sửa vừa đủ → đối chiếu nguồn và đọc lại câu trong đoạn.
-Không cần outline. Làm bài: theo workflow được chọn. Trước khi trả bản cuối,
+Làm bài: theo tuyến được chọn. Trước khi trả bản cuối,
 khôi phục và so byte vùng bảo toàn; mọi sửa sau review phải kiểm lại nghĩa phần bị ảnh hưởng.
 Không thấy lỗi có căn cứ thì giữ nguyên. Phản hồi của người dùng áp dụng đúng tác vụ, không tự
 lưu hồ sơ hoặc viết calibration; chỉ bảo trì skill khi được giao rõ.

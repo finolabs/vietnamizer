@@ -12,7 +12,8 @@ references/missing-words.md                    V1–V8,V20
 references/sentence-structure.md               V9–V18,V24–V26
 references/terms-and-lead-ins.md                V19,V21–V23
 references/typography.md                      T1–T6
-references/writing-workflow.md                  workflow bài, không nạp khi sửa nhỏ
+references/write-first.md                       viết mới từ ý, ghi chú, brief
+references/writing-workflow.md                  biên tập cả bài, không nạp khi sửa nhỏ
 references/style-sources.md                 nguồn mẫu chuyên môn, không nạp khi đã có mẫu
 profiles/personal-blog/rules.md                B1–B18 cho văn bản có giọng cá nhân
 profiles/personal-blog/styles/                 sáu style card có tác giả hiện diện

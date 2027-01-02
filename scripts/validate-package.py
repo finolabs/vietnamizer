@@ -98,7 +98,7 @@ SOURCE_ONLY_DIRECTORIES = {"calibration"}
 REFERENCE_FILES = {
     "references/missing-words.md", "references/sentence-structure.md",
     "references/terms-and-lead-ins.md", "references/typography.md",
-    "references/writing-workflow.md", "references/style-sources.md",
+    "references/writing-workflow.md", "references/write-first.md", "references/style-sources.md",
     "references/function-words.md",
     "references/style-resolution.md",
     "references/voice-from-samples.md",

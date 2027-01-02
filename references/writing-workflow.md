@@ -1,11 +1,11 @@
-# Làm bài từ ý: biên tập và viết mới
+# Biên tập toàn bài
 
-Chỉ đọc cho toàn bài/phần có tổ chức nội dung hoặc viết từ brief/outline. Sửa một câu đã rõ phạm vi
+Chỉ đọc cho toàn bài/phần có tổ chức nội dung; viết mới theo `write-first.md`. Sửa một câu đã rõ phạm vi
 đi tuyến sửa nhỏ của core. Core sở hữu năm chốt, vùng bảo toàn và quyền đổi giọng; workflow không thêm quyền.
 
 ## Tách ý và chọn cách viết
 
-Biên tập lấy ý từ bản gốc đầy đủ; viết mới lấy từ brief/nội dung được giao. Nhận diện mệnh đề, chỗ hỗ trợ
+Lấy ý từ bản gốc đầy đủ. Nhận diện mệnh đề, chỗ hỗ trợ
 trong nguồn, quan hệ và sắc thái cần giữ. Outline để chọn cách trình bày, không thay nguồn đối chiếu.
 Giữ chỗ chưa rõ; không hoàn thiện logic bằng giả định mới. Hai đoạn gần nghĩa có thể mang thái độ/nhấn mạnh khác nhau.
 
@@ -13,7 +13,7 @@ Giữ chỗ chưa rõ; không hoàn thiện logic bằng giả định mới. Ha
 “đã thử; cải thiện; chưa thử bài dài”. Giữ mới, 3, ngắn, có bài, chưa biết. Chưa biết không phải chưa thử.
 
 Dùng một card từ core khi mục đích/người đọc đã rõ; chưa rõ/pha chức năng mới dùng resolver. Có mẫu thì
-đọc guide mẫu; không mẫu thì biên tập giữ giọng hiện có, viết mới theo brief/thể loại. Không tạo nháp AI
+đọc guide mẫu; không mẫu thì giữ giọng hiện có. Không tạo nháp AI
 trung gian rồi coi đó là giọng cá nhân cần giữ. Card không là khuôn hoặc quyền sửa mọi câu; giữ câu/đoạn
 đã làm đúng việc trong phạm vi giao. Nguồn sơ sài không cho phép bịa chi tiết/quan điểm hay chuyện riêng.
 Trước khi khai triển, nhận ra khái niệm người đọc cần hiểu hoặc ví dụ còn thiếu; chỉ hỏi phần thật sự cần,

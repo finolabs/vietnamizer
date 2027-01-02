@@ -4,6 +4,23 @@
 
 ## Lịch sử phiên bản
 
+### 0.17.0 (02/01/2027)
+
+- **Tự tham gia đúng lúc (spec 045).** Mô tả mới của skill phân biệt theo lời của ai: văn bản bạn sẽ gửi, đăng, nộp hay ký tên thì
+  dùng; agent trả lời chính bạn thì không. Bạn không phải dán chỉ dẫn nào vào cấu hình của agent.
+- **Tuyến viết mới.** `references/write-first.md` nối các ý trước khi viết câu đầu, thay vì đổi mỗi gạch đầu dòng thành một câu cụt.
+  Câu dài, tính từ và lặp từ được phép chứ không bắt buộc. Tin nhắn, các bước, bảng và tài liệu kỹ thuật giữ nhịp riêng.
+- **Không thêm ý.** Lời khuyên, cảm xúc, lời hứa hay lý do không có trong chất liệu thì bỏ trước khi trả bài.
+- **Theo mẫu mà không nhại.** Skill học cách nối ý, xưng hô và độ thẳng của mẫu, không chép câu cửa miệng hay emoji của mẫu.
+- **Prompt cho công cụ khác.** `docs/write-first-prompt.md` dùng cho agent không cài được skill.
+
+Không có từ cấm hay ngưỡng độ dài câu. Tổng số pattern vẫn là 57.
+
+Kết quả kiểm tra nhanh do agent tự chấm, không có người chấm độc lập (`docs/benchmarks.md`). Skill được gọi đúng ở cả 28 lượt thử
+trên Claude Code. Với sáu đề giả lập, cách viết xong rồi biên tập giữ lại ý AI tự thêm ở ba đề; tuyến mới hầu như không thêm. Khi viết
+ba lời nhận xét ngắn, Sonnet vẫn lặp một khuôn. Chưa thử khi câu nhờ nằm giữa một phiên dài, hay trên Chat, Cowork, Codex và
+Antigravity.
+
 ### 0.16.9 (31/12/2026)
 
 - **Card cho lời nhận xét, góp ý bài làm (spec 044).** `review-comment` dùng cho nhận xét viết thành văn về bài dự thi, báo
@@ -278,6 +295,7 @@ cách chuyển nằm trong [hướng dẫn cài](installation.md#codex-plugin). 
 
 Mô tả hiển thị của plugin dùng chung một câu tiếng Việt ở cả ba manifest và catalog, kèm bộ từ khóa thống nhất.
 
+- **0.17.0** — Skill tự tham gia khi viết thay người dùng; tuyến viết mới `write-first.md` nối ý trước khi viết và không thêm ý; không chép câu cửa miệng của mẫu; prompt cho công cụ không cài được skill. Chưa có người chấm độc lập. Giữ 57 pattern.
 - **0.16.9** — Card `review-comment` cho lời nhận xét, góp ý bài làm; đọc cả loạt mục cạnh nhau để tìm khuôn lặp; viết lại từ nguồn đầy đủ khi bản rút gọn bị chê; V25 lấy lại ý bị rút mất, V19 thay tên tắt tự đặt. Khuôn lặp trong loạt có sẵn mới giảm một phần. Giữ 57 pattern.
 - **0.16.8** — B13 gộp câu cùng ý bị chặt vụn; B4 bắt câu cuối đoạn chỉ lặp ý hoặc chêm cụt; học giọng cá nhân từ lịch sử chat của Claude Code và Codex trên máy khi người dùng đồng ý, với một script lọc đi cùng gói; lời nhắc tạo hồ sơ giọng hiện đúng trên Claude Code. Ngưỡng mẫu chưa hiệu chuẩn, chưa chạy trên lịch sử chat thật. Constitution lên 2.13.0. Giữ 57 pattern.
 - **0.16.7** — Sửa các trường hợp biên của kho Google Drive: “theo giọng của tôi” trên Chat khi không có bản gọn lẫn công cụ đọc Drive, thay sổ `registry.json` không dùng được, và đọc lại file vừa ghi ở nơi người khác sửa được. Chưa chạy thử trên host thật. Giữ 57 pattern.

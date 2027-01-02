@@ -397,6 +397,32 @@ trí. Sau khi chạy, card còn được cắt vài chữ cho vừa giới hạn
 Như vậy khi biên tập một loạt có sẵn, skill mới phá khuôn được một phần. Các ca khác không chạy lại sau khi sửa card. Chưa đo
 trên một loạt dài, thể loại khác hay host khác. Tổng 118 lượt, $22,63.
 
+## Spec 045: viết mới và gọi skill đúng lúc (02/01/2027)
+
+Đây là kiểm tra nhanh, không phải tỉ lệ đã đo: mỗi ca một lượt trên một model Opus và một model Sonnet đang phát hành, qua Claude
+Code (`claude -p`, `--plugin-dir`), commit `830ee28`. Agent viết quy tắc đọc và chấm toàn bộ kết quả; ca do maintainer dựng.
+
+| Nhóm ca | Opus | Sonnet | Chỗ sai |
+|---|---|---|---|
+| Phải gọi skill, TG01–TG07 | 7/7 | 7/7 | Không có |
+| Không được gọi, TG08–TG14 | 7/7 | 7/7 | Không có |
+| Viết mới từ ghi chú, NW01–NW10 | 10/10 | 9/10 | NW05: Sonnet viết cả ba mục theo một khuôn “…, nhưng còn thiếu hoặc chưa có…” |
+
+Cả 20 lượt NW đều mở `references/write-first.md` và đúng một card. Người dùng không nhắc tới Vietnamizer ở ca nào. Với mô tả
+cũ, Sonnet chỉ gọi skill ở 1/5 câu TG01–TG05; Opus gọi 5/5.
+
+**So với viết xong rồi biên tập:** sáu đề giả lập, một model Opus, mỗi đề một lượt cho mỗi cách. Chủ repo không chấm, nên đây là
+đối chiếu của agent với ghi chú gốc, không ẩn cách viết và không nói bài nào hay hơn. Ở ba đề (bài kể, email, lời nhận xét), bản
+viết thường tự thêm cảm xúc, lời khuyên hoặc đề nghị, và bản biên tập bằng 0.16.9 giữ lại gần hết. Tuyến viết mới không có các ý ấy, chỉ
+thêm một câu xã giao trong email. Ba đề còn lại không khác đáng kể.
+
+**Chép câu cửa miệng của mẫu:** ở hai đề có mẫu giọng, bản đầu chép cụm đưa đẩy và emoji của mẫu. Lời nhắc đặt ở đầu tuyến không có
+tác dụng (4/4 lượt vẫn chép). Khi chuyển thành bước soát trước khi trả, 4/4 lượt không còn chép cụm đưa đẩy và emoji ấy. Ca TG và NW
+không chạy lại sau sửa đổi này.
+
+**Chưa đo:** chưa thử khi câu nhờ nằm
+giữa một phiên làm việc dài, cũng chưa thử trên Codex, Antigravity hay Chat.
+
 ## Trước/sau: sửa chỗ cần sửa, giữ chỗ đã đúng
 
 Ba ví dụ dưới đây là **đầu ra thật trong lượt hồi quy trên cùng Codex** ngày

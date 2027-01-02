@@ -205,7 +205,7 @@ chúng không nằm trong gói.
 
 ## Cài đặt theo nền tảng
 
-Bản hiện tại là **0.16.9**. [Tải các gói từ GitHub Release](https://github.com/finolabs/vietnamizer/releases/latest).
+Bản hiện tại là **0.17.0**. [Tải các gói từ GitHub Release](https://github.com/finolabs/vietnamizer/releases/latest).
 
 ### Skills CLI
 
@@ -283,6 +283,7 @@ Skill không kiểm được tài khoản hay quyền nói thay thương hiệu 
 
 ## Lịch sử phiên bản
 
+- **0.17.0** — Viết đúng ngay từ đầu: skill tự tham gia khi bạn nhờ viết thứ sẽ gửi, đăng hay nộp, và có tuyến riêng để viết từ ý, ghi chú thành câu liền mạch mà không thêm ý. Có prompt cho công cụ không cài được skill. Chưa có người chấm độc lập.
 - **0.16.9** — Thêm card cho lời nhận xét, góp ý bài làm; đọc cả loạt nhận xét cạnh nhau để bớt lặp khuôn; lấy lại ý bị rút mất từ nguồn (V25) và thay tên tắt tự đặt mà người đọc không biết (V19). Chỉ bớt ý hoặc làm tròn số khi bạn cho phép. Khi sửa một loạt có sẵn, khuôn lặp mới giảm một phần.
 - **0.16.8** — Biên tập gộp được những câu cùng một ý bị chặt vụn, và bỏ câu cuối đoạn chỉ lặp lại điều vừa nói. Học được giọng cá nhân từ lịch sử chat của Claude Code và Codex trên máy bạn, chỉ khi bạn chọn và đồng ý. Lời nhắc tạo hồ sơ giọng nay hiện đúng trên Claude Code. Chưa chạy thử trên lịch sử chat thật.
 - **0.16.7** — Sửa các trường hợp biên khi lưu và gọi hồ sơ giọng trên Google Drive: trên Chat, khi không có bản gọn lẫn công cụ đọc Drive, gọi “theo giọng của tôi” thì skill vẫn sửa bài ngay; sổ `registry.json` bị hỏng thay được bằng sổ mới sau khi bạn đồng ý; file vừa ghi được đọc lại để kiểm mà không hỏi thêm. Chưa chạy thử trên host thật.

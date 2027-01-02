@@ -31,7 +31,7 @@ class RouteBudgetTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-I", str(SCRIPT)], cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         names = {line.split(" ")[0] for line in result.stdout.splitlines() if line}
-        for route in ("short-edit", "whole-article", "long-or-multi-round", "follow-sample", "voice-profile",
+        for route in ("short-edit", "write-first", "whole-article", "long-or-multi-round", "follow-sample", "voice-profile",
                       "help", "review-only", "typography-only", "voice-profile-learn", "voice-profile-save",
                       "voice-profile-apply", "voice-profile-update", "voice-profile-reminder",
                       "voice-profile-save-drive", "voice-profile-apply-drive"):

@@ -19,7 +19,8 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `profiles/enterprise-technical/styles/` | Sáu style card cho hướng dẫn kỹ thuật, vận hành, học thuật, thông báo nội bộ, tài liệu yêu cầu và tin |
 | `references/missing-words.md`, `references/sentence-structure.md`, `references/terms-and-lead-ins.md` | Nguồn canonical duy nhất V1–V26, chia theo nghi vấn; không đọc cả ba mặc định |
 | `references/typography.md` | Nguồn canonical duy nhất T1–T6; cổng áp dụng ở core |
-| `references/writing-workflow.md` | Workflow meaning-first cho bài/phần có tổ chức, không dùng cho sửa nhỏ |
+| `references/write-first.md` | Tuyến viết mới từ ý, ghi chú, brief: nối ý trước khi viết, viết thành lời, soát trước khi trả |
+| `references/writing-workflow.md` | Workflow meaning-first để biên tập bài/phần có tổ chức, không dùng cho sửa nhỏ |
 | `references/style-sources.md` | Metadata/link tham chiếu chuyên môn, chỉ đọc khi được giao tìm/chọn nguồn |
 | `references/sino-vietnamese.md` | Bảng tra Hán-Việt và thuần Việt, kèm điều kiện phải giữ nguyên thuật ngữ |
 | `references/terminology-consistency.md` | Bảng thuật ngữ, xưng hô, cách viết số khi nhận bài dài hoặc sửa nhiều vòng, và quét nhất quán trước khi trả; không thống nhất biến thể đang dùng nhất quán |
@@ -39,6 +40,7 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `calibration/test-cases.md` | Ca kiểm thử chạy tay cho từng pattern, gồm cả ca chống sửa quá tay |
 | `README.md` | Giới thiệu ngắn, ví dụ, sơ đồ thiết lập giọng, cài nhanh và điều hướng tài liệu |
 | `docs/installation.md`, `docs/usage.md` | Cài đặt theo nền tảng, cách dùng, phạm vi và dữ liệu |
+| `docs/write-first-prompt.md` | Prompt đầy đủ cho agent không cài được skill; phần “Viết thành lời” phải giống hệt `references/write-first.md` |
 | `docs/style-and-voice.md`, `docs/architecture.md` | Giọng mẫu/phong cách và cấu trúc nguồn; trỏ về quy tắc canonical |
 | `docs/patterns.md`, `docs/changelog.md`, `docs/sources.md` | Danh mục đủ 57 pattern, lịch sử phiên bản và nguồn có mức độ tin cậy |
 | `docs/benchmarks.md`, `docs/figures/` | Chỉ mục bằng chứng, hình README, dữ liệu nguồn và công cụ vẽ tùy chọn; không phải raw benchmark |
@@ -112,7 +114,7 @@ cho resolver và registry, còn `SKILL.md` sở hữu thứ tự gọi.
 
 - **Số hiệu pattern:** bốn tiền tố `V`, `T`, `B`, `K` đều bắt đầu từ 1 và tăng liên tục. `V` và `T` do core uỷ quyền cho bốn catalog trong `references/`; `B` thuộc profile blog; `K` thuộc profile kỹ thuật. Khi thêm, bỏ hoặc đổi số, phải cập nhật bảng trong `docs/patterns.md` và số lượng/tóm tắt trong `README.md` cùng lúc.
 - **Ngưỡng thêm pattern:** một dấu hiệu chỉ được thành pattern riêng khi không pattern nào hiện có ngụ ý nó. Còn lại thì mở rộng mục **Dấu hiệu** của pattern gần nhất. Khi hai pattern chạm nhau, pattern hẹp hơn phải có một câu phân vai trỏ sang pattern kia, như K6 trỏ sang V21 cho phần lời chào và lời mời làm tiếp.
-- **Version:** `metadata.version` trong `SKILL.md`, mục mới nhất trong `docs/changelog.md`, bản tóm tắt phiên bản trong `README.md` và `version` trong ba manifest `.claude-plugin/`, `.codex-plugin/`, `.antigravity-plugin/` phải giống nhau. Giữ version bên trong `metadata`; không đặt khoá `version` ở cấp cao nhất của frontmatter vì một số nền tảng không nhận khoá này. Catalog chung `finolabs/plugins` không ghi version. Catalog `.claude-plugin/marketplace.json` ghim `ref` vào tag phát hành (đang là `v0.16.9`), còn `.agents/plugins/marketplace.json` của Codex chưa ghim nên theo nhánh mặc định. Sau mỗi tag, chuyển `ref` sang tag mới bằng một pull request ở `finolabs/plugins`, khi chủ repo đồng ý.
+- **Version:** `metadata.version` trong `SKILL.md`, mục mới nhất trong `docs/changelog.md`, bản tóm tắt phiên bản trong `README.md` và `version` trong ba manifest `.claude-plugin/`, `.codex-plugin/`, `.antigravity-plugin/` phải giống nhau. Giữ version bên trong `metadata`; không đặt khoá `version` ở cấp cao nhất của frontmatter vì một số nền tảng không nhận khoá này. Catalog chung `finolabs/plugins` không ghi version. Catalog `.claude-plugin/marketplace.json` ghim `ref` vào tag phát hành (đang là `v0.17.0`), còn `.agents/plugins/marketplace.json` của Codex chưa ghim nên theo nhánh mặc định. Sau mỗi tag, chuyển `ref` sang tag mới bằng một pull request ở `finolabs/plugins`, khi chủ repo đồng ý.
 - **Giới hạn dòng:** `SKILL.md` tối đa 550 dòng, profile blog tối đa 320 dòng, profile kỹ thuật tối đa 220 dòng. Các file trong `references/` không bị giới hạn.
 - **Nguồn:** khi thêm pattern dựa trên tài liệu bên ngoài, phải thêm nguồn vào `docs/sources.md` và giữ đường dẫn từ `README.md`, ghi đúng mức độ tin cậy. Nếu chỉ là suy luận, phải nói rõ là suy luận. Không tự tạo nguồn hoặc số liệu tần suất.
 - **Kiểm tra trước khi phát hành:** chạy `python3 scripts/validate-package.py`, `python3 scripts/route_budget.py`, `python3 scripts/package-plugin.py`, `npx skills add . --list`, `claude plugin validate .` và `claude plugin validate .claude-plugin/plugin.json --strict` và `agy plugin validate .`. Plugin ZIP phải chứa đúng hai skill, `vietnamizer` và `help`; icon và manifest phải resolve trong gói. Giữ root `SKILL.md` canonical, chỉ đổi layout trong output sinh ra.
