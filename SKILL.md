@@ -7,7 +7,7 @@ description: |
   Không dùng khi bạn trả lời chính người dùng: giải thích, tư vấn, tóm tắt cho họ đọc, báo kết quả, viết code.
 license: MIT
 metadata:
-  version: "0.16.9"
+  version: "0.17.0"
 ---
 
 # Vietnamizer

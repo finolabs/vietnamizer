@@ -4,7 +4,7 @@
 
 **Created**: 2027-01-02
 
-**Status**: Draft on the branch. The owner approved the spec and the draft on 02/01/2027. SC-001 was met in one quick run per case. SC-002 failed once, on NW05 with Sonnet. See `docs/benchmarks.md`. Merge and release wait for the blind comparison in User Story 4.
+**Status**: Draft on the branch. The owner approved the spec and the draft on 02/01/2027. SC-001 was met in one quick run per case. SC-002 failed once, on NW05 with Sonnet. See `docs/benchmarks.md`. The owner declined to grade User Story 4 and approved the release on the agent's own comparison with the notes.
 
 **Input**: Vietnamizer was built to edit text that an agent has already written. The owner wants the agent to write well on the first attempt, and reports that agents write very short, clipped sentences where people link several ideas, use modifiers and sometimes repeat a word on purpose.
 
@@ -53,7 +53,7 @@ Two quick checks on 01/01 and 02/01/2027, with synthetic input, led to this desi
 
 ### User Story 4 - The change is compared before release (Priority: P1)
 
-Six synthetic briefs, each written three ways on one model: plainly, with this route and the owner's sample, and plainly then edited by 0.16.9. The owner grades the 18 texts without knowing which is which. The sample and the texts stay outside the repository. Release goes ahead only if the owner finds this route clearly better than editing afterwards.
+Six synthetic briefs, each written three ways on one model: plainly, with this route and the owner's sample, and plainly then edited by 0.16.9. The plan was for the owner to grade the 18 texts blind. The owner declined, so the agent compared each text with its notes instead. That check is not blind and shows only which points were added or lost. The sample and the texts stay outside the repository.
 
 ## Requirements *(mandatory)*
 
@@ -66,13 +66,14 @@ Six synthetic briefs, each written three ways on one model: plainly, with this r
 - **FR-007**: `docs/write-first-prompt.md` MUST hold a standalone prompt for agents that cannot install the skill. A test MUST keep its writing rules identical to the route's.
 - **FR-008**: No existing route may exceed its budget and no budget may be raised. The new route gets its own.
 - **FR-009**: The package MUST NOT gain a hook, a script or an instruction to edit the user's agent configuration. The pattern count stays 57.
+- **FR-011**: With a voice sample, the route MUST check the text against it before returning and MUST NOT carry over its set phrases, openings or emoji unless the user wants them.
 - **FR-010**: All examples MUST be synthetic.
 
 ## Success Criteria *(mandatory)*
 
 - **SC-001**: TG01–TG14 behave as listed on Opus and Sonnet.
 - **SC-002**: NW01–NW10 meet their expected result and keep every listed fact.
-- **SC-003**: User Story 4 is graded and its result is recorded, whichever way it goes.
+- **SC-003**: The comparison in User Story 4 is recorded with its limits.
 
 ## Assumptions
 

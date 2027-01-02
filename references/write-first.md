@@ -39,6 +39,8 @@ so sánh. Tài liệu kỹ thuật, vận hành, học thuật giữ giọng tru
 3. Câu nào đặt vào bài của người khác vẫn đúng y nguyên thì thay bằng chi tiết đã có, hoặc bỏ nếu không mang ý riêng.
 4. Đọc riêng các câu mở, rồi các câu kết của từng đoạn hoặc từng mục. Lặp khuôn thì nghĩ lại cách triển khai; đổi từ hay
    đảo chỗ vẫn là khuôn. Mẫu bắt buộc và mục cần so sánh thì giữ.
-5. Còn nghi vấn cụ thể mới tra catalog đúng nhóm ở core. Không kể lại việc soát.
+5. Có mẫu giọng thì dò bài với mẫu: cụm đưa đẩy, câu mở, emoji nào trùng với mẫu thì bỏ hoặc nói cách khác, trừ khi người dùng
+   muốn giữ. Giống mẫu ở cách nối ý, xưng hô và độ thẳng, không ở câu cửa miệng.
+6. Còn nghi vấn cụ thể mới tra catalog đúng nhóm ở core. Không kể lại việc soát.
 
 Bản bị chê thì viết lại từ chất liệu gốc, giữ nguyên chỗ người dùng đã sửa hoặc đã duyệt.

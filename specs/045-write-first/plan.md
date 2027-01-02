@@ -20,10 +20,8 @@
 | II. Meaning before polish | Every point and quantity kept; no invented relation | Pass |
 | IV. Labelled evidence | Calibration entry; no threshold; development cases named as such | Pass |
 | V. Self-standing Markdown skill | No script, hook or service | Pass |
-| Gate 3: behavioral report | Quick check in `docs/benchmarks.md`; the comparison is open | Open |
+| Gate 3: behavioral report | Quick check and comparison in `docs/benchmarks.md`, without a human grader | Pass with that limit |
 
-## Remaining
+## Outcome
 
-1. The owner supplies two or three self-written passages.
-2. Six synthetic briefs are written three ways and graded blind, outside the repository.
-3. Release only on a clear result; otherwise the draft stops here.
+The owner declined the blind grading and approved the release on 02/01/2027. The evidence and its limits are in `docs/benchmarks.md`.
