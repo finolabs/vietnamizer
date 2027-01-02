@@ -4,7 +4,7 @@
 
 **Created**: 2027-01-02
 
-**Status**: Draft on the branch. The owner approved the spec and the draft on 02/01/2027. Merge and release wait for the blind comparison in User Story 4.
+**Status**: Draft on the branch. The owner approved the spec and the draft on 02/01/2027. SC-001 was met in one quick run per case. SC-002 failed once, on NW05 with Sonnet. See `docs/benchmarks.md`. Merge and release wait for the blind comparison in User Story 4.
 
 **Input**: Vietnamizer was built to edit text that an agent has already written. The owner wants the agent to write well on the first attempt, and reports that agents write very short, clipped sentences where people link several ideas, use modifiers and sometimes repeat a word on purpose.
 

@@ -397,6 +397,23 @@ trí. Sau khi chạy, card còn được cắt vài chữ cho vừa giới hạn
 Như vậy khi biên tập một loạt có sẵn, skill mới phá khuôn được một phần. Các ca khác không chạy lại sau khi sửa card. Chưa đo
 trên một loạt dài, thể loại khác hay host khác. Tổng 118 lượt, $22,63.
 
+## Spec 045: viết mới và gọi skill đúng lúc (02/01/2027, bản nháp)
+
+Đây là kiểm tra nhanh, không phải tỉ lệ đã đo: mỗi ca một lượt trên một model Opus và một model Sonnet đang phát hành, qua Claude
+Code (`claude -p`, `--plugin-dir`), commit `830ee28`. Agent viết quy tắc đọc và chấm toàn bộ kết quả; ca do maintainer dựng.
+
+| Nhóm ca | Opus | Sonnet | Chỗ sai |
+|---|---|---|---|
+| Phải gọi skill, TG01–TG07 | 7/7 | 7/7 | Không có |
+| Không được gọi, TG08–TG14 | 7/7 | 7/7 | Không có |
+| Viết mới từ ghi chú, NW01–NW10 | 10/10 | 9/10 | NW05: Sonnet viết cả ba mục theo một khuôn “…, nhưng còn thiếu hoặc chưa có…” |
+
+Cả 20 lượt NW đều mở `references/write-first.md` và đúng một card. Người dùng không nhắc tới Vietnamizer ở ca nào. Với mô tả
+cũ, Sonnet chỉ gọi skill ở 1/5 câu TG01–TG05; Opus gọi 5/5.
+
+**Chưa đo:** so với cách viết xong rồi biên tập (User Story 4), nên chưa nói được tuyến này tốt hơn. Chưa thử khi câu nhờ nằm
+giữa một phiên làm việc dài, cũng chưa thử trên Codex, Antigravity hay Chat.
+
 ## Trước/sau: sửa chỗ cần sửa, giữ chỗ đã đúng
 
 Ba ví dụ dưới đây là **đầu ra thật trong lượt hồi quy trên cùng Codex** ngày
