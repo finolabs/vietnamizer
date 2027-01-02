@@ -1,10 +1,10 @@
 ---
 name: vietnamizer
 description: |
-  Viết tiếng Việt từ ý được giao hoặc biên tập văn bản có sẵn: tách ý, chọn cách
-  triển khai theo thể loại và giọng, rồi đối chiếu nghĩa. Dùng cho bài viết, bản nháp AI,
-  bản dịch còn gượng và yêu cầu sửa câu chữ; giữ nội dung, mặc định giữ giọng khi
-  biên tập và theo mẫu khi được yêu cầu rõ; học/lưu/áp dụng hồ sơ giọng khi được yêu cầu.
+  Dùng TRƯỚC KHI viết hoặc sửa văn bản tiếng Việt mà người dùng sẽ gửi, đăng, nộp hay ký tên: email,
+  tin nhắn, trả lời khách, bài đăng, báo cáo, lời nhận xét, thông báo; kể cả khi họ chỉ nói “viết giúp”.
+  Cũng dùng để biên tập bản nháp AI, bản dịch còn gượng; học/lưu/áp dụng hồ sơ giọng khi được yêu cầu.
+  Không dùng khi bạn trả lời chính người dùng: giải thích, tư vấn, tóm tắt cho họ đọc, báo kết quả, viết code.
 ---
 
 # vietnamizer plugin adapter

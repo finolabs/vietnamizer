@@ -871,3 +871,15 @@ khuôn khen, chê, khuyên; rút ngắn thì câu mất chủ thể hoặc lý d
 lại từ nguồn đầy đủ. Chỉ bớt ý hoặc làm tròn số khi người dùng cho phép, vì chốt 2 và 3 giữ mọi ý và lượng. Bản đầu của loạt
 bài có câu dài mà vẫn theo khuôn, nên không đặt ngưỡng độ dài. Bằng chứng chỉ có một thể loại và một người đọc. RC01–RC12 là
 ca phát triển; lượt chạy ngày 30/12/2026 (`docs/benchmarks.md`) cho thấy khuôn lặp mới giảm một phần.
+
+## 2027-01-02 · viết mới từ ghi chú bị cụt (spec 045)
+
+**Nguồn:** nhận xét của chủ repo: agent hay viết câu rất ngắn, trong khi người viết thường nối nhiều ý, dùng bổ từ và có khi lặp
+từ có chủ đích. Đầu ra của ca RC03 (spec 044) cho thấy cùng lỗi; cặp dưới đây là ví dụ giả lập.
+**Trước:** *“Đã thử giao buổi tối hai tuần. Khách thích. Tiền xe tăng. Chưa rõ có nên làm tiếp.”*
+**Đối chiếu:** *“Hai tuần thử giao buổi tối thì khách thích, nhưng vì ít đơn nên tiền xe lại tăng, thành ra đến giờ tôi vẫn chưa
+biết có nên làm tiếp hay không.”*
+**Khác biệt:** mỗi gạch đầu dòng thành một câu, quan hệ giữa các ý bị bỏ.
+**Phân loại:** lỗi của cách viết mới, không phải pattern mới. B13 và V25 xử lý khi biên tập; ở đây cần chặn từ trước câu đầu.
+**Quyết định:** tách tuyến viết mới `references/write-first.md` và đổi mô tả skill để được gọi trước khi viết. Tính từ và lặp từ
+là quyền, không phải chỉ tiêu; không đặt ngưỡng độ dài. Ca TG và NW là ca phát triển. Chưa so với cách viết xong rồi biên tập.

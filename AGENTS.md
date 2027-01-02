@@ -19,7 +19,8 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `profiles/enterprise-technical/styles/` | Sáu style card cho hướng dẫn kỹ thuật, vận hành, học thuật, thông báo nội bộ, tài liệu yêu cầu và tin |
 | `references/missing-words.md`, `references/sentence-structure.md`, `references/terms-and-lead-ins.md` | Nguồn canonical duy nhất V1–V26, chia theo nghi vấn; không đọc cả ba mặc định |
 | `references/typography.md` | Nguồn canonical duy nhất T1–T6; cổng áp dụng ở core |
-| `references/writing-workflow.md` | Workflow meaning-first cho bài/phần có tổ chức, không dùng cho sửa nhỏ |
+| `references/write-first.md` | Tuyến viết mới từ ý, ghi chú, brief: nối ý trước khi viết, viết thành lời, soát trước khi trả |
+| `references/writing-workflow.md` | Workflow meaning-first để biên tập bài/phần có tổ chức, không dùng cho sửa nhỏ |
 | `references/style-sources.md` | Metadata/link tham chiếu chuyên môn, chỉ đọc khi được giao tìm/chọn nguồn |
 | `references/sino-vietnamese.md` | Bảng tra Hán-Việt và thuần Việt, kèm điều kiện phải giữ nguyên thuật ngữ |
 | `references/terminology-consistency.md` | Bảng thuật ngữ, xưng hô, cách viết số khi nhận bài dài hoặc sửa nhiều vòng, và quét nhất quán trước khi trả; không thống nhất biến thể đang dùng nhất quán |
@@ -39,6 +40,7 @@ Skill được viết riêng cho tiếng Việt, không phải bản dịch củ
 | `calibration/test-cases.md` | Ca kiểm thử chạy tay cho từng pattern, gồm cả ca chống sửa quá tay |
 | `README.md` | Giới thiệu ngắn, ví dụ, sơ đồ thiết lập giọng, cài nhanh và điều hướng tài liệu |
 | `docs/installation.md`, `docs/usage.md` | Cài đặt theo nền tảng, cách dùng, phạm vi và dữ liệu |
+| `docs/write-first-prompt.md` | Prompt đầy đủ cho agent không cài được skill; phần “Viết thành lời” phải giống hệt `references/write-first.md` |
 | `docs/style-and-voice.md`, `docs/architecture.md` | Giọng mẫu/phong cách và cấu trúc nguồn; trỏ về quy tắc canonical |
 | `docs/patterns.md`, `docs/changelog.md`, `docs/sources.md` | Danh mục đủ 57 pattern, lịch sử phiên bản và nguồn có mức độ tin cậy |
 | `docs/benchmarks.md`, `docs/figures/` | Chỉ mục bằng chứng, hình README, dữ liệu nguồn và công cụ vẽ tùy chọn; không phải raw benchmark |

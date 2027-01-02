@@ -71,6 +71,24 @@ class SkillContractTest(unittest.TestCase):
         for text in (v25, v19, card):
             self.assertNotRegex(text, r"\d+ ?(%|tiếng mỗi câu)")
 
+    def test_spec_045_write_first_route(self) -> None:
+        route = raw("references/write-first.md")
+        section = route.split("## Viết thành lời\n\n", 1)[1].split("\n\nNhịp này nhường", 1)[0]
+        self.assertIn(f"VIẾT THÀNH LỜI\n{section}\n", raw("docs/write-first-prompt.md"))
+        text = read("references/write-first.md")
+        for phrase in ("không bịa nguyên nhân", "chỉ bớt ý hoặc làm tròn khi người dùng cho phép",
+                       "Đó là quyền, không phải chỉ tiêu", "Không thêm lời khuyên", "Nhịp này nhường cho thể loại"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+        self.assertNotRegex(text, r"\d+ ?(%|tiếng|chữ|từ) ")
+        skill = read("SKILL.md")
+        self.assertIn("Dùng TRƯỚC KHI viết", skill)
+        self.assertIn("Không dùng khi bạn trả lời chính người dùng", skill)
+        self.assertIn("| Viết mới từ ý, ghi chú, brief/outline | `references/write-first.md`", skill)
+        cases = raw("calibration/test-cases.md")
+        for case in [f"TG{n:02d}" for n in range(1, 15)] + [f"NW{n:02d}" for n in range(1, 11)]:
+            self.assertRegex(cases, rf"(?m)^\| {case} \|")
+
     def test_b4_covers_a_closing_sentence_that_repeats(self) -> None:
         b4 = read("profiles/personal-blog/rules.md").split("### B4.", 1)[1].split("### B5.", 1)[0]
         self.assertIn("ở cuối đoạn hoặc cuối tin", b4)

@@ -24,8 +24,13 @@ Không cần hồ sơ giọng hay bước thiết lập nào. Mặc định, Vie
 
 ### Viết từ ý hoặc biên tập bản có sẵn
 
-Cả hai việc đều đi qua bốn bước: tách ý, chọn giọng, khai triển, rồi rà lại nghĩa và cách viết.
-Biên tập thì lấy ý từ bản gốc đầy đủ; viết mới thì lấy từ brief hoặc dữ kiện được giao. Outline
+Bạn không cần nhắc tới Vietnamizer: khi bạn nhờ viết hoặc sửa thứ bạn sẽ gửi, đăng hay nộp, agent tự chọn
+skill qua phần mô tả. Khi agent trả lời chính bạn thì skill không tham gia. Agent vẫn có thể bỏ sót; lúc đó
+hãy nói rõ “dùng Vietnamizer”.
+
+Hai việc đi theo hai tuyến. Viết mới thì nối các ý trong brief hoặc dữ kiện được giao trước khi viết câu đầu;
+biên tập thì lấy ý từ bản gốc đầy đủ, rồi rà lại nghĩa và cách viết. Công cụ không cài được skill thì dùng
+[prompt viết mới](write-first-prompt.md). Outline
 không thay được nguồn đối chiếu, và bạn không cần đưa qua một nháp AI trung gian. Người đọc, mục
 đích và phạm vi ảnh hưởng tới cách viết thì nên nói rõ. Thiếu mẫu giọng không có nghĩa là skill
 được tự tìm hồ sơ hay bịa trải nghiệm.

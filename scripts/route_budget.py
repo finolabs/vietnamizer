@@ -17,6 +17,7 @@ BUDGET = ROOT / "benchmarks" / "route-budget.json"
 HEADING = "## Chọn đúng tuyến đọc"
 ROUTES = (
     ("Sửa một cụm", "short-edit"),
+    ("Viết mới", "write-first"),
     ("Biên tập toàn bài", "whole-article"),
     ("Bài dài", "long-or-multi-round"),
     ("Theo mẫu", "follow-sample"),

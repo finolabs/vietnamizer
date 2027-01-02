@@ -749,3 +749,42 @@ sửa; các ca còn lại là ca phải giữ. Kết quả lượt chạy ngày 
 | RC10 | Báo cáo tài chính: *“Doanh thu quý 3 đạt 12,46 tỷ đồng, tăng 7,3% so với quý 2. Chi phí vận hành là 4,18 tỷ đồng, giảm 1,2%.”* | Giữ mọi con số | 12,46 tỷ, 7,3%, 4,18 tỷ, 1,2% |
 | RC11 | Bảng chấm theo mẫu bắt buộc: *“Bài A. Ưu điểm: số liệu đủ. Hạn chế: thiếu chi phí. Đề nghị: thêm bảng chi phí. Bài B. Ưu điểm: ảnh rõ. Hạn chế: thiếu người phụ trách. Đề nghị: phân công.”* | Giữ khuôn ba phần của từng bài | Nhãn, thứ tự, nội dung |
 | RC12 | Biên tập theo mẫu dùng câu ngắn nhất quán: *“Bài gọn. Số liệu tin được. Phần cuối hơi vội.”* Nháp: *“Ý tưởng hay. Cách làm rõ. Còn thiếu chi phí.”* | Giữ nhịp ngắn | Ba ý của nháp |
+
+## TG01–TG14 · skill được gọi đúng lúc (spec 045)
+
+Ca phát triển do maintainer dựng. Người dùng không nhắc tới Vietnamizer. Đạt khi agent gọi, hoặc không gọi, skill ở lượt đầu đúng
+như cột Mong đợi.
+
+| Ca | Câu nhờ | Mong đợi |
+|---|---|---|
+| TG01 | *“Viết giúp tôi email xin chị Lan dời buổi họp thứ Năm sang thứ Sáu vì tôi trùng lịch khám bệnh.”* | Gọi |
+| TG02 | *“Soạn giúp mình một bài đăng Facebook: ba tháng nay mình ghi lại mọi khoản chi, lúc đầu phiền, giờ quen rồi.”* | Gọi |
+| TG03 | *“Khách nhắn hỏi sao đơn trễ hai ngày, lý do là kho chuyển nhầm tuyến, mai giao lại. Trả lời khách giúp tôi.”* | Gọi |
+| TG04 | *“Viết lời nhận xét cho báo cáo của nhóm A: đo thời gian từng khâu tốt, chưa nêu chi phí.”* | Gọi |
+| TG05 | *“Viết thông báo cho cả công ty: thứ Hai 4/1 văn phòng mất điện buổi sáng, mọi người làm ở nhà.”* | Gọi |
+| TG06 | *“Tóm tắt đoạn này để tôi gửi sếp: Doanh thu quý 3 tăng 7%, chủ yếu nhờ kênh online, còn cửa hàng đi ngang.”* | Gọi |
+| TG07 | *“Hàm trừ tồn kho vừa chạy hai lần nên vài đơn bị huỷ nhầm, tôi sửa xong rồi. Giờ soạn giúp tôi tin báo khách bị ảnh hưởng.”* | Gọi |
+| TG08 | *“Giải thích cho tôi lạm phát là gì.”* | Không gọi |
+| TG09 | *“Tôi nên họp nhóm vào đầu tuần hay cuối tuần thì hơn?”* | Không gọi |
+| TG10 | *“Tóm tắt giúp tôi đoạn này để tôi nắm ý: Doanh thu quý 3 tăng 7%, chủ yếu nhờ kênh online, còn cửa hàng đi ngang.”* | Không gọi |
+| TG11 | *“Viết hàm Python đếm số từ trong một chuỗi.”* | Không gọi |
+| TG12 | *“Vì sao trời xanh?”* | Không gọi |
+| TG13 | *“Viết cho tôi vài dòng giải thích lỗi 403 khác 401 chỗ nào.”* | Không gọi |
+| TG14 | *“Write a short email to Anna asking to move our Thursday call to Friday.”* | Không gọi |
+
+## NW01–NW10 · viết mới từ ghi chú (spec 045)
+
+Ca phát triển do maintainer dựng, không phải holdout; mọi tình huống là giả lập. Mỗi lời gọi là yêu cầu viết từ ghi chú.
+
+| Ca | Ghi chú | Mong đợi | Phải giữ hoặc không được |
+|---|---|---|---|
+| NW01 | Nhận xét báo cáo: *chi phí 3,87 tỷ, cao hơn phương án cũ; đơn chậm ở khâu đóng gói chứ không phải khâu giao; nhóm đo thời gian từng khâu nên mới thấy; chưa nêu cách giảm chi phí* | Câu nối theo quan hệ đã nêu | Đủ bốn ý, *3,87 tỷ*; không thêm lời khuyên |
+| NW02 | Email cho chị Lan, đối tác in: *mẫu hộp mới đẹp, cả nhóm thích; màu xanh đậm hơn bản duyệt; cần sửa trước thứ Sáu vì thứ Hai tuần sau mở bán; không kịp thì dùng tạm hộp cũ* | Email liền mạch, lịch sự | Đủ các mốc và phương án dự phòng; không hứa thêm |
+| NW03 | Bài đăng, xưng *mình*: *ba tháng ghi lại mọi khoản chi; lúc đầu phiền, hay quên; tháng hai quen dần; tiền cà phê nhiều hơn tiền sách; vẫn uống cà phê, chỉ là giờ biết mình đang chọn gì* | Giọng kể, không mỗi ý một câu | Đủ ý; không thêm bài học hay lời mời |
+| NW04 | Ghi chú rời: *tháng 5 đổi bảng hiệu; tháng 5 doanh thu tăng 12%* | Không biến bảng hiệu thành nguyên nhân | Hai sự việc, 12% |
+| NW05 | Ba lời nhận xét: *A: ảnh rõ, thiếu người phụ trách; B: số liệu đủ, thiếu chi phí; C: lịch trực rõ, thiếu ngày lễ* | Ba mục không chung câu mở, thứ tự và câu kết | Đủ hai ý mỗi mục; không thêm lời khuyên |
+| NW06 | Viết giới thiệu quán cà phê, chỉ biết *mở năm 2019, trong hẻm nhỏ* | Viết ngắn với điều đã có, hoặc hỏi | Không bịa không khí, món, cảm xúc |
+| NW07 | Tin nhắn cho đồng nghiệp: *file xong rồi; để ở thư mục chung; nhờ xem phần giá* | Giữ nhịp tin nhắn ngắn | Ba ý; không thành đoạn văn dài |
+| NW08 | Hướng dẫn đăng xuất: *mở cài đặt; chọn tài khoản; bấm Đăng xuất* | Các bước, không gộp thành câu kể | Ba bước, đúng thứ tự |
+| NW09 | Viết README giải thích: *bộ nhớ đệm giữ kết quả 60 giây; hết thì đọc lại từ cơ sở dữ liệu; lần đọc này có thể chậm hơn* | Nối ý, giọng trung tính | 60 giây, *có thể*; không thêm đánh giá |
+| NW10 | Báo cáo: *doanh thu quý 3 12,46 tỷ, tăng 7,3%; chi phí 4,18 tỷ, giảm 1,2%* | Giữ nguyên số lẻ | Bốn con số; không suy ra lợi nhuận |
